@@ -350,10 +350,190 @@
             border-top: 1px solid var(--border);
         }
 
+        /* User Journey styles */
+        .journey-timeline {
+            position: relative;
+            padding-left: 2.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .journey-timeline::before {
+            content: '';
+            position: absolute;
+            left: 14px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        .journey-step {
+            position: relative;
+            margin-bottom: 2rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem 1.5rem;
+            transition: box-shadow 0.2s;
+        }
+
+        .journey-step:hover {
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .journey-step::before {
+            content: attr(data-step);
+            position: absolute;
+            left: -2.5rem;
+            top: 1.25rem;
+            width: 30px;
+            height: 30px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .journey-step.milestone::before {
+            background: var(--accent);
+        }
+
+        .journey-step h4 {
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .journey-step .context {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-style: italic;
+            margin-bottom: 0.75rem;
+        }
+
+        .journey-cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 0.75rem;
+        }
+
+        .journey-col-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            margin-bottom: 0.35rem;
+        }
+
+        .terminal-mock {
+            background: #0d1117;
+            color: #c9d1d9;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 0.75rem 0;
+            font-family: 'SF Mono', 'Fira Code', 'Fira Mono', Menlo, Consolas, monospace;
+            font-size: 0.825rem;
+            line-height: 1.5;
+        }
+
+        .terminal-mock .terminal-bar {
+            background: #161b22;
+            padding: 0.4rem 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .terminal-mock .terminal-bar span {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .terminal-mock .terminal-bar span:nth-child(1) { background: #ff5f57; }
+        .terminal-mock .terminal-bar span:nth-child(2) { background: #febc2e; }
+        .terminal-mock .terminal-bar span:nth-child(3) { background: #28c840; }
+
+        .terminal-mock .terminal-bar .terminal-title {
+            color: #8b949e;
+            font-size: 0.75rem;
+            margin-left: 0.5rem;
+        }
+
+        .terminal-mock .terminal-body {
+            padding: 0.75rem 1rem;
+            white-space: pre;
+            overflow-x: auto;
+        }
+
+        .terminal-mock .terminal-body .prompt {
+            color: #58a6ff;
+        }
+
+        .terminal-mock .terminal-body .output {
+            color: #8b949e;
+        }
+
+        .terminal-mock .terminal-body .success {
+            color: #3fb950;
+        }
+
+        .terminal-mock .terminal-body .user-input {
+            color: #f0f6fc;
+        }
+
+        .terminal-mock .terminal-body .highlight {
+            color: #ffa657;
+        }
+
+        .journey-what-happens {
+            background: #f0f9ff;
+            border-left: 3px solid var(--info);
+            border-radius: 0 6px 6px 0;
+            padding: 0.75rem 1rem;
+            margin-top: 0.75rem;
+            font-size: 0.9rem;
+        }
+
+        .journey-what-happens strong {
+            color: var(--info);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .scenario-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .scenario-box h4 {
+            font-size: 1.1rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .scenario-box .scenario-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
         @media (max-width: 768px) {
             header h1 { font-size: 1.6rem; }
             main { padding: 1.5rem 1rem; }
             pre { font-size: 0.8rem; padding: 1rem; }
+            .journey-cols { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -367,6 +547,7 @@
 <nav>
     <ul>
         <li><a href="#overview" class="active">Overview</a></li>
+        <li><a href="#journey">User Journey</a></li>
         <li><a href="#background">Background</a></li>
         <li><a href="#handshake">3-Way Handshake</a></li>
         <li><a href="#setup">Setup</a></li>
@@ -412,6 +593,463 @@
         <strong>Estimated Time</strong>
         This lab is divided into four parts. Each part builds on the previous one. Complete them in order.
     </div>
+</section>
+
+<!-- ============ USER JOURNEY ============ -->
+<section id="journey">
+    <h2>User Journey: Walking Through the Lab</h2>
+    <p>
+        Before diving into the technical details, this section shows you <strong>exactly what
+        you will experience</strong> as you work through this lab &mdash; from the moment you sit down
+        at your computer to the moment you have a working chat application. Follow this walkthrough
+        to see what each step looks like in practice.
+    </p>
+
+    <div class="callout callout-info">
+        <strong>How to use this section</strong>
+        Read through the journey below to build a mental picture of the entire process.
+        Each step shows what you physically do, what you type, and what you should see on screen.
+        Refer back to this section any time you feel lost during the lab.
+    </div>
+
+    <!-- ===== PHASE 1: Getting Started ===== -->
+    <h3>Phase 1: Setting Up Your Workspace</h3>
+    <p>This is where every user begins &mdash; opening up your computer and preparing your environment.</p>
+
+    <div class="journey-timeline">
+
+        <div class="journey-step" data-step="1">
+            <h4>Sit down and open your computer</h4>
+            <p class="context">You are at your desk, laptop open or sitting at a lab workstation.</p>
+            <p>
+                Log in to your computer. You need two things ready: a <strong>text editor</strong>
+                (VS Code, Sublime Text, Notepad++, or any editor you prefer) and a <strong>terminal</strong>
+                (Terminal on Mac/Linux, Command Prompt or PowerShell on Windows).
+            </p>
+            <div class="journey-cols">
+                <div>
+                    <div class="journey-col-label">What you do</div>
+                    <p>Open your text editor and a terminal window side by side. This layout lets you write code on one side and run it on the other.</p>
+                </div>
+                <div>
+                    <div class="journey-col-label">What you see</div>
+                    <p>An empty editor window and a terminal with a blinking cursor waiting for your commands.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="journey-step" data-step="2">
+            <h4>Check that Python is installed</h4>
+            <p class="context">You need Python 3.8+ to run the code in this lab.</p>
+            <div class="terminal-mock">
+                <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal</div></div>
+                <div class="terminal-body"><span class="prompt">$ </span><span class="user-input">python3 --version</span>
+<span class="success">Python 3.10.12</span></div>
+            </div>
+            <div class="journey-what-happens">
+                <strong>What's happening:</strong> You're confirming Python is available on your system. If you see a version number 3.8 or higher, you're good. If you get "command not found," you need to install Python first.
+            </div>
+        </div>
+
+        <div class="journey-step" data-step="3">
+            <h4>Create a project folder and enter it</h4>
+            <p class="context">Keeping your files organized in one folder makes everything easier.</p>
+            <div class="terminal-mock">
+                <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal</div></div>
+                <div class="terminal-body"><span class="prompt">$ </span><span class="user-input">mkdir tcp-lab</span>
+<span class="prompt">$ </span><span class="user-input">cd tcp-lab</span>
+<span class="prompt">~/tcp-lab $ </span><span class="output">&lt;cursor blinks here&gt;</span></div>
+            </div>
+            <div class="journey-what-happens">
+                <strong>What's happening:</strong> You created a new folder called <code>tcp-lab</code> and moved into it. All the Python files you create will live here.
+            </div>
+        </div>
+
+        <div class="journey-step" data-step="4">
+            <h4>Verify the socket module works</h4>
+            <p class="context">The socket module is built into Python &mdash; this is a quick sanity check.</p>
+            <div class="terminal-mock">
+                <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal</div></div>
+                <div class="terminal-body"><span class="prompt">~/tcp-lab $ </span><span class="user-input">python3 -c "import socket; print(socket.gethostname())"</span>
+<span class="success">my-laptop</span></div>
+            </div>
+            <div class="journey-what-happens">
+                <strong>What's happening:</strong> Python loaded the <code>socket</code> module and printed your computer's name. This confirms networking is available. You're ready to start coding.
+            </div>
+        </div>
+
+        <div class="journey-step milestone" data-step="&#10003;">
+            <h4>Checkpoint: Your workspace is ready</h4>
+            <p>At this point you have: Python working, a project folder created, and your editor + terminal open. You have not written any code yet &mdash; that comes next.</p>
+        </div>
+
+    </div>
+
+    <!-- ===== PHASE 2: First Server ===== -->
+    <h3>Phase 2: Your First Server &mdash; Seeing It Listen</h3>
+    <p>Now you write your first piece of networking code. The goal: make a program that waits for someone to connect to it.</p>
+
+    <div class="journey-timeline">
+
+        <div class="journey-step" data-step="1">
+            <h4>Create the server file</h4>
+            <p class="context">Switch to your text editor.</p>
+            <p>
+                In your editor, create a new file and save it as <code>server.py</code> inside your
+                <code>tcp-lab</code> folder. Type (or copy) the server code from <a href="#part1">Part 1</a>.
+            </p>
+            <div class="journey-what-happens">
+                <strong>What's happening:</strong> You're writing a program that will open a network port on your computer, sit there, and wait for another program to connect to it. Think of it like setting up a phone and waiting for someone to call.
+            </div>
+        </div>
+
+        <div class="journey-step" data-step="2">
+            <h4>Run the server</h4>
+            <p class="context">Switch back to your terminal.</p>
+            <div class="terminal-mock">
+                <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal 1 &mdash; Server</div></div>
+                <div class="terminal-body"><span class="prompt">~/tcp-lab $ </span><span class="user-input">python3 server.py</span>
+<span class="success">Server listening on 127.0.0.1:65432</span>
+<span class="output">&lt;cursor sits here, waiting...&gt;</span></div>
+            </div>
+            <div class="journey-what-happens">
+                <strong>What's happening:</strong> Your server is now alive and listening. The message confirms it bound to address <code>127.0.0.1</code> (your own machine) on port <code>65432</code>. The program appears "frozen" &mdash; that is normal. It is blocking on <code>accept()</code>, patiently waiting for a client to connect. <strong>Do not close this terminal.</strong>
+            </div>
+        </div>
+
+        <div class="journey-step milestone" data-step="&#10003;">
+            <h4>Checkpoint: Server is running</h4>
+            <p>Your terminal shows "Server listening" and the cursor is not moving. This is correct. The server is doing its job: waiting. Leave it running and move on.</p>
+        </div>
+
+    </div>
+
+    <!-- ===== PHASE 3: First Client ===== -->
+    <h3>Phase 3: Connecting a Client &mdash; Your First Conversation</h3>
+    <p>The server is waiting. Now you open a <strong>second</strong> terminal to act as the client &mdash; the one who "calls" the server.</p>
+
+    <div class="journey-timeline">
+
+        <div class="journey-step" data-step="1">
+            <h4>Open a second terminal</h4>
+            <p class="context">Do not close the first terminal where the server is running.</p>
+            <p>
+                Open a brand new terminal window or tab. Navigate to your project folder again with
+                <code>cd tcp-lab</code>. You now have two terminals: one running the server, one for the client.
+            </p>
+        </div>
+
+        <div class="journey-step" data-step="2">
+            <h4>Create and run the client</h4>
+            <p class="context">You should have already saved <code>client.py</code> from <a href="#part2">Part 2</a> in your editor.</p>
+
+            <div class="scenario-box">
+                <h4>Scenario: Sending your first message</h4>
+                <p class="scenario-desc">Watch what happens across both terminals as you type a message.</p>
+                <div class="journey-cols">
+                    <div>
+                        <div class="journey-col-label">Terminal 2 &mdash; Client</div>
+                        <div class="terminal-mock">
+                            <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal 2</div></div>
+                            <div class="terminal-body"><span class="prompt">~/tcp-lab $ </span><span class="user-input">python3 client.py</span>
+<span class="success">Connected to 127.0.0.1:65432</span>
+<span class="highlight">Enter message (or 'quit' to exit): </span><span class="user-input">Hello, TCP!</span>
+<span class="success">Server echoed: Hello, TCP!</span>
+<span class="highlight">Enter message (or 'quit' to exit): </span><span class="output">&lt;waiting for you...&gt;</span></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="journey-col-label">Terminal 1 &mdash; Server</div>
+                        <div class="terminal-mock">
+                            <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal 1</div></div>
+                            <div class="terminal-body"><span class="success">Server listening on 127.0.0.1:65432</span>
+<span class="success">Connected by ('127.0.0.1', 52413)</span>
+<span class="output">Received: Hello, TCP!</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="journey-what-happens">
+                <strong>What's happening step by step:</strong>
+                <ol>
+                    <li>The client program runs and calls <code>connect()</code> &mdash; this triggers the TCP three-way handshake behind the scenes</li>
+                    <li>The server's <code>accept()</code> unblocks because a client connected &mdash; it prints the client's address</li>
+                    <li>You type "Hello, TCP!" in the client &mdash; the client encodes it to bytes and sends it over the network</li>
+                    <li>The server receives the bytes, prints the message, and sends the same bytes back (echo)</li>
+                    <li>The client receives the echo and displays "Server echoed: Hello, TCP!"</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="journey-step" data-step="3">
+            <h4>Disconnect the client</h4>
+            <p class="context">You are done chatting with the echo server.</p>
+
+            <div class="journey-cols">
+                <div>
+                    <div class="journey-col-label">Terminal 2 &mdash; Client</div>
+                    <div class="terminal-mock">
+                        <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal 2</div></div>
+                        <div class="terminal-body"><span class="highlight">Enter message (or 'quit' to exit): </span><span class="user-input">quit</span>
+<span class="output">Disconnected.</span></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="journey-col-label">Terminal 1 &mdash; Server</div>
+                    <div class="terminal-mock">
+                        <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal 1</div></div>
+                        <div class="terminal-body"><span class="output">Client disconnected.</span>
+<span class="output">Server shut down.</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="journey-what-happens">
+                <strong>What's happening:</strong> Typing "quit" closes the client's socket. The server detects this because <code>recv()</code> returns empty bytes (<code>b''</code>), which signals the connection is closed. This basic server then shuts itself down too.
+            </div>
+        </div>
+
+        <div class="journey-step milestone" data-step="&#10003;">
+            <h4>Checkpoint: You just had a network conversation</h4>
+            <p>Two programs on your computer just talked to each other over TCP. The client sent a message, the server received it and sent it back. This is the foundation of all networked applications.</p>
+        </div>
+
+    </div>
+
+    <!-- ===== PHASE 4: Multiple Clients ===== -->
+    <h3>Phase 4: Multiple Clients at Once</h3>
+    <p>The basic server had a limitation: only one client at a time. Now you upgrade to a server that handles many clients simultaneously.</p>
+
+    <div class="journey-timeline">
+
+        <div class="journey-step" data-step="1">
+            <h4>Create the multi-client server and start it</h4>
+            <p class="context">Save <code>server_multi.py</code> from <a href="#part3">Part 3</a>, then run it.</p>
+            <div class="terminal-mock">
+                <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal 1 &mdash; Multi-Client Server</div></div>
+                <div class="terminal-body"><span class="prompt">~/tcp-lab $ </span><span class="user-input">python3 server_multi.py</span>
+<span class="success">Server listening on 127.0.0.1:65432</span></div>
+            </div>
+        </div>
+
+        <div class="journey-step" data-step="2">
+            <h4>Connect two clients at the same time</h4>
+            <p class="context">Open Terminal 2 and Terminal 3 and run <code>python3 client.py</code> in each.</p>
+
+            <div class="scenario-box">
+                <h4>Scenario: Two users, one server</h4>
+                <p class="scenario-desc">Both clients connect, and each can send messages independently.</p>
+                <div class="terminal-mock">
+                    <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal 1 &mdash; Server (observe the output)</div></div>
+                    <div class="terminal-body"><span class="success">Server listening on 127.0.0.1:65432</span>
+<span class="success">[NEW CONNECTION] ('127.0.0.1', 52413)</span>
+<span class="output">[ACTIVE CONNECTIONS] 1</span>
+<span class="success">[NEW CONNECTION] ('127.0.0.1', 52414)</span>
+<span class="output">[ACTIVE CONNECTIONS] 2</span>
+<span class="output">[('127.0.0.1', 52413)] Hello from client 1</span>
+<span class="output">[('127.0.0.1', 52414)] Hello from client 2</span></div>
+                </div>
+            </div>
+
+            <div class="journey-what-happens">
+                <strong>What's happening:</strong> The multi-client server creates a new <strong>thread</strong> for every client that connects. Each thread handles one client independently. This is why you see "[ACTIVE CONNECTIONS] 2" &mdash; the main thread accepted both connections and handed each off to its own handler. Both clients get echoes without interfering with each other.
+            </div>
+        </div>
+
+        <div class="journey-step" data-step="3">
+            <h4>Disconnect one client &mdash; the other keeps working</h4>
+            <p class="context">Type "quit" in Terminal 2 to disconnect one client.</p>
+            <div class="journey-cols">
+                <div>
+                    <div class="journey-col-label">Terminal 2 &mdash; Client 1</div>
+                    <div class="terminal-mock">
+                        <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal 2</div></div>
+                        <div class="terminal-body"><span class="highlight">Enter message (or 'quit' to exit): </span><span class="user-input">quit</span>
+<span class="output">Disconnected.</span></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="journey-col-label">Terminal 1 &mdash; Server</div>
+                    <div class="terminal-mock">
+                        <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal 1</div></div>
+                        <div class="terminal-body"><span class="output">[DISCONNECTED] ('127.0.0.1', 52413)</span></div>
+                    </div>
+                </div>
+            </div>
+            <p>Meanwhile, Client 2 in Terminal 3 continues sending and receiving messages without interruption.</p>
+        </div>
+
+        <div class="journey-step milestone" data-step="&#10003;">
+            <h4>Checkpoint: Multi-client server works</h4>
+            <p>You've confirmed the server can handle multiple clients at the same time. One client leaving does not affect the others. This is the power of threading.</p>
+        </div>
+
+    </div>
+
+    <!-- ===== PHASE 5: Chat Application ===== -->
+    <h3>Phase 5: The Full Chat Application</h3>
+    <p>This is the final product. Instead of echoing messages back, the server now <strong>broadcasts</strong> each message to all other users &mdash; a real group chat.</p>
+
+    <div class="journey-timeline">
+
+        <div class="journey-step" data-step="1">
+            <h4>Start the chat server</h4>
+            <p class="context">Save <code>chat_server.py</code> and <code>chat_client.py</code> from <a href="#part4">Part 4</a>.</p>
+            <div class="terminal-mock">
+                <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal 1 &mdash; Chat Server</div></div>
+                <div class="terminal-body"><span class="prompt">~/tcp-lab $ </span><span class="user-input">python3 chat_server.py</span>
+<span class="success">Chat server running on 127.0.0.1:65432</span></div>
+            </div>
+        </div>
+
+        <div class="journey-step" data-step="2">
+            <h4>Connect as Alice (first user)</h4>
+            <p class="context">Open Terminal 2 and run the chat client.</p>
+            <div class="terminal-mock">
+                <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal 2 &mdash; Alice</div></div>
+                <div class="terminal-body"><span class="prompt">~/tcp-lab $ </span><span class="user-input">python3 chat_client.py</span>
+<span class="highlight">Enter your nickname: </span><span class="user-input">Alice</span>
+<span class="success">Welcome, Alice! Type messages to chat.</span>
+<span class="output">&lt;waiting for messages...&gt;</span></div>
+            </div>
+        </div>
+
+        <div class="journey-step" data-step="3">
+            <h4>Connect as Bob (second user)</h4>
+            <p class="context">Open Terminal 3 and run another chat client.</p>
+            <div class="journey-cols">
+                <div>
+                    <div class="journey-col-label">Terminal 3 &mdash; Bob joins</div>
+                    <div class="terminal-mock">
+                        <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal 3</div></div>
+                        <div class="terminal-body"><span class="prompt">~/tcp-lab $ </span><span class="user-input">python3 chat_client.py</span>
+<span class="highlight">Enter your nickname: </span><span class="user-input">Bob</span>
+<span class="success">Welcome, Bob! Type messages to chat.</span></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="journey-col-label">Terminal 2 &mdash; Alice sees the notification</div>
+                    <div class="terminal-mock">
+                        <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal 2</div></div>
+                        <div class="terminal-body"><span class="highlight">** Bob has joined the chat **</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="journey-what-happens">
+                <strong>What's happening:</strong> When Bob connects, the server broadcasts a join notification to all existing users (Alice). Alice sees it appear in her terminal automatically, even though she did not press anything &mdash; this works because her client has a separate receive thread running in the background.
+            </div>
+        </div>
+
+        <div class="journey-step" data-step="4">
+            <h4>Have a conversation</h4>
+            <p class="context">Alice and Bob exchange messages.</p>
+
+            <div class="scenario-box">
+                <h4>Scenario: A real-time group chat</h4>
+                <p class="scenario-desc">Watch messages flow between users in real time.</p>
+                <div class="journey-cols">
+                    <div>
+                        <div class="journey-col-label">Terminal 2 &mdash; Alice's view</div>
+                        <div class="terminal-mock">
+                            <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal 2 &mdash; Alice</div></div>
+                            <div class="terminal-body"><span class="user-input">Hey Bob, can you hear me?</span>
+<span class="output">Bob: Loud and clear, Alice!</span>
+<span class="user-input">TCP is pretty cool.</span>
+<span class="output">Bob: Right? Reliable delivery!</span></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="journey-col-label">Terminal 3 &mdash; Bob's view</div>
+                        <div class="terminal-mock">
+                            <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal 3 &mdash; Bob</div></div>
+                            <div class="terminal-body"><span class="output">Alice: Hey Bob, can you hear me?</span>
+<span class="user-input">Loud and clear, Alice!</span>
+<span class="output">Alice: TCP is pretty cool.</span>
+<span class="user-input">Right? Reliable delivery!</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="journey-what-happens">
+                <strong>What's happening:</strong> Each time a user types a message and presses Enter, the client sends it to the server. The server prepends the sender's nickname and broadcasts it to every <em>other</em> connected client. The sender does not receive their own message back &mdash; they already see what they typed. This is how group chat works at its core.
+            </div>
+        </div>
+
+        <div class="journey-step" data-step="5">
+            <h4>Someone leaves the chat</h4>
+            <p class="context">Bob types <code>/quit</code> to disconnect.</p>
+            <div class="journey-cols">
+                <div>
+                    <div class="journey-col-label">Terminal 3 &mdash; Bob</div>
+                    <div class="terminal-mock">
+                        <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal 3</div></div>
+                        <div class="terminal-body"><span class="user-input">/quit</span>
+<span class="output">Disconnected.</span></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="journey-col-label">Terminal 2 &mdash; Alice</div>
+                    <div class="terminal-mock">
+                        <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal 2</div></div>
+                        <div class="terminal-body"><span class="highlight">** Bob has left the chat **</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="journey-what-happens">
+                <strong>What's happening:</strong> Bob's client closes the socket. The server detects the disconnection, removes Bob from the clients dictionary, and broadcasts a leave notification to everyone still connected.
+            </div>
+        </div>
+
+        <div class="journey-step milestone" data-step="&#10003;">
+            <h4>Checkpoint: You built a working chat application</h4>
+            <p>You now have a fully functional multi-user chat program. Multiple people can connect, pick nicknames, send messages to the group, and disconnect gracefully. This is the same basic architecture used by real messaging applications.</p>
+        </div>
+
+    </div>
+
+    <!-- ===== Quick Reference ===== -->
+    <h3>Quick Reference: Complete Session at a Glance</h3>
+    <p>Here is the entire lab process condensed into a single view, showing what you type in each terminal from start to finish:</p>
+
+    <div class="diagram">
+<pre>
+  YOU (the user)
+    │
+    ├─ 1. Open computer, open editor + terminal
+    │
+    ├─ 2. Verify: python3 --version
+    │     Create:  mkdir tcp-lab && cd tcp-lab
+    │
+    ├─ 3. Write server.py in editor
+    │     Run in Terminal 1:  python3 server.py        ──▶ "Server listening..."
+    │
+    ├─ 4. Write client.py in editor
+    │     Run in Terminal 2:  python3 client.py         ──▶ "Connected..."
+    │     Type messages     ◀── server echoes them back
+    │     Type "quit"       ──▶ both programs exit
+    │
+    ├─ 5. Write server_multi.py in editor
+    │     Run in Terminal 1:  python3 server_multi.py   ──▶ "Server listening..."
+    │     Run in Terminal 2:  python3 client.py          ──▶ Client 1 connected
+    │     Run in Terminal 3:  python3 client.py          ──▶ Client 2 connected
+    │     Both clients work simultaneously
+    │
+    └─ 6. Write chat_server.py + chat_client.py
+          Run in Terminal 1:  python3 chat_server.py    ──▶ "Chat server running..."
+          Run in Terminal 2:  python3 chat_client.py    ──▶ Enter nickname: Alice
+          Run in Terminal 3:  python3 chat_client.py    ──▶ Enter nickname: Bob
+          Alice and Bob chat in real time!
+          Type "/quit" to leave
+</pre>
+    </div>
+
+    <div class="callout callout-success">
+        <strong>Now you know the full journey.</strong>
+        You have seen exactly what each step looks like from a real user's perspective &mdash; what you type, what the screen shows, and what is happening behind the scenes. Continue to the <a href="#background">Background</a> section to learn the theory, then follow <a href="#part1">Parts 1&ndash;4</a> to build it yourself.
+    </div>
+
 </section>
 
 <!-- ============ BACKGROUND ============ -->
