@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TCP Programming Lab</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --accent: #10b981;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --code-bg: #1e293b;
+            --code-text: #e2e8f0;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --success: #10b981;
+            --info: #3b82f6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 0 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 0.25rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            overflow-x: auto;
+        }
+
+        nav a {
+            display: block;
+            padding: 0.85rem 1rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            white-space: nowrap;
+            border-bottom: 2px solid transparent;
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        main {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        section {
+            margin-bottom: 3rem;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            color: var(--text);
+            margin: 1.5rem 0 0.75rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .callout {
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            margin: 1.25rem 0;
+            border-left: 4px solid;
+        }
+
+        .callout-info {
+            background: #eff6ff;
+            border-color: var(--info);
+        }
+
+        .callout-warning {
+            background: #fffbeb;
+            border-color: var(--warning);
+        }
+
+        .callout-success {
+            background: #ecfdf5;
+            border-color: var(--success);
+        }
+
+        .callout-error {
+            background: #fef2f2;
+            border-color: var(--error);
+        }
+
+        .callout strong {
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        pre {
+            background: var(--code-bg);
+            color: var(--code-text);
+            padding: 1.25rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-size: 0.875rem;
+            line-height: 1.6;
+        }
+
+        code {
+            font-family: 'SF Mono', 'Fira Code', 'Fira Mono', Menlo, Consolas, monospace;
+        }
+
+        p code,
+        li code {
+            background: #f1f5f9;
+            padding: 0.15em 0.4em;
+            border-radius: 4px;
+            font-size: 0.9em;
+            color: var(--primary-dark);
+        }
+
+        .keyword { color: #c084fc; }
+        .string { color: #34d399; }
+        .comment { color: #94a3b8; font-style: italic; }
+        .func { color: #60a5fa; }
+        .type { color: #fbbf24; }
+        .number { color: #f472b6; }
+
+        ol, ul {
+            margin: 0.75rem 0 1rem 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.4rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.925rem;
+        }
+
+        th, td {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            border: 1px solid var(--border);
+        }
+
+        th {
+            background: #f1f5f9;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        tr:nth-child(even) {
+            background: #fafbfc;
+        }
+
+        .diagram {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.25rem 0;
+            text-align: center;
+            overflow-x: auto;
+        }
+
+        .diagram pre {
+            background: transparent;
+            color: var(--text);
+            display: inline-block;
+            text-align: left;
+            padding: 0;
+            margin: 0;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .task-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.25rem 0;
+        }
+
+        .task-box h4 {
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            font-size: 1.05rem;
+        }
+
+        .quiz {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.25rem 0;
+        }
+
+        .quiz h4 {
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .quiz label {
+            display: block;
+            padding: 0.5rem 0.75rem;
+            margin: 0.3rem 0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .quiz label:hover {
+            background: #f1f5f9;
+        }
+
+        .quiz input[type="radio"] {
+            margin-right: 0.5rem;
+        }
+
+        .quiz button {
+            margin-top: 0.75rem;
+            padding: 0.5rem 1.25rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .quiz button:hover {
+            background: var(--primary-dark);
+        }
+
+        .quiz .feedback {
+            margin-top: 0.75rem;
+            padding: 0.75rem;
+            border-radius: 6px;
+            display: none;
+            font-weight: 500;
+        }
+
+        .quiz .feedback.correct {
+            background: #ecfdf5;
+            color: #065f46;
+            display: block;
+        }
+
+        .quiz .feedback.incorrect {
+            background: #fef2f2;
+            color: #991b1b;
+            display: block;
+        }
+
+        .step-counter {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+
+        .checklist {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .checklist li {
+            padding: 0.4rem 0;
+        }
+
+        .checklist input[type="checkbox"] {
+            margin-right: 0.5rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            border-top: 1px solid var(--border);
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.6rem; }
+            main { padding: 1.5rem 1rem; }
+            pre { font-size: 0.8rem; padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>TCP Programming Lab</h1>
+    <p>Build client-server applications using TCP sockets in Python</p>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="#overview" class="active">Overview</a></li>
+        <li><a href="#background">Background</a></li>
+        <li><a href="#handshake">3-Way Handshake</a></li>
+        <li><a href="#setup">Setup</a></li>
+        <li><a href="#part1">Part 1: Server</a></li>
+        <li><a href="#part2">Part 2: Client</a></li>
+        <li><a href="#part3">Part 3: Multi-Client</a></li>
+        <li><a href="#part4">Part 4: Chat App</a></li>
+        <li><a href="#troubleshooting">Troubleshooting</a></li>
+        <li><a href="#questions">Questions</a></li>
+    </ul>
+</nav>
+
+<main>
+
+<!-- ============ OVERVIEW ============ -->
+<section id="overview">
+    <h2>Lab Overview</h2>
+    <p>
+        In this lab you will learn how TCP (Transmission Control Protocol) works and build
+        networked applications using Python's <code>socket</code> module. You will progress
+        from a simple echo server to a fully functional multi-user chat application.
+    </p>
+
+    <h3>Learning Objectives</h3>
+    <ul>
+        <li>Understand the TCP/IP model and how TCP provides reliable, ordered communication</li>
+        <li>Explain the TCP three-way handshake and connection teardown</li>
+        <li>Write a TCP server that listens for and accepts connections</li>
+        <li>Write a TCP client that connects to a server and exchanges data</li>
+        <li>Handle multiple simultaneous clients using threading</li>
+        <li>Build a real-time chat application over TCP</li>
+    </ul>
+
+    <h3>Prerequisites</h3>
+    <ul>
+        <li>Python 3.8 or later installed</li>
+        <li>Basic Python knowledge (functions, loops, strings)</li>
+        <li>Familiarity with the command line / terminal</li>
+        <li>A text editor or IDE</li>
+    </ul>
+
+    <div class="callout callout-info">
+        <strong>Estimated Time</strong>
+        This lab is divided into four parts. Each part builds on the previous one. Complete them in order.
+    </div>
+</section>
+
+<!-- ============ BACKGROUND ============ -->
+<section id="background">
+    <h2>Background: TCP/IP Fundamentals</h2>
+
+    <h3>What is TCP?</h3>
+    <p>
+        TCP (Transmission Control Protocol) is a <strong>connection-oriented</strong>, <strong>reliable</strong>
+        transport-layer protocol. It guarantees that data sent from one host arrives at the other
+        host completely, in order, and without errors. It does this through:
+    </p>
+    <ul>
+        <li><strong>Sequencing</strong> &mdash; each byte of data is numbered so the receiver can reassemble segments in order</li>
+        <li><strong>Acknowledgements</strong> &mdash; the receiver confirms which bytes it has received</li>
+        <li><strong>Retransmission</strong> &mdash; lost segments are automatically resent</li>
+        <li><strong>Flow control</strong> &mdash; the receiver advertises a window size to prevent buffer overflow</li>
+        <li><strong>Congestion control</strong> &mdash; the sender adapts its rate to avoid overwhelming the network</li>
+    </ul>
+
+    <h3>TCP vs UDP</h3>
+    <table>
+        <thead>
+            <tr><th>Feature</th><th>TCP</th><th>UDP</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Connection</td><td>Connection-oriented (handshake)</td><td>Connectionless</td></tr>
+            <tr><td>Reliability</td><td>Guaranteed delivery</td><td>Best-effort delivery</td></tr>
+            <tr><td>Ordering</td><td>In-order delivery</td><td>No ordering guarantee</td></tr>
+            <tr><td>Speed</td><td>Slower (overhead for reliability)</td><td>Faster (minimal overhead)</td></tr>
+            <tr><td>Use cases</td><td>Web, email, file transfer, SSH</td><td>DNS, video streaming, gaming</td></tr>
+        </tbody>
+    </table>
+
+    <h3>The TCP/IP Model</h3>
+    <div class="diagram">
+<pre>
+ ┌─────────────────────────────┐
+ │     Application Layer       │  HTTP, FTP, SSH, SMTP, DNS
+ ├─────────────────────────────┤
+ │     Transport Layer         │  TCP, UDP   ← <strong>You are here</strong>
+ ├─────────────────────────────┤
+ │     Internet Layer          │  IP, ICMP, ARP
+ ├─────────────────────────────┤
+ │     Network Access Layer    │  Ethernet, Wi-Fi
+ └─────────────────────────────┘
+</pre>
+    </div>
+    <p>
+        When you create a TCP socket in Python, the operating system handles everything below the
+        transport layer. Your code works at the boundary between the application and transport layers.
+    </p>
+
+    <h3>Sockets</h3>
+    <p>
+        A <strong>socket</strong> is an endpoint for network communication. It is identified by an
+        IP address and a port number. Think of the IP address as a building's street address and
+        the port number as a specific apartment number within that building.
+    </p>
+    <table>
+        <thead>
+            <tr><th>Term</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+            <tr><td><code>IP Address</code></td><td>Identifies a host on the network (e.g., <code>127.0.0.1</code> for localhost)</td></tr>
+            <tr><td><code>Port</code></td><td>A 16-bit number (0-65535) identifying a specific service on a host</td></tr>
+            <tr><td><code>Socket</code></td><td>Combination of IP + port used as a communication endpoint</td></tr>
+            <tr><td><code>localhost</code></td><td>Refers to the current machine (<code>127.0.0.1</code>)</td></tr>
+        </tbody>
+    </table>
+</section>
+
+<!-- ============ THREE-WAY HANDSHAKE ============ -->
+<section id="handshake">
+    <h2>The TCP Three-Way Handshake</h2>
+    <p>
+        Before any data can be exchanged, TCP establishes a connection using a <strong>three-way handshake</strong>.
+        This ensures both sides are ready to communicate and agree on initial sequence numbers.
+    </p>
+
+    <div class="diagram">
+<pre>
+    Client                              Server
+      │                                    │
+      │──── SYN (seq=x) ─────────────────▶│  1. Client sends SYN
+      │                                    │
+      │◀─── SYN-ACK (seq=y, ack=x+1) ────│  2. Server responds with SYN-ACK
+      │                                    │
+      │──── ACK (ack=y+1) ───────────────▶│  3. Client sends ACK
+      │                                    │
+      │        Connection Established       │
+      │◀══════════ Data Transfer ═════════▶│
+      │                                    │
+</pre>
+    </div>
+
+    <ol>
+        <li><strong>SYN</strong> &mdash; The client sends a SYN (synchronize) segment with an initial sequence number <code>x</code></li>
+        <li><strong>SYN-ACK</strong> &mdash; The server responds with its own SYN and acknowledges the client's sequence number (<code>ack = x + 1</code>)</li>
+        <li><strong>ACK</strong> &mdash; The client acknowledges the server's sequence number (<code>ack = y + 1</code>), completing the handshake</li>
+    </ol>
+
+    <div class="callout callout-info">
+        <strong>In your code</strong>
+        The three-way handshake happens automatically when the client calls <code>connect()</code> and the server calls <code>accept()</code>.
+        You do not need to manually send SYN/ACK packets.
+    </div>
+
+    <h3>Connection Teardown (Four-Way)</h3>
+    <div class="diagram">
+<pre>
+    Client                              Server
+      │                                    │
+      │──── FIN ─────────────────────────▶│  1. Client initiates close
+      │◀─── ACK ─────────────────────────│  2. Server acknowledges
+      │◀─── FIN ─────────────────────────│  3. Server initiates close
+      │──── ACK ─────────────────────────▶│  4. Client acknowledges
+      │                                    │
+      │        Connection Closed            │
+</pre>
+    </div>
+    <p>
+        In your code, this happens when either side calls <code>close()</code> on the socket.
+    </p>
+
+    <!-- Quiz -->
+    <div class="quiz" id="quiz-handshake">
+        <h4>Knowledge Check: Three-Way Handshake</h4>
+        <p>What is the correct order of the TCP three-way handshake?</p>
+        <label><input type="radio" name="q-handshake" value="a"> ACK, SYN, SYN-ACK</label>
+        <label><input type="radio" name="q-handshake" value="b"> SYN, SYN-ACK, ACK</label>
+        <label><input type="radio" name="q-handshake" value="c"> SYN, ACK, SYN-ACK</label>
+        <label><input type="radio" name="q-handshake" value="d"> SYN-ACK, SYN, ACK</label>
+        <br>
+        <button onclick="checkAnswer('q-handshake', 'b', 'fb-handshake')">Check Answer</button>
+        <div class="feedback" id="fb-handshake"></div>
+    </div>
+</section>
+
+<!-- ============ SETUP ============ -->
+<section id="setup">
+    <h2>Environment Setup</h2>
+
+    <h3><span class="step-counter">1</span> Verify Python</h3>
+    <p>Open a terminal and confirm Python 3 is installed:</p>
+    <pre><code>python3 --version</code></pre>
+    <p>You should see <code>Python 3.8</code> or higher.</p>
+
+    <h3><span class="step-counter">2</span> Create a Project Folder</h3>
+    <pre><code>mkdir tcp-lab
+cd tcp-lab</code></pre>
+
+    <h3><span class="step-counter">3</span> Test the Socket Module</h3>
+    <p>Run a quick test to confirm the <code>socket</code> module is available:</p>
+    <pre><code>python3 -c "import socket; print(socket.gethostname())"</code></pre>
+    <p>If it prints your hostname, you're ready to go.</p>
+
+    <div class="callout callout-warning">
+        <strong>Firewall Note</strong>
+        If you are on a campus or corporate network, local firewall rules might block certain ports.
+        We will use port <code>65432</code> (an unprivileged port) throughout this lab. If that port
+        is blocked, try any port between <code>49152</code> and <code>65535</code>.
+    </div>
+</section>
+
+<!-- ============ PART 1: SERVER ============ -->
+<section id="part1">
+    <h2>Part 1: Building a TCP Server</h2>
+    <p>
+        We'll start by building a simple <strong>echo server</strong> &mdash; a server that receives
+        a message from a client and sends it right back.
+    </p>
+
+    <h3>The Socket API Flow (Server Side)</h3>
+    <div class="diagram">
+<pre>
+ ┌────────────┐
+ │  socket()  │  Create a TCP socket
+ └─────┬──────┘
+       ▼
+ ┌────────────┐
+ │   bind()   │  Bind to an address and port
+ └─────┬──────┘
+       ▼
+ ┌────────────┐
+ │  listen()  │  Start listening for connections
+ └─────┬──────┘
+       ▼
+ ┌────────────┐
+ │  accept()  │  Wait for and accept a client  ← blocks until a client connects
+ └─────┬──────┘
+       ▼
+ ┌────────────┐
+ │   recv()   │  Receive data from client
+ │   send()   │  Send data to client
+ └─────┬──────┘
+       ▼
+ ┌────────────┐
+ │  close()   │  Close the connection
+ └────────────┘
+</pre>
+    </div>
+
+    <h3>Server Code</h3>
+    <p>Create a file named <code>server.py</code>:</p>
+    <pre><code><span class="comment"># server.py - A simple TCP echo server</span>
+
+<span class="keyword">import</span> socket
+
+<span class="comment"># Configuration</span>
+HOST = <span class="string">'127.0.0.1'</span>   <span class="comment"># Localhost - only accept local connections</span>
+PORT = <span class="number">65432</span>          <span class="comment"># Port to listen on (non-privileged ports are > 1023)</span>
+
+<span class="comment"># Create a TCP socket</span>
+<span class="comment"># AF_INET = IPv4, SOCK_STREAM = TCP</span>
+server_socket = socket.<span class="func">socket</span>(socket.AF_INET, socket.SOCK_STREAM)
+
+<span class="comment"># Allow reuse of the address (prevents "Address already in use" errors)</span>
+server_socket.<span class="func">setsockopt</span>(socket.SOL_SOCKET, socket.SO_REUSEADDR, <span class="number">1</span>)
+
+<span class="comment"># Bind the socket to the address and port</span>
+server_socket.<span class="func">bind</span>((HOST, PORT))
+
+<span class="comment"># Listen for incoming connections (backlog of 1)</span>
+server_socket.<span class="func">listen</span>(<span class="number">1</span>)
+<span class="func">print</span>(<span class="string">f"Server listening on </span>{HOST}<span class="string">:</span>{PORT}<span class="string">"</span>)
+
+<span class="comment"># Accept a connection (blocks until a client connects)</span>
+client_socket, client_address = server_socket.<span class="func">accept</span>()
+<span class="func">print</span>(<span class="string">f"Connected by </span>{client_address}<span class="string">"</span>)
+
+<span class="comment"># Receive and echo data</span>
+<span class="keyword">while</span> <span class="keyword">True</span>:
+    data = client_socket.<span class="func">recv</span>(<span class="number">1024</span>)  <span class="comment"># Receive up to 1024 bytes</span>
+    <span class="keyword">if not</span> data:
+        <span class="func">print</span>(<span class="string">"Client disconnected."</span>)
+        <span class="keyword">break</span>
+    <span class="func">print</span>(<span class="string">f"Received: </span>{data.<span class="func">decode</span>()}<span class="string">"</span>)
+    client_socket.<span class="func">sendall</span>(data)  <span class="comment"># Echo the data back</span>
+
+<span class="comment"># Clean up</span>
+client_socket.<span class="func">close</span>()
+server_socket.<span class="func">close</span>()
+<span class="func">print</span>(<span class="string">"Server shut down."</span>)</code></pre>
+
+    <h3>Code Walkthrough</h3>
+    <table>
+        <thead>
+            <tr><th>Line / Call</th><th>What It Does</th></tr>
+        </thead>
+        <tbody>
+            <tr><td><code>socket.socket(AF_INET, SOCK_STREAM)</code></td><td>Creates a new IPv4 TCP socket</td></tr>
+            <tr><td><code>setsockopt(SO_REUSEADDR)</code></td><td>Allows the port to be reused immediately after the server stops</td></tr>
+            <tr><td><code>bind((HOST, PORT))</code></td><td>Associates the socket with a specific IP address and port</td></tr>
+            <tr><td><code>listen(1)</code></td><td>Puts the socket in listening mode; backlog of 1 pending connection</td></tr>
+            <tr><td><code>accept()</code></td><td>Blocks until a client connects, then returns a new socket for that client</td></tr>
+            <tr><td><code>recv(1024)</code></td><td>Reads up to 1024 bytes from the client</td></tr>
+            <tr><td><code>sendall(data)</code></td><td>Sends all data back to the client (handles partial sends internally)</td></tr>
+            <tr><td><code>close()</code></td><td>Closes the socket and releases the port</td></tr>
+        </tbody>
+    </table>
+
+    <div class="callout callout-info">
+        <strong>Why <code>sendall()</code> instead of <code>send()</code>?</strong>
+        <code>send()</code> may not transmit all the data in a single call. <code>sendall()</code>
+        keeps sending until all bytes have been delivered, which is safer for most use cases.
+    </div>
+
+    <div class="task-box">
+        <h4>Task 1: Run the Server</h4>
+        <ol>
+            <li>Open a terminal and run: <code>python3 server.py</code></li>
+            <li>You should see: <code>Server listening on 127.0.0.1:65432</code></li>
+            <li>The server is now waiting for a client &mdash; leave this terminal open</li>
+        </ol>
+    </div>
+</section>
+
+<!-- ============ PART 2: CLIENT ============ -->
+<section id="part2">
+    <h2>Part 2: Building a TCP Client</h2>
+    <p>
+        Now let's build a client that connects to our server, sends a message, and receives the echo response.
+    </p>
+
+    <h3>The Socket API Flow (Client Side)</h3>
+    <div class="diagram">
+<pre>
+ ┌────────────┐
+ │  socket()  │  Create a TCP socket
+ └─────┬──────┘
+       ▼
+ ┌────────────┐
+ │ connect()  │  Connect to the server  ← triggers the 3-way handshake
+ └─────┬──────┘
+       ▼
+ ┌────────────┐
+ │   send()   │  Send data to server
+ │   recv()   │  Receive data from server
+ └─────┬──────┘
+       ▼
+ ┌────────────┐
+ │  close()   │  Close the connection
+ └────────────┘
+</pre>
+    </div>
+
+    <h3>Client Code</h3>
+    <p>Create a file named <code>client.py</code>:</p>
+    <pre><code><span class="comment"># client.py - A simple TCP client</span>
+
+<span class="keyword">import</span> socket
+
+<span class="comment"># Configuration - must match the server</span>
+HOST = <span class="string">'127.0.0.1'</span>
+PORT = <span class="number">65432</span>
+
+<span class="comment"># Create a TCP socket</span>
+client_socket = socket.<span class="func">socket</span>(socket.AF_INET, socket.SOCK_STREAM)
+
+<span class="comment"># Connect to the server (triggers the 3-way handshake)</span>
+client_socket.<span class="func">connect</span>((HOST, PORT))
+<span class="func">print</span>(<span class="string">f"Connected to </span>{HOST}<span class="string">:</span>{PORT}<span class="string">"</span>)
+
+<span class="comment"># Send and receive messages in a loop</span>
+<span class="keyword">while</span> <span class="keyword">True</span>:
+    message = <span class="func">input</span>(<span class="string">"Enter message (or 'quit' to exit): "</span>)
+    <span class="keyword">if</span> message.lower() == <span class="string">'quit'</span>:
+        <span class="keyword">break</span>
+
+    <span class="comment"># Send the message (encode string to bytes)</span>
+    client_socket.<span class="func">sendall</span>(message.<span class="func">encode</span>())
+
+    <span class="comment"># Receive the echo response</span>
+    data = client_socket.<span class="func">recv</span>(<span class="number">1024</span>)
+    <span class="func">print</span>(<span class="string">f"Server echoed: </span>{data.<span class="func">decode</span>()}<span class="string">"</span>)
+
+<span class="comment"># Clean up</span>
+client_socket.<span class="func">close</span>()
+<span class="func">print</span>(<span class="string">"Disconnected."</span>)</code></pre>
+
+    <h3>Key Differences from Server</h3>
+    <ul>
+        <li>The client uses <code>connect()</code> instead of <code>bind()</code> + <code>listen()</code> + <code>accept()</code></li>
+        <li>The client does not need to bind to a specific port &mdash; the OS assigns an <strong>ephemeral port</strong> automatically</li>
+        <li>The client initiates the connection; the server waits for it</li>
+    </ul>
+
+    <div class="task-box">
+        <h4>Task 2: Test Client-Server Communication</h4>
+        <ol>
+            <li>Make sure the server from Part 1 is still running in one terminal</li>
+            <li>Open a <strong>second</strong> terminal and run: <code>python3 client.py</code></li>
+            <li>Type a message and press Enter &mdash; you should see it echoed back</li>
+            <li>Type <code>quit</code> to disconnect</li>
+        </ol>
+        <p>Expected output on the client:</p>
+        <pre><code>Connected to 127.0.0.1:65432
+Enter message (or 'quit' to exit): Hello, TCP!
+Server echoed: Hello, TCP!
+Enter message (or 'quit' to exit): quit
+Disconnected.</code></pre>
+        <p>Expected output on the server:</p>
+        <pre><code>Server listening on 127.0.0.1:65432
+Connected by ('127.0.0.1', 52413)
+Received: Hello, TCP!
+Client disconnected.
+Server shut down.</code></pre>
+    </div>
+
+    <div class="callout callout-warning">
+        <strong>Important: Encoding</strong>
+        TCP transmits raw bytes, not strings. You must <code>.encode()</code> strings before sending
+        and <code>.decode()</code> bytes after receiving. The default encoding is UTF-8.
+    </div>
+
+    <!-- Quiz -->
+    <div class="quiz" id="quiz-client">
+        <h4>Knowledge Check: Client vs Server</h4>
+        <p>Which function does the client call to initiate a TCP connection?</p>
+        <label><input type="radio" name="q-client" value="a"> <code>bind()</code></label>
+        <label><input type="radio" name="q-client" value="b"> <code>listen()</code></label>
+        <label><input type="radio" name="q-client" value="c"> <code>connect()</code></label>
+        <label><input type="radio" name="q-client" value="d"> <code>accept()</code></label>
+        <br>
+        <button onclick="checkAnswer('q-client', 'c', 'fb-client')">Check Answer</button>
+        <div class="feedback" id="fb-client"></div>
+    </div>
+</section>
+
+<!-- ============ PART 3: MULTI-CLIENT ============ -->
+<section id="part3">
+    <h2>Part 3: Handling Multiple Clients</h2>
+    <p>
+        Our server from Part 1 has a problem: it can only handle <strong>one client at a time</strong>.
+        When that client disconnects, the server shuts down. Let's fix that with <strong>threading</strong>.
+    </p>
+
+    <h3>Why Threading?</h3>
+    <p>
+        When the server calls <code>recv()</code>, it <strong>blocks</strong> &mdash; it waits until data
+        arrives. If we have only one thread, the server can't do anything else while waiting. By giving each
+        client its own thread, the server can handle many clients concurrently.
+    </p>
+
+    <div class="diagram">
+<pre>
+                    ┌────────────────┐
+                    │  Main Thread   │
+                    │  (accept loop) │
+                    └───────┬────────┘
+                            │
+              ┌─────────────┼─────────────┐
+              ▼             ▼             ▼
+     ┌──────────────┐ ┌──────────────┐ ┌──────────────┐
+     │   Thread 1   │ │   Thread 2   │ │   Thread 3   │
+     │  (Client A)  │ │  (Client B)  │ │  (Client C)  │
+     └──────────────┘ └──────────────┘ └──────────────┘
+</pre>
+    </div>
+
+    <h3>Multi-Client Server Code</h3>
+    <p>Create a file named <code>server_multi.py</code>:</p>
+    <pre><code><span class="comment"># server_multi.py - TCP server handling multiple clients with threading</span>
+
+<span class="keyword">import</span> socket
+<span class="keyword">import</span> threading
+
+HOST = <span class="string">'127.0.0.1'</span>
+PORT = <span class="number">65432</span>
+
+<span class="keyword">def</span> <span class="func">handle_client</span>(client_socket, client_address):
+    <span class="string">"""Handle communication with a single client."""</span>
+    <span class="func">print</span>(<span class="string">f"[NEW CONNECTION] </span>{client_address}<span class="string">"</span>)
+    <span class="keyword">try</span>:
+        <span class="keyword">while</span> <span class="keyword">True</span>:
+            data = client_socket.<span class="func">recv</span>(<span class="number">1024</span>)
+            <span class="keyword">if not</span> data:
+                <span class="keyword">break</span>
+            message = data.<span class="func">decode</span>()
+            <span class="func">print</span>(<span class="string">f"[</span>{client_address}<span class="string">] </span>{message}<span class="string">"</span>)
+            client_socket.<span class="func">sendall</span>(data)
+    <span class="keyword">except</span> <span class="type">ConnectionResetError</span>:
+        <span class="keyword">pass</span>
+    <span class="keyword">finally</span>:
+        client_socket.<span class="func">close</span>()
+        <span class="func">print</span>(<span class="string">f"[DISCONNECTED] </span>{client_address}<span class="string">"</span>)
+
+<span class="comment"># Create and configure server socket</span>
+server_socket = socket.<span class="func">socket</span>(socket.AF_INET, socket.SOCK_STREAM)
+server_socket.<span class="func">setsockopt</span>(socket.SOL_SOCKET, socket.SO_REUSEADDR, <span class="number">1</span>)
+server_socket.<span class="func">bind</span>((HOST, PORT))
+server_socket.<span class="func">listen</span>(<span class="number">5</span>)  <span class="comment"># Allow up to 5 pending connections</span>
+
+<span class="func">print</span>(<span class="string">f"Server listening on </span>{HOST}<span class="string">:</span>{PORT}<span class="string">"</span>)
+
+<span class="keyword">try</span>:
+    <span class="keyword">while</span> <span class="keyword">True</span>:
+        client_socket, client_address = server_socket.<span class="func">accept</span>()
+        <span class="comment"># Create a new thread for each client</span>
+        thread = threading.<span class="func">Thread</span>(
+            target=handle_client,
+            args=(client_socket, client_address),
+            daemon=<span class="keyword">True</span>
+        )
+        thread.<span class="func">start</span>()
+        <span class="func">print</span>(<span class="string">f"[ACTIVE CONNECTIONS] </span>{threading.<span class="func">active_count</span>() - <span class="number">1</span>}<span class="string">"</span>)
+<span class="keyword">except</span> <span class="type">KeyboardInterrupt</span>:
+    <span class="func">print</span>(<span class="string">"\nServer shutting down."</span>)
+<span class="keyword">finally</span>:
+    server_socket.<span class="func">close</span>()</code></pre>
+
+    <h3>What Changed?</h3>
+    <ul>
+        <li>The client-handling logic is now in a separate <code>handle_client()</code> function</li>
+        <li>Each new connection spawns a <strong>daemon thread</strong> that runs <code>handle_client()</code></li>
+        <li>The main thread loops back to <code>accept()</code> immediately, ready for the next client</li>
+        <li>The <code>listen(5)</code> backlog is increased to allow more pending connections</li>
+        <li>We handle <code>ConnectionResetError</code> gracefully (client crashes)</li>
+        <li><code>daemon=True</code> ensures threads close when the main program exits</li>
+    </ul>
+
+    <div class="task-box">
+        <h4>Task 3: Test Multiple Clients</h4>
+        <ol>
+            <li>Run the multi-client server: <code>python3 server_multi.py</code></li>
+            <li>Open <strong>two or more</strong> separate terminals and run <code>python3 client.py</code> in each</li>
+            <li>Send messages from each client and verify the server handles them all simultaneously</li>
+            <li>Disconnect one client and confirm the others keep working</li>
+        </ol>
+    </div>
+
+    <!-- Quiz -->
+    <div class="quiz" id="quiz-thread">
+        <h4>Knowledge Check: Threading</h4>
+        <p>Why do we set <code>daemon=True</code> when creating client threads?</p>
+        <label><input type="radio" name="q-thread" value="a"> It makes the threads run faster</label>
+        <label><input type="radio" name="q-thread" value="b"> It ensures threads stop when the main program exits</label>
+        <label><input type="radio" name="q-thread" value="c"> It prevents the threads from using too much memory</label>
+        <label><input type="radio" name="q-thread" value="d"> It is required for threading to work</label>
+        <br>
+        <button onclick="checkAnswer('q-thread', 'b', 'fb-thread')">Check Answer</button>
+        <div class="feedback" id="fb-thread"></div>
+    </div>
+</section>
+
+<!-- ============ PART 4: CHAT APPLICATION ============ -->
+<section id="part4">
+    <h2>Part 4: Building a Chat Application</h2>
+    <p>
+        Now let's put it all together to build a <strong>multi-user chat application</strong>. The server
+        will <strong>broadcast</strong> each message to all connected clients, rather than just echoing
+        it back to the sender.
+    </p>
+
+    <h3>Chat Server</h3>
+    <p>Create a file named <code>chat_server.py</code>:</p>
+    <pre><code><span class="comment"># chat_server.py - Multi-user TCP chat server</span>
+
+<span class="keyword">import</span> socket
+<span class="keyword">import</span> threading
+
+HOST = <span class="string">'127.0.0.1'</span>
+PORT = <span class="number">65432</span>
+
+<span class="comment"># Shared state: all connected clients</span>
+clients = {}       <span class="comment"># {socket: nickname}</span>
+clients_lock = threading.<span class="func">Lock</span>()
+
+<span class="keyword">def</span> <span class="func">broadcast</span>(message, sender_socket=<span class="keyword">None</span>):
+    <span class="string">"""Send a message to all clients except the sender."""</span>
+    <span class="keyword">with</span> clients_lock:
+        <span class="keyword">for</span> client_socket <span class="keyword">in</span> <span class="func">list</span>(clients):
+            <span class="keyword">if</span> client_socket != sender_socket:
+                <span class="keyword">try</span>:
+                    client_socket.<span class="func">sendall</span>(message.<span class="func">encode</span>())
+                <span class="keyword">except</span> <span class="type">Exception</span>:
+                    remove_client(client_socket)
+
+<span class="keyword">def</span> <span class="func">remove_client</span>(client_socket):
+    <span class="string">"""Remove a client and notify others."""</span>
+    <span class="keyword">with</span> clients_lock:
+        <span class="keyword">if</span> client_socket <span class="keyword">in</span> clients:
+            nickname = clients[client_socket]
+            <span class="keyword">del</span> clients[client_socket]
+            client_socket.<span class="func">close</span>()
+            <span class="func">print</span>(<span class="string">f"[LEFT] </span>{nickname}<span class="string">"</span>)
+    broadcast(<span class="string">f"** </span>{nickname}<span class="string"> has left the chat **"</span>)
+
+<span class="keyword">def</span> <span class="func">handle_client</span>(client_socket, client_address):
+    <span class="string">"""Handle a single chat client."""</span>
+    <span class="keyword">try</span>:
+        <span class="comment"># First message from client is their nickname</span>
+        client_socket.<span class="func">sendall</span>(<span class="string">"Enter your nickname: "</span>.<span class="func">encode</span>())
+        nickname = client_socket.<span class="func">recv</span>(<span class="number">1024</span>).<span class="func">decode</span>().<span class="func">strip</span>()
+        <span class="keyword">if not</span> nickname:
+            nickname = <span class="string">f"User-</span>{client_address[<span class="number">1</span>]}<span class="string">"</span>
+
+        <span class="keyword">with</span> clients_lock:
+            clients[client_socket] = nickname
+
+        <span class="func">print</span>(<span class="string">f"[JOINED] </span>{nickname}<span class="string"> (</span>{client_address}<span class="string">)"</span>)
+        broadcast(<span class="string">f"** </span>{nickname}<span class="string"> has joined the chat **"</span>, client_socket)
+        client_socket.<span class="func">sendall</span>(<span class="string">f"Welcome, </span>{nickname}<span class="string">! Type messages to chat.\n"</span>.<span class="func">encode</span>())
+
+        <span class="comment"># Main message loop</span>
+        <span class="keyword">while</span> <span class="keyword">True</span>:
+            data = client_socket.<span class="func">recv</span>(<span class="number">1024</span>)
+            <span class="keyword">if not</span> data:
+                <span class="keyword">break</span>
+            message = data.<span class="func">decode</span>().<span class="func">strip</span>()
+            <span class="keyword">if</span> message:
+                <span class="func">print</span>(<span class="string">f"[</span>{nickname}<span class="string">] </span>{message}<span class="string">"</span>)
+                broadcast(<span class="string">f"</span>{nickname}<span class="string">: </span>{message}<span class="string">"</span>, client_socket)
+    <span class="keyword">except</span> <span class="type">ConnectionResetError</span>:
+        <span class="keyword">pass</span>
+    <span class="keyword">finally</span>:
+        remove_client(client_socket)
+
+<span class="comment"># Start the server</span>
+server_socket = socket.<span class="func">socket</span>(socket.AF_INET, socket.SOCK_STREAM)
+server_socket.<span class="func">setsockopt</span>(socket.SOL_SOCKET, socket.SO_REUSEADDR, <span class="number">1</span>)
+server_socket.<span class="func">bind</span>((HOST, PORT))
+server_socket.<span class="func">listen</span>(<span class="number">5</span>)
+
+<span class="func">print</span>(<span class="string">f"Chat server running on </span>{HOST}<span class="string">:</span>{PORT}<span class="string">"</span>)
+
+<span class="keyword">try</span>:
+    <span class="keyword">while</span> <span class="keyword">True</span>:
+        client_socket, client_address = server_socket.<span class="func">accept</span>()
+        thread = threading.<span class="func">Thread</span>(
+            target=handle_client,
+            args=(client_socket, client_address),
+            daemon=<span class="keyword">True</span>
+        )
+        thread.<span class="func">start</span>()
+<span class="keyword">except</span> <span class="type">KeyboardInterrupt</span>:
+    <span class="func">print</span>(<span class="string">"\nChat server shutting down."</span>)
+<span class="keyword">finally</span>:
+    server_socket.<span class="func">close</span>()</code></pre>
+
+    <h3>Chat Client</h3>
+    <p>Create a file named <code>chat_client.py</code>:</p>
+    <pre><code><span class="comment"># chat_client.py - TCP chat client with send/receive threads</span>
+
+<span class="keyword">import</span> socket
+<span class="keyword">import</span> threading
+<span class="keyword">import</span> sys
+
+HOST = <span class="string">'127.0.0.1'</span>
+PORT = <span class="number">65432</span>
+
+<span class="keyword">def</span> <span class="func">receive_messages</span>(sock):
+    <span class="string">"""Continuously receive and display messages from the server."""</span>
+    <span class="keyword">while</span> <span class="keyword">True</span>:
+        <span class="keyword">try</span>:
+            data = sock.<span class="func">recv</span>(<span class="number">1024</span>)
+            <span class="keyword">if not</span> data:
+                <span class="func">print</span>(<span class="string">"\nDisconnected from server."</span>)
+                <span class="keyword">break</span>
+            <span class="func">print</span>(data.<span class="func">decode</span>())
+        <span class="keyword">except</span> <span class="type">ConnectionResetError</span>:
+            <span class="func">print</span>(<span class="string">"\nConnection lost."</span>)
+            <span class="keyword">break</span>
+        <span class="keyword">except</span> <span class="type">OSError</span>:
+            <span class="keyword">break</span>
+
+<span class="comment"># Connect to the chat server</span>
+client_socket = socket.<span class="func">socket</span>(socket.AF_INET, socket.SOCK_STREAM)
+<span class="keyword">try</span>:
+    client_socket.<span class="func">connect</span>((HOST, PORT))
+<span class="keyword">except</span> <span class="type">ConnectionRefusedError</span>:
+    <span class="func">print</span>(<span class="string">"Could not connect to server. Is it running?"</span>)
+    sys.<span class="func">exit</span>(<span class="number">1</span>)
+
+<span class="comment"># Start a thread to receive messages</span>
+recv_thread = threading.<span class="func">Thread</span>(target=receive_messages, args=(client_socket,), daemon=<span class="keyword">True</span>)
+recv_thread.<span class="func">start</span>()
+
+<span class="comment"># Receive and display the nickname prompt from server</span>
+<span class="keyword">import</span> time
+time.<span class="func">sleep</span>(<span class="number">0.3</span>)  <span class="comment"># Brief pause to receive the prompt</span>
+
+<span class="comment"># Main send loop</span>
+<span class="keyword">try</span>:
+    <span class="keyword">while</span> <span class="keyword">True</span>:
+        message = <span class="func">input</span>()
+        <span class="keyword">if</span> message.lower() == <span class="string">'/quit'</span>:
+            <span class="keyword">break</span>
+        client_socket.<span class="func">sendall</span>(message.<span class="func">encode</span>())
+<span class="keyword">except</span> (<span class="type">KeyboardInterrupt</span>, <span class="type">EOFError</span>):
+    <span class="keyword">pass</span>
+<span class="keyword">finally</span>:
+    client_socket.<span class="func">close</span>()
+    <span class="func">print</span>(<span class="string">"Disconnected."</span>)</code></pre>
+
+    <h3>How the Chat Application Works</h3>
+    <ol>
+        <li>The server maintains a dictionary of connected clients and their nicknames</li>
+        <li>When a client connects, the server asks for a nickname</li>
+        <li>Each message from a client is <strong>broadcast</strong> to all other connected clients</li>
+        <li>The client runs a <strong>separate thread</strong> for receiving messages, so it can send and receive simultaneously</li>
+        <li>A <strong>threading lock</strong> protects the shared <code>clients</code> dictionary from race conditions</li>
+    </ol>
+
+    <div class="task-box">
+        <h4>Task 4: Run the Chat Application</h4>
+        <ol>
+            <li>Start the chat server: <code>python3 chat_server.py</code></li>
+            <li>Open 2-3 additional terminals and run <code>python3 chat_client.py</code> in each</li>
+            <li>Enter a nickname when prompted</li>
+            <li>Send messages from different clients and watch them appear on the others</li>
+            <li>Type <code>/quit</code> to leave the chat</li>
+            <li>Observe the join/leave notifications</li>
+        </ol>
+    </div>
+
+    <div class="callout callout-success">
+        <strong>Congratulations!</strong>
+        You've built a working real-time chat application using TCP sockets. This is the same fundamental
+        approach used by many networked applications, from instant messaging to multiplayer games.
+    </div>
+</section>
+
+<!-- ============ TROUBLESHOOTING ============ -->
+<section id="troubleshooting">
+    <h2>Troubleshooting</h2>
+
+    <h3>Common Errors</h3>
+    <table>
+        <thead>
+            <tr><th>Error</th><th>Cause</th><th>Solution</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>OSError: [Errno 98] Address already in use</code></td>
+                <td>The port is still held by a previous run</td>
+                <td>Wait a moment and retry, or use <code>SO_REUSEADDR</code> (already included in our code)</td>
+            </tr>
+            <tr>
+                <td><code>ConnectionRefusedError</code></td>
+                <td>No server is listening on that address/port</td>
+                <td>Make sure the server is running before starting the client</td>
+            </tr>
+            <tr>
+                <td><code>ConnectionResetError</code></td>
+                <td>The other side closed the connection unexpectedly</td>
+                <td>Handle the exception in a <code>try/except</code> block (already done in our code)</td>
+            </tr>
+            <tr>
+                <td><code>BrokenPipeError</code></td>
+                <td>Trying to send data on a closed connection</td>
+                <td>Check if the connection is still open before sending</td>
+            </tr>
+            <tr>
+                <td><code>UnicodeDecodeError</code></td>
+                <td>Received bytes that aren't valid UTF-8</td>
+                <td>Use <code>.decode('utf-8', errors='replace')</code> for robustness</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Debugging Tips</h3>
+    <ul>
+        <li>Use <code>print()</code> statements to trace program flow and see what data is being sent/received</li>
+        <li>Check which processes are using a port: <code>lsof -i :65432</code> (macOS/Linux) or <code>netstat -ano | findstr 65432</code> (Windows)</li>
+        <li>Kill a stuck process using a port: <code>kill -9 &lt;PID&gt;</code></li>
+        <li>Use Wireshark to capture and inspect actual TCP packets on the loopback interface</li>
+    </ul>
+</section>
+
+<!-- ============ QUESTIONS ============ -->
+<section id="questions">
+    <h2>Review Questions</h2>
+
+    <div class="quiz" id="quiz-1">
+        <h4>Question 1</h4>
+        <p>What two parameters identify a socket on a network?</p>
+        <label><input type="radio" name="q1" value="a"> MAC address and port number</label>
+        <label><input type="radio" name="q1" value="b"> IP address and port number</label>
+        <label><input type="radio" name="q1" value="c"> Hostname and protocol</label>
+        <label><input type="radio" name="q1" value="d"> IP address and MAC address</label>
+        <br>
+        <button onclick="checkAnswer('q1', 'b', 'fb-1')">Check Answer</button>
+        <div class="feedback" id="fb-1"></div>
+    </div>
+
+    <div class="quiz" id="quiz-2">
+        <h4>Question 2</h4>
+        <p>What does <code>recv(1024)</code> return when the remote side closes the connection?</p>
+        <label><input type="radio" name="q2" value="a"> It raises a <code>ConnectionError</code></label>
+        <label><input type="radio" name="q2" value="b"> It returns the string <code>"closed"</code></label>
+        <label><input type="radio" name="q2" value="c"> It returns an empty bytes object <code>b''</code></label>
+        <label><input type="radio" name="q2" value="d"> It returns <code>None</code></label>
+        <br>
+        <button onclick="checkAnswer('q2', 'c', 'fb-2')">Check Answer</button>
+        <div class="feedback" id="fb-2"></div>
+    </div>
+
+    <div class="quiz" id="quiz-3">
+        <h4>Question 3</h4>
+        <p>Why is a threading lock used when accessing the shared <code>clients</code> dictionary in the chat server?</p>
+        <label><input type="radio" name="q3" value="a"> To make the server run faster</label>
+        <label><input type="radio" name="q3" value="b"> To prevent race conditions when multiple threads modify the dictionary simultaneously</label>
+        <label><input type="radio" name="q3" value="c"> To encrypt the client data</label>
+        <label><input type="radio" name="q3" value="d"> To limit the number of connected clients</label>
+        <br>
+        <button onclick="checkAnswer('q3', 'b', 'fb-3')">Check Answer</button>
+        <div class="feedback" id="fb-3"></div>
+    </div>
+
+    <div class="quiz" id="quiz-4">
+        <h4>Question 4</h4>
+        <p>What flag combination creates an IPv4 TCP socket?</p>
+        <label><input type="radio" name="q4" value="a"> <code>AF_INET, SOCK_DGRAM</code></label>
+        <label><input type="radio" name="q4" value="b"> <code>AF_INET6, SOCK_STREAM</code></label>
+        <label><input type="radio" name="q4" value="c"> <code>AF_INET, SOCK_STREAM</code></label>
+        <label><input type="radio" name="q4" value="d"> <code>AF_INET, SOCK_RAW</code></label>
+        <br>
+        <button onclick="checkAnswer('q4', 'c', 'fb-4')">Check Answer</button>
+        <div class="feedback" id="fb-4"></div>
+    </div>
+
+    <div class="quiz" id="quiz-5">
+        <h4>Question 5</h4>
+        <p>In our chat application, why does the client use a separate thread for receiving messages?</p>
+        <label><input type="radio" name="q5" value="a"> To make the program use less memory</label>
+        <label><input type="radio" name="q5" value="b"> Because Python requires threads for network operations</label>
+        <label><input type="radio" name="q5" value="c"> So the client can send and receive messages at the same time without blocking</label>
+        <label><input type="radio" name="q5" value="d"> To encrypt the messages before sending</label>
+        <br>
+        <button onclick="checkAnswer('q5', 'c', 'fb-5')">Check Answer</button>
+        <div class="feedback" id="fb-5"></div>
+    </div>
+
+    <h3>Submission Checklist</h3>
+    <ul class="checklist">
+        <li><input type="checkbox"> Completed Part 1 &mdash; Echo server runs and listens for connections</li>
+        <li><input type="checkbox"> Completed Part 2 &mdash; Client connects, sends messages, and receives echoes</li>
+        <li><input type="checkbox"> Completed Part 3 &mdash; Multi-client server handles 2+ clients simultaneously</li>
+        <li><input type="checkbox"> Completed Part 4 &mdash; Chat application broadcasts messages between users</li>
+        <li><input type="checkbox"> Answered all review questions above</li>
+    </ul>
+</section>
+
+</main>
+
+<footer>
+    <p>TCP Programming Lab &copy; 2025 &mdash; Built for CIS Networking Course</p>
+</footer>
+
+<script>
+    // Quiz answer checking
+    function checkAnswer(questionName, correctValue, feedbackId) {
+        const selected = document.querySelector(`input[name="${questionName}"]:checked`);
+        const feedback = document.getElementById(feedbackId);
+
+        if (!selected) {
+            feedback.className = 'feedback incorrect';
+            feedback.textContent = 'Please select an answer.';
+            return;
+        }
+
+        if (selected.value === correctValue) {
+            feedback.className = 'feedback correct';
+            feedback.textContent = 'Correct!';
+        } else {
+            feedback.className = 'feedback incorrect';
+            feedback.textContent = 'Incorrect. Try again!';
+        }
+    }
+
+    // Smooth scrolling for navigation
+    document.querySelectorAll('nav a').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            // Update active state
+            document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+
+    // Update active nav on scroll
+    window.addEventListener('scroll', function() {
+        const sections = document.querySelectorAll('section[id]');
+        let current = '';
+        sections.forEach(section => {
+            const top = section.offsetTop - 100;
+            if (window.scrollY >= top) {
+                current = section.getAttribute('id');
+            }
+        });
+        document.querySelectorAll('nav a').forEach(a => {
+            a.classList.remove('active');
+            if (a.getAttribute('href') === '#' + current) {
+                a.classList.add('active');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
