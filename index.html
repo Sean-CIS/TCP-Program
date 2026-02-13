@@ -1077,103 +1077,193 @@
         </div>
     </div>
 
-    <!-- Scene 3-A: Visual connection diagram -->
+    <!-- Scene 3-A: THE THREE-WAY HANDSHAKE — DEEP DIVE -->
     <div class="scene">
         <div class="scene-illustration">
-            <svg viewBox="0 0 600 200" width="100%" style="max-width:600px" role="img" aria-label="Client computer connecting to server computer with data packets flowing between them">
-                <!-- Client computer -->
-                <rect x="40" y="55" width="120" height="80" rx="8" fill="#1e293b"/>
-                <rect x="48" y="62" width="104" height="55" rx="3" fill="#0f172a"/>
-                <text x="60" y="80" font-size="8" fill="#58a6ff" font-family="monospace">$ python3</text>
-                <text x="60" y="92" font-size="8" fill="#58a6ff" font-family="monospace">  client.py</text>
-                <text x="60" y="106" font-size="7" fill="#3fb950" font-family="monospace">Connected!</text>
-                <rect x="78" y="135" width="40" height="5" rx="2" fill="#64748b"/>
-                <text x="100" y="160" font-size="10" fill="#3b82f6" font-family="sans-serif" font-weight="700" text-anchor="middle">CLIENT</text>
-                <text x="100" y="172" font-size="8" fill="#94a3b8" font-family="sans-serif" text-anchor="middle">Terminal 2</text>
+            <svg viewBox="0 0 620 340" width="100%" style="max-width:620px" role="img" aria-label="Detailed three-way handshake between client and server showing SYN with sequence number, SYN-ACK with acknowledgment, ACK, and state transitions on both sides">
+                <!-- Title -->
+                <text x="310" y="22" font-size="13" fill="#1e293b" font-family="sans-serif" font-weight="800" text-anchor="middle">THE THREE-WAY HANDSHAKE (in detail)</text>
 
-                <!-- Server computer -->
-                <rect x="440" y="55" width="120" height="80" rx="8" fill="#1e293b"/>
-                <rect x="448" y="62" width="104" height="55" rx="3" fill="#0f172a"/>
-                <text x="458" y="80" font-size="8" fill="#3fb950" font-family="monospace">Listening...</text>
-                <text x="458" y="92" font-size="8" fill="#3fb950" font-family="monospace">Connected by</text>
-                <text x="458" y="104" font-size="7" fill="#8b949e" font-family="monospace">('127...',52413)</text>
-                <rect x="478" y="135" width="40" height="5" rx="2" fill="#64748b"/>
-                <text x="500" y="160" font-size="10" fill="#10b981" font-family="sans-serif" font-weight="700" text-anchor="middle">SERVER</text>
-                <text x="500" y="172" font-size="8" fill="#94a3b8" font-family="sans-serif" text-anchor="middle">Terminal 1</text>
+                <!-- Client column -->
+                <rect x="30" y="38" width="140" height="30" rx="6" fill="#3b82f6"/>
+                <text x="100" y="58" font-size="10" fill="white" font-family="sans-serif" font-weight="700" text-anchor="middle">CLIENT</text>
+                <text x="100" y="78" font-size="8" fill="#64748b" font-family="monospace" text-anchor="middle">connect()</text>
 
-                <!-- Connection line -->
-                <line x1="160" y1="95" x2="440" y2="95" stroke="#3b82f6" stroke-width="2" stroke-dasharray="6,4"/>
+                <!-- Server column -->
+                <rect x="450" y="38" width="140" height="30" rx="6" fill="#10b981"/>
+                <text x="520" y="58" font-size="10" fill="white" font-family="sans-serif" font-weight="700" text-anchor="middle">SERVER</text>
+                <text x="520" y="78" font-size="8" fill="#64748b" font-family="monospace" text-anchor="middle">accept()</text>
 
-                <!-- SYN-ACK handshake visualization -->
-                <g opacity="0.9">
-                    <!-- SYN arrow -->
-                    <line x1="180" y1="75" x2="420" y2="75" stroke="#f59e0b" stroke-width="1.5"/>
-                    <polygon points="420,72 430,75 420,78" fill="#f59e0b"/>
-                    <text x="290" y="70" font-size="8" fill="#f59e0b" font-family="sans-serif" font-weight="600" text-anchor="middle">SYN</text>
-                    <!-- SYN-ACK arrow -->
-                    <line x1="420" y1="90" x2="180" y2="90" stroke="#8b5cf6" stroke-width="1.5"/>
-                    <polygon points="180,87 170,90 180,93" fill="#8b5cf6"/>
-                    <text x="290" y="88" font-size="8" fill="#8b5cf6" font-family="sans-serif" font-weight="600" text-anchor="middle">SYN-ACK</text>
-                    <!-- ACK arrow -->
-                    <line x1="180" y1="105" x2="420" y2="105" stroke="#10b981" stroke-width="1.5"/>
-                    <polygon points="420,102 430,105 420,108" fill="#10b981"/>
-                    <text x="290" y="118" font-size="8" fill="#10b981" font-family="sans-serif" font-weight="600" text-anchor="middle">ACK &mdash; Connected!</text>
-                </g>
+                <!-- Timeline lines -->
+                <line x1="100" y1="85" x2="100" y2="310" stroke="#3b82f6" stroke-width="2.5"/>
+                <line x1="520" y1="85" x2="520" y2="310" stroke="#10b981" stroke-width="2.5"/>
+
+                <!-- ===== STEP 1: SYN ===== -->
+                <!-- Client state -->
+                <rect x="5" y="90" width="90" height="20" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+                <text x="50" y="104" font-size="7" fill="#92400e" font-family="sans-serif" font-weight="600" text-anchor="middle">SYN_SENT</text>
+
+                <!-- SYN arrow -->
+                <line x1="115" y1="100" x2="500" y2="130" stroke="#f59e0b" stroke-width="2.5"/>
+                <polygon points="500,126 512,130 500,134" fill="#f59e0b"/>
+                <!-- SYN packet label -->
+                <rect x="220" y="96" width="180" height="32" rx="8" fill="#f59e0b"/>
+                <text x="310" y="110" font-size="8" fill="white" font-family="sans-serif" font-weight="700" text-anchor="middle">Step 1: SYN</text>
+                <text x="310" y="122" font-size="7.5" fill="#fef3c7" font-family="monospace" text-anchor="middle">seq=1000 (initial seq number)</text>
+                <!-- Animated packet -->
+                <circle r="5" fill="#f59e0b" opacity="0.8">
+                    <animateMotion dur="2s" repeatCount="indefinite" path="M115,100 L500,130"/>
+                </circle>
+                <!-- Annotation -->
+                <text x="310" y="90" font-size="7" fill="#92400e" font-family="sans-serif" font-style="italic" text-anchor="middle">"Hey, I want to talk. Here is my starting number."</text>
+
+                <!-- ===== STEP 2: SYN-ACK ===== -->
+                <!-- Server state -->
+                <rect x="530" y="140" width="90" height="20" rx="4" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1"/>
+                <text x="575" y="154" font-size="7" fill="#5b21b6" font-family="sans-serif" font-weight="600" text-anchor="middle">SYN_RECEIVED</text>
+
+                <!-- SYN-ACK arrow -->
+                <line x1="505" y1="165" x2="115" y2="195" stroke="#8b5cf6" stroke-width="2.5"/>
+                <polygon points="115,191 103,195 115,199" fill="#8b5cf6"/>
+                <!-- SYN-ACK packet label -->
+                <rect x="195" y="162" width="230" height="32" rx="8" fill="#8b5cf6"/>
+                <text x="310" y="176" font-size="8" fill="white" font-family="sans-serif" font-weight="700" text-anchor="middle">Step 2: SYN-ACK</text>
+                <text x="310" y="188" font-size="7.5" fill="#ede9fe" font-family="monospace" text-anchor="middle">seq=5000, ack=1001 (your seq + 1)</text>
+                <!-- Animated packet -->
+                <circle r="5" fill="#8b5cf6" opacity="0.8">
+                    <animateMotion dur="2s" repeatCount="indefinite" path="M505,165 L115,195" begin="0.7s"/>
+                </circle>
+                <!-- Annotation -->
+                <text x="310" y="156" font-size="7" fill="#5b21b6" font-family="sans-serif" font-style="italic" text-anchor="middle">"Got it. Here's MY number, and I confirm yours."</text>
+
+                <!-- ===== STEP 3: ACK ===== -->
+                <!-- Client state update -->
+                <rect x="5" y="200" width="90" height="20" rx="4" fill="#dcfce7" stroke="#10b981" stroke-width="1"/>
+                <text x="50" y="214" font-size="7" fill="#065f46" font-family="sans-serif" font-weight="600" text-anchor="middle">ESTABLISHED</text>
+
+                <!-- ACK arrow -->
+                <line x1="115" y1="225" x2="500" y2="250" stroke="#10b981" stroke-width="2.5"/>
+                <polygon points="500,246 512,250 500,254" fill="#10b981"/>
+                <!-- ACK packet label -->
+                <rect x="225" y="224" width="170" height="32" rx="8" fill="#10b981"/>
+                <text x="310" y="238" font-size="8" fill="white" font-family="sans-serif" font-weight="700" text-anchor="middle">Step 3: ACK</text>
+                <text x="310" y="250" font-size="7.5" fill="#d1fae5" font-family="monospace" text-anchor="middle">ack=5001 (your seq + 1)</text>
+                <!-- Animated packet -->
+                <circle r="5" fill="#10b981" opacity="0.8">
+                    <animateMotion dur="2s" repeatCount="indefinite" path="M115,225 L500,250" begin="1.4s"/>
+                </circle>
+                <!-- Annotation -->
+                <text x="310" y="218" font-size="7" fill="#065f46" font-family="sans-serif" font-style="italic" text-anchor="middle">"Confirmed. We both know each other's numbers. Let's go."</text>
+
+                <!-- Server state update -->
+                <rect x="530" y="255" width="90" height="20" rx="4" fill="#dcfce7" stroke="#10b981" stroke-width="1"/>
+                <text x="575" y="269" font-size="7" fill="#065f46" font-family="sans-serif" font-weight="600" text-anchor="middle">ESTABLISHED</text>
+
+                <!-- Connected bar -->
+                <rect x="100" y="286" width="420" height="22" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="1.5"/>
+                <text x="310" y="301" font-size="9" fill="#065f46" font-family="sans-serif" font-weight="700" text-anchor="middle">CONNECTION ESTABLISHED &mdash; Data can now flow in both directions</text>
             </svg>
         </div>
         <div class="scene-body">
             <div class="scene-label">Scene 5</div>
-            <h4>The client connects &mdash; the three-way handshake happens automatically</h4>
+            <h4>The Three-Way Handshake &mdash; what happens the instant you run <code>client.py</code></h4>
             <p class="scene-caption">
-                You open a <strong>second terminal</strong>, run <code>python3 client.py</code>, and the connection happens instantly.
-                Behind the scenes, the client and server performed a TCP three-way handshake (SYN, SYN-ACK, ACK) to establish a reliable connection. You don't need to code this &mdash; <code>connect()</code> and <code>accept()</code> handle it for you.
+                When you type <code>python3 client.py</code>, the client calls <code>connect()</code>. This single line of code triggers the entire three-way handshake shown above. The server's <code>accept()</code> completes on the other end. All three packets (SYN, SYN-ACK, ACK) are exchanged automatically by the operating system &mdash; you never see them, but they <strong>always</strong> happen.
             </p>
+            <div class="explain-card">
+                <div class="explain-title">Why does this matter?</div>
+                <p>The handshake accomplishes three critical things before any data is sent:</p>
+                <ol>
+                    <li><strong>Both sides agree to communicate</strong> &mdash; the server confirms it is willing to accept the connection</li>
+                    <li><strong>Initial sequence numbers are exchanged</strong> &mdash; the client picks <code>seq=1000</code>, the server picks <code>seq=5000</code>. These numbers are used to track every byte of data that follows, guaranteeing ordered and reliable delivery</li>
+                    <li><strong>Both sides reach the ESTABLISHED state</strong> &mdash; only after all three steps can data actually flow. If any step fails (e.g., server is not running), you get a <code>ConnectionRefusedError</code></li>
+                </ol>
+            </div>
+            <div class="explain-card">
+                <div class="explain-title">How your code maps to the handshake</div>
+                <table>
+                    <thead><tr><th>Your Python Code</th><th>What TCP Does</th><th>Handshake Role</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>server_socket.listen(1)</code></td><td>Server enters <strong>LISTEN</strong> state</td><td>Server is ready to receive SYN packets</td></tr>
+                        <tr><td><code>client_socket.connect((HOST, PORT))</code></td><td>Client sends <strong>SYN</strong>, enters SYN_SENT</td><td>Step 1 &mdash; the client initiates</td></tr>
+                        <tr><td><em>(OS handles automatically)</em></td><td>Server sends <strong>SYN-ACK</strong>, enters SYN_RECEIVED</td><td>Step 2 &mdash; the server responds</td></tr>
+                        <tr><td><em>(OS handles automatically)</em></td><td>Client sends <strong>ACK</strong>, both enter ESTABLISHED</td><td>Step 3 &mdash; connection confirmed</td></tr>
+                        <tr><td><code>server_socket.accept()</code> returns</td><td>Server hands you the new socket</td><td>Handshake complete &mdash; data can flow</td></tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
 
-    <!-- Scene 3-B: Message sent and echoed, with packet visualization -->
+    <!-- Scene 3-B: Data transfer with ACK visualization -->
     <div class="scene">
         <div class="scene-illustration">
-            <svg viewBox="0 0 600 180" width="100%" style="max-width:600px" role="img" aria-label="A message 'Hello TCP' travels as a packet from client to server and back">
+            <svg viewBox="0 0 600 200" width="100%" style="max-width:600px" role="img" aria-label="After the handshake, data packets travel from client to server and back, each with sequence and acknowledgment numbers">
+                <!-- Title -->
+                <text x="300" y="18" font-size="11" fill="#1e293b" font-family="sans-serif" font-weight="700" text-anchor="middle">DATA TRANSFER (after the handshake)</text>
+
                 <!-- Client -->
-                <rect x="30" y="40" width="100" height="65" rx="6" fill="#1e293b"/>
-                <rect x="36" y="46" width="88" height="42" rx="2" fill="#0f172a"/>
-                <text x="42" y="62" font-size="7" fill="#f0f6fc" font-family="monospace">Hello, TCP!</text>
-                <text x="42" y="76" font-size="7" fill="#3fb950" font-family="monospace">Echoed: Hello!</text>
-                <text x="80" y="125" font-size="9" fill="#3b82f6" font-family="sans-serif" font-weight="700" text-anchor="middle">CLIENT</text>
+                <rect x="20" y="30" width="100" height="55" rx="6" fill="#1e293b"/>
+                <rect x="26" y="36" width="88" height="35" rx="2" fill="#0f172a"/>
+                <text x="32" y="52" font-size="7" fill="#f0f6fc" font-family="monospace">Hello, TCP!</text>
+                <text x="32" y="64" font-size="7" fill="#3fb950" font-family="monospace">Echoed back!</text>
+                <text x="70" y="102" font-size="9" fill="#3b82f6" font-family="sans-serif" font-weight="700" text-anchor="middle">CLIENT</text>
 
                 <!-- Server -->
-                <rect x="470" y="40" width="100" height="65" rx="6" fill="#1e293b"/>
-                <rect x="476" y="46" width="88" height="42" rx="2" fill="#0f172a"/>
-                <text x="482" y="62" font-size="7" fill="#8b949e" font-family="monospace">Received:</text>
-                <text x="482" y="76" font-size="7" fill="#3fb950" font-family="monospace">Hello, TCP!</text>
-                <text x="520" y="125" font-size="9" fill="#10b981" font-family="sans-serif" font-weight="700" text-anchor="middle">SERVER</text>
+                <rect x="480" y="30" width="100" height="55" rx="6" fill="#1e293b"/>
+                <rect x="486" y="36" width="88" height="35" rx="2" fill="#0f172a"/>
+                <text x="492" y="52" font-size="7" fill="#8b949e" font-family="monospace">Received:</text>
+                <text x="492" y="64" font-size="7" fill="#3fb950" font-family="monospace">Hello, TCP!</text>
+                <text x="530" y="102" font-size="9" fill="#10b981" font-family="sans-serif" font-weight="700" text-anchor="middle">SERVER</text>
 
-                <!-- Packet going right (message) -->
-                <g class="anim-packet">
-                    <rect x="180" y="50" width="70" height="22" rx="6" fill="#3b82f6"/>
-                    <text x="190" y="64" font-size="7" fill="white" font-family="monospace">"Hello!"</text>
-                    <polygon points="250,56 260,61 250,66" fill="#3b82f6"/>
+                <!-- Data packet going right -->
+                <g>
+                    <rect x="155" y="35" width="145" height="26" rx="8" fill="#3b82f6"/>
+                    <text x="227" y="47" font-size="7" fill="white" font-family="sans-serif" font-weight="600" text-anchor="middle">sendall("Hello, TCP!")</text>
+                    <text x="227" y="57" font-size="6.5" fill="#bfdbfe" font-family="monospace" text-anchor="middle">seq=1001, 11 bytes of data</text>
+                    <circle r="4" fill="#60a5fa">
+                        <animateMotion dur="2s" repeatCount="indefinite" path="M130,48 L465,48"/>
+                    </circle>
                 </g>
-                <!-- Packet going left (echo) -->
-                <g class="anim-packet-rev">
-                    <rect x="350" y="80" width="70" height="22" rx="6" fill="#10b981"/>
-                    <text x="355" y="94" font-size="7" fill="white" font-family="monospace">"Hello!"</text>
-                    <polygon points="350,86 340,91 350,96" fill="#10b981"/>
+
+                <!-- ACK going left -->
+                <g>
+                    <rect x="310" y="72" width="145" height="22" rx="8" fill="#94a3b8"/>
+                    <text x="382" y="84" font-size="6.5" fill="white" font-family="monospace" text-anchor="middle">ACK: ack=1012 ("got all 11 bytes")</text>
+                    <circle r="3" fill="#cbd5e1">
+                        <animateMotion dur="1.5s" repeatCount="indefinite" path="M465,83 L130,83" begin="0.5s"/>
+                    </circle>
                 </g>
-                <!-- Labels -->
-                <text x="300" y="48" font-size="9" fill="#3b82f6" font-family="sans-serif" font-weight="600" text-anchor="middle">Your message (encoded to bytes)</text>
-                <text x="300" y="115" font-size="9" fill="#10b981" font-family="sans-serif" font-weight="600" text-anchor="middle">Server echoes it back</text>
-                <!-- Arrow lines -->
-                <line x1="130" y1="61" x2="170" y2="61" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="4,3"/>
-                <line x1="430" y1="91" x2="470" y2="91" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4,3" transform="rotate(180, 450, 91)"/>
+
+                <!-- Echo packet going left -->
+                <g>
+                    <rect x="305" y="108" width="145" height="26" rx="8" fill="#10b981"/>
+                    <text x="377" y="120" font-size="7" fill="white" font-family="sans-serif" font-weight="600" text-anchor="middle">sendall("Hello, TCP!")</text>
+                    <text x="377" y="130" font-size="6.5" fill="#d1fae5" font-family="monospace" text-anchor="middle">seq=5001, echo data back</text>
+                    <circle r="4" fill="#6ee7b7">
+                        <animateMotion dur="2s" repeatCount="indefinite" path="M465,121 L130,121" begin="1s"/>
+                    </circle>
+                </g>
+
+                <!-- ACK going right for echo -->
+                <g>
+                    <rect x="155" y="142" width="145" height="22" rx="8" fill="#94a3b8"/>
+                    <text x="227" y="156" font-size="6.5" fill="white" font-family="monospace" text-anchor="middle">ACK: ack=5012 ("got the echo")</text>
+                    <circle r="3" fill="#cbd5e1">
+                        <animateMotion dur="1.5s" repeatCount="indefinite" path="M130,153 L465,153" begin="1.5s"/>
+                    </circle>
+                </g>
+
+                <!-- Key insight -->
+                <rect x="120" y="172" width="360" height="24" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1"/>
+                <text x="300" y="188" font-size="8" fill="#1e40af" font-family="sans-serif" font-weight="600" text-anchor="middle">Every data segment gets an ACK back &mdash; this is how TCP guarantees reliable delivery</text>
             </svg>
         </div>
         <div class="scene-body">
             <div class="scene-label">Scene 6</div>
-            <h4>You type a message &mdash; watch the packet travel and bounce back</h4>
+            <h4>Data flows &mdash; every message is tracked by sequence and ACK numbers</h4>
             <p class="scene-caption">
-                You type <strong>"Hello, TCP!"</strong> in the client. The message gets encoded to bytes, sent to the server, received, and echoed back. Both terminals update in real time.
+                After the handshake, you type <strong>"Hello, TCP!"</strong> (11 bytes). TCP wraps it in a segment with the next sequence number (<code>seq=1001</code>). The server receives it, sends an ACK confirming it got bytes up to <code>1012</code>, and echoes the data back with its own sequence number. <strong>Every single byte is accounted for.</strong>
             </p>
             <div class="dual-view">
                 <div>
@@ -1184,8 +1274,7 @@
 <span class="success">Connected to 127.0.0.1:65432</span>
 <span class="highlight">Enter message (or 'quit' to exit): </span><span class="user-input">Hello, TCP!</span>
 <span class="success">Server echoed: Hello, TCP!</span>
-<span class="highlight">Enter message (or 'quit' to exit): </span><span class="user-input">quit</span>
-<span class="output">Disconnected.</span></div>
+<span class="highlight">Enter message (or 'quit' to exit): </span></div>
                     </div>
                 </div>
                 <div>
@@ -1194,22 +1283,119 @@
                         <div class="terminal-bar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><div class="terminal-title">Terminal 1</div></div>
                         <div class="terminal-body"><span class="success">Server listening on 127.0.0.1:65432</span>
 <span class="success">Connected by ('127.0.0.1', 52413)</span>
-<span class="output">Received: Hello, TCP!</span>
-<span class="output">Client disconnected.</span>
+<span class="output">Received: Hello, TCP!</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="explain-card">
+                <div class="explain-title">Sequence numbers in action</div>
+                <p>The sequence numbers from the handshake are not just ceremony &mdash; they are used for <strong>every byte</strong> that follows:</p>
+                <ol>
+                    <li>Client sends "Hello, TCP!" &mdash; <code>seq=1001</code> (the next number after the handshake's initial 1000)</li>
+                    <li>Server ACKs with <code>ack=1012</code> meaning "I have received everything up to byte 1012, send the next byte from there"</li>
+                    <li>If the ACK never arrives, the client <strong>automatically retransmits</strong> &mdash; this is TCP's reliability guarantee</li>
+                    <li>If bytes arrive out of order, TCP uses the sequence numbers to <strong>reassemble them correctly</strong></li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scene 3-C: Four-Way Teardown -->
+    <div class="scene">
+        <div class="scene-illustration">
+            <svg viewBox="0 0 620 280" width="100%" style="max-width:620px" role="img" aria-label="Four-way connection teardown: FIN from client, ACK from server, FIN from server, ACK from client">
+                <text x="310" y="22" font-size="13" fill="#1e293b" font-family="sans-serif" font-weight="800" text-anchor="middle">CONNECTION TEARDOWN (four-way close)</text>
+
+                <!-- Client column -->
+                <rect x="30" y="38" width="120" height="26" rx="6" fill="#3b82f6"/>
+                <text x="90" y="56" font-size="10" fill="white" font-family="sans-serif" font-weight="700" text-anchor="middle">CLIENT</text>
+                <text x="90" y="75" font-size="7" fill="#64748b" font-family="monospace" text-anchor="middle">types "quit"</text>
+
+                <!-- Server column -->
+                <rect x="470" y="38" width="120" height="26" rx="6" fill="#10b981"/>
+                <text x="530" y="56" font-size="10" fill="white" font-family="sans-serif" font-weight="700" text-anchor="middle">SERVER</text>
+
+                <!-- Timeline lines -->
+                <line x1="90" y1="82" x2="90" y2="255" stroke="#3b82f6" stroke-width="2"/>
+                <line x1="530" y1="82" x2="530" y2="255" stroke="#10b981" stroke-width="2"/>
+
+                <!-- Step 1: FIN from client -->
+                <rect x="5" y="86" width="80" height="18" rx="4" fill="#fef2f2" stroke="#ef4444" stroke-width="1"/>
+                <text x="45" y="99" font-size="6.5" fill="#991b1b" font-family="sans-serif" font-weight="600" text-anchor="middle">FIN_WAIT_1</text>
+                <line x1="105" y1="95" x2="515" y2="115" stroke="#ef4444" stroke-width="2"/>
+                <polygon points="515,112 525,115 515,118" fill="#ef4444"/>
+                <rect x="230" y="92" width="160" height="22" rx="6" fill="#ef4444"/>
+                <text x="310" y="107" font-size="8" fill="white" font-family="sans-serif" font-weight="700" text-anchor="middle">Step 1: FIN &mdash; "I'm done"</text>
+
+                <!-- Step 2: ACK from server -->
+                <rect x="535" y="120" width="80" height="18" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+                <text x="575" y="133" font-size="6.5" fill="#92400e" font-family="sans-serif" font-weight="600" text-anchor="middle">CLOSE_WAIT</text>
+                <line x1="515" y1="143" x2="105" y2="158" stroke="#f59e0b" stroke-width="2"/>
+                <polygon points="105,155 93,158 105,161" fill="#f59e0b"/>
+                <rect x="230" y="138" width="160" height="22" rx="6" fill="#f59e0b"/>
+                <text x="310" y="153" font-size="8" fill="white" font-family="sans-serif" font-weight="700" text-anchor="middle">Step 2: ACK &mdash; "Noted"</text>
+
+                <!-- Client state update -->
+                <rect x="5" y="153" width="80" height="18" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+                <text x="45" y="166" font-size="6.5" fill="#92400e" font-family="sans-serif" font-weight="600" text-anchor="middle">FIN_WAIT_2</text>
+
+                <!-- Step 3: FIN from server -->
+                <line x1="515" y1="180" x2="105" y2="195" stroke="#8b5cf6" stroke-width="2"/>
+                <polygon points="105,192 93,195 105,198" fill="#8b5cf6"/>
+                <rect x="220" y="176" width="180" height="22" rx="6" fill="#8b5cf6"/>
+                <text x="310" y="191" font-size="8" fill="white" font-family="sans-serif" font-weight="700" text-anchor="middle">Step 3: FIN &mdash; "I'm done too"</text>
+
+                <!-- Step 4: ACK from client -->
+                <line x1="105" y1="215" x2="515" y2="230" stroke="#10b981" stroke-width="2"/>
+                <polygon points="515,227 525,230 515,233" fill="#10b981"/>
+                <rect x="230" y="212" width="160" height="22" rx="6" fill="#10b981"/>
+                <text x="310" y="227" font-size="8" fill="white" font-family="sans-serif" font-weight="700" text-anchor="middle">Step 4: ACK &mdash; "Goodbye"</text>
+
+                <!-- Both closed -->
+                <rect x="5" y="222" width="80" height="18" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+                <text x="45" y="235" font-size="6.5" fill="#475569" font-family="sans-serif" font-weight="600" text-anchor="middle">CLOSED</text>
+                <rect x="535" y="237" width="80" height="18" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+                <text x="575" y="250" font-size="6.5" fill="#475569" font-family="sans-serif" font-weight="600" text-anchor="middle">CLOSED</text>
+
+                <!-- Final bar -->
+                <rect x="90" y="260" width="440" height="18" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+                <text x="310" y="273" font-size="8" fill="#475569" font-family="sans-serif" font-weight="600" text-anchor="middle">Both sockets are now closed. Port is released.</text>
+            </svg>
+        </div>
+        <div class="scene-body">
+            <div class="scene-label orange">Scene 7</div>
+            <h4>You type "quit" &mdash; the four-way teardown closes the connection gracefully</h4>
+            <p class="scene-caption">
+                When you type <code>quit</code>, the client calls <code>close()</code>. Just as the handshake opened the connection in three steps, closing it takes <strong>four steps</strong>. Both sides must independently confirm they are done sending data.
+            </p>
+            <div class="dual-view">
+                <div>
+                    <div class="dual-view-label">Terminal 2 &mdash; Client</div>
+                    <div class="terminal-mock">
+                        <div class="terminal-bar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><div class="terminal-title">Terminal 2</div></div>
+                        <div class="terminal-body"><span class="highlight">Enter message (or 'quit' to exit): </span><span class="user-input">quit</span>
+<span class="output">Disconnected.</span></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="dual-view-label">Terminal 1 &mdash; Server</div>
+                    <div class="terminal-mock">
+                        <div class="terminal-bar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><div class="terminal-title">Terminal 1</div></div>
+                        <div class="terminal-body"><span class="output">Client disconnected.</span>
 <span class="output">Server shut down.</span></div>
                     </div>
                 </div>
             </div>
             <div class="explain-card">
-                <div class="explain-title">Step by step what happened</div>
+                <div class="explain-title">Why four steps instead of two?</div>
+                <p>TCP connections are <strong>full-duplex</strong> &mdash; data can flow in both directions at the same time. Each direction must be closed independently:</p>
                 <ol>
-                    <li><code>connect()</code> triggered the three-way handshake &mdash; connection established</li>
-                    <li>You typed "Hello, TCP!" &mdash; the client encoded it to bytes and called <code>sendall()</code></li>
-                    <li>The server's <code>recv()</code> received the bytes and printed them</li>
-                    <li>The server called <code>sendall(data)</code> to echo it back</li>
-                    <li>The client's <code>recv()</code> got the echo and displayed it</li>
-                    <li>You typed "quit" &mdash; the client closed its socket, the server detected it and shut down</li>
+                    <li><strong>FIN</strong> from client &mdash; "I have no more data to send" (but can still receive)</li>
+                    <li><strong>ACK</strong> from server &mdash; "I acknowledge your FIN"</li>
+                    <li><strong>FIN</strong> from server &mdash; "I also have no more data to send"</li>
+                    <li><strong>ACK</strong> from client &mdash; "I acknowledge your FIN. Connection fully closed."</li>
                 </ol>
+                <p>In your code, <code>client_socket.close()</code> initiates steps 1-2. The server detects the closure when <code>recv()</code> returns <code>b''</code> (empty bytes), then calls <code>close()</code> itself, which triggers steps 3-4.</p>
             </div>
         </div>
     </div>
@@ -1217,8 +1403,8 @@
     <div class="checkpoint">
         <div class="check-icon">&#10003;</div>
         <div>
-            <h4>You Just Had a Network Conversation</h4>
-            <p>Two programs on your computer talked over TCP. The client sent a message, the server echoed it back. This is the foundation of all networked applications.</p>
+            <h4>You Saw the Full TCP Lifecycle: Handshake, Data Transfer, and Teardown</h4>
+            <p>Three-way handshake to connect (SYN, SYN-ACK, ACK). Sequence-numbered data exchange with ACKs. Four-way close to disconnect (FIN, ACK, FIN, ACK). This is the complete TCP connection lifecycle.</p>
         </div>
     </div>
 
@@ -1314,8 +1500,12 @@
 <span class="output">[DISCONNECTED] ('127.0.0.1', 52413)</span></div>
             </div>
             <div class="explain-card">
+                <div class="explain-title">Every client does its own three-way handshake</div>
+                <p>Each <code>[NEW CONNECTION]</code> line represents a <strong>complete SYN &rarr; SYN-ACK &rarr; ACK handshake</strong> that just finished. Client 1 did its handshake, then Client 2 did its own separate handshake, then Client 3. The server's <code>accept()</code> completes once per handshake, spawns a thread, then loops back to wait for the next SYN.</p>
+            </div>
+            <div class="explain-card">
                 <div class="explain-title">What threading means visually</div>
-                <p>Without threading, the server can only talk to one client at a time &mdash; like a phone with one line. With threading, the server has <strong>multiple phone lines</strong> running simultaneously. Each client gets its own dedicated line.</p>
+                <p>Without threading, the server can only talk to one client at a time &mdash; like a phone with one line. With threading, the server has <strong>multiple phone lines</strong> running simultaneously. Each client gets its own dedicated line, each established through its own handshake.</p>
             </div>
         </div>
     </div>
@@ -1323,8 +1513,8 @@
     <div class="checkpoint">
         <div class="check-icon">&#10003;</div>
         <div>
-            <h4>Multi-Client Server Works</h4>
-            <p>Multiple clients connect and communicate simultaneously. Disconnecting one does not affect the others.</p>
+            <h4>Multi-Client Server Works &mdash; Each Connection Has Its Own Handshake</h4>
+            <p>Every client independently performs a full three-way handshake to connect. Once established, each runs in its own thread. Disconnecting one triggers a four-way teardown without affecting the others.</p>
         </div>
     </div>
 
@@ -1458,6 +1648,10 @@
                 <div class="explain-title">How broadcast works</div>
                 <p>When Alice presses Enter, her client sends the message to the server. The server loops through every connected client <em>except</em> Alice and calls <code>sendall()</code> on each. The receive thread in each client picks up the message and prints it immediately &mdash; no polling or refreshing needed.</p>
             </div>
+            <div class="explain-card">
+                <div class="explain-title">The handshake is still under every connection</div>
+                <p>When Alice ran <code>chat_client.py</code>, a full <strong>SYN &rarr; SYN-ACK &rarr; ACK</strong> handshake happened before her nickname prompt appeared. Same for Bob and Charlie &mdash; each one independently completed the three-way handshake with the server. Every chat message that follows is tracked with sequence numbers and acknowledged with ACKs, exactly as you saw in Phase 3. The handshake is the invisible foundation under <em>every</em> feature in this app.</p>
+            </div>
         </div>
     </div>
 
@@ -1504,16 +1698,20 @@
             <div class="scene-label orange">Scene 9</div>
             <h4>Bob types <code>/quit</code> &mdash; everyone is notified</h4>
             <p class="scene-caption">
-                Bob's client closes its socket. The server detects the disconnection, removes Bob from the client list, and broadcasts a leave notification to Alice and Charlie.
+                Bob types <code>/quit</code>, which calls <code>close()</code> on his socket. This triggers the <strong>four-way teardown</strong> (FIN &rarr; ACK &rarr; FIN &rarr; ACK) just like you saw in Scene 7. The server detects the closure when <code>recv()</code> returns <code>b''</code>, removes Bob from the clients dictionary, and broadcasts a leave notification to Alice and Charlie. Alice and Charlie's connections are untouched &mdash; their handshakes and established sessions remain active.
             </p>
+            <div class="explain-card">
+                <div class="explain-title">Full lifecycle for Bob's connection</div>
+                <p><strong>Connect:</strong> SYN &rarr; SYN-ACK &rarr; ACK (three-way handshake) &rarr; <strong>Chat:</strong> data segments with seq/ack numbers &rarr; <strong>Disconnect:</strong> FIN &rarr; ACK &rarr; FIN &rarr; ACK (four-way teardown). Every TCP connection in this app follows this same lifecycle.</p>
+            </div>
         </div>
     </div>
 
     <div class="checkpoint">
         <div class="check-icon">&#10003;</div>
         <div>
-            <h4>You Built a Working Chat Application</h4>
-            <p>Multiple users connect, pick nicknames, chat in real time, and get notified when someone joins or leaves. This is the same architecture behind real messaging apps.</p>
+            <h4>You Built a Working Chat Application &mdash; Powered by the Handshake</h4>
+            <p>Every connection in this app &mdash; Alice, Bob, Charlie &mdash; began with a SYN &rarr; SYN-ACK &rarr; ACK handshake. Every message was tracked by sequence numbers. Every disconnect ended with a FIN &rarr; ACK &rarr; FIN &rarr; ACK teardown. The three-way handshake is the foundation under everything you just built.</p>
         </div>
     </div>
 
@@ -1545,23 +1743,28 @@
         <div class="visual-flow-arrow">&#10132;</div>
         <div class="visual-flow-node active-node">
             <span class="node-icon">&#128268;</span>
-            <span class="node-text">Connect<br>Client</span>
+            <span class="node-text">SYN-ACK<br>Handshake</span>
         </div>
         <div class="visual-flow-arrow">&#10132;</div>
         <div class="visual-flow-node">
             <span class="node-icon">&#129520;</span>
-            <span class="node-text">Add<br>Threading</span>
+            <span class="node-text">Threading<br>(more handshakes)</span>
         </div>
         <div class="visual-flow-arrow">&#10132;</div>
         <div class="visual-flow-node active-node">
             <span class="node-icon">&#128172;</span>
             <span class="node-text">Group<br>Chat!</span>
         </div>
+        <div class="visual-flow-arrow">&#10132;</div>
+        <div class="visual-flow-node">
+            <span class="node-icon">&#128683;</span>
+            <span class="node-text">FIN-ACK<br>Teardown</span>
+        </div>
     </div>
 
     <div class="callout callout-success">
-        <strong>Now you see the full picture.</strong>
-        You've walked through every step visually &mdash; from sitting down at your computer to running a multi-user chat app.
+        <strong>The three-way handshake is the thread through the entire lab.</strong>
+        Every connection &mdash; echo server, multi-client, chat app &mdash; begins with SYN &rarr; SYN-ACK &rarr; ACK and ends with FIN &rarr; ACK &rarr; FIN &rarr; ACK. The code you write (<code>connect</code>, <code>accept</code>, <code>close</code>) triggers these protocol steps automatically.
         Continue to the <a href="#background">Background</a> section to learn the theory, then follow <a href="#part1">Parts 1&ndash;4</a> to build it yourself.
     </div>
 
