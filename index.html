@@ -761,9 +761,10 @@
 <section id="journey">
     <h2>User Journey: See the Full Process Visually</h2>
     <p>
-        This visual walkthrough shows <strong>exactly what you experience</strong> from the moment you
-        walk up to your computer to the moment you have a working chat app. Each scene illustrates
-        what you physically do, what appears on your screen, and what is happening behind the scenes.
+        This visual walkthrough shows <strong>exactly what you experience</strong> as you connect
+        to a server and watch TCP in action. Each scene illustrates what you physically do,
+        what appears on your screen, and what is happening behind the scenes at the protocol level.
+        You don't need to write server code &mdash; the servers are provided. Your job is to <strong>connect</strong> and <strong>observe</strong>.
     </p>
 
     <!-- ============================= -->
@@ -833,8 +834,7 @@
             <h4>You walk up to your workstation and sit down</h4>
             <p class="scene-caption">
                 You arrive at your desk (or open your laptop). Your first step is to power on and log in.
-                You need two tools open side by side: a <strong>text editor</strong> to write code
-                and a <strong>terminal</strong> to run commands.
+                You need a <strong>terminal</strong> open &mdash; that's where you'll connect to the server and watch TCP in action.
             </p>
         </div>
     </div>
@@ -905,21 +905,20 @@
         </div>
         <div class="scene-body">
             <div class="scene-label">Scene 2</div>
-            <h4>Your screen turns on &mdash; Editor on the left, Terminal on the right</h4>
+            <h4>Your screen turns on &mdash; open a terminal</h4>
             <p class="scene-caption">
-                You open your text editor and terminal side by side. This split-screen layout is how you'll work throughout the lab: write code on the left, run it on the right.
+                You open a terminal. This is where you'll run the provided server and client scripts. Confirm Python is installed and the networking module works.
             </p>
             <div class="terminal-mock">
                 <div class="terminal-bar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><div class="terminal-title">Terminal</div></div>
                 <div class="terminal-body"><span class="prompt">$ </span><span class="user-input">python3 --version</span>
 <span class="success">Python 3.10.12</span>
-<span class="prompt">$ </span><span class="user-input">mkdir tcp-lab && cd tcp-lab</span>
-<span class="prompt">~/tcp-lab $ </span><span class="user-input">python3 -c "import socket; print(socket.gethostname())"</span>
+<span class="prompt">$ </span><span class="user-input">python3 -c "import socket; print(socket.gethostname())"</span>
 <span class="success">my-laptop</span></div>
             </div>
             <div class="explain-card">
                 <div class="explain-title">What's happening</div>
-                <p>You confirmed Python is installed, created a project folder, and verified the networking module works. Your workspace is ready.</p>
+                <p>You confirmed Python is installed and the networking module works. The server and client scripts are already provided &mdash; you don't need to write them. Your job is to <strong>run them, connect, and observe</strong>.</p>
             </div>
         </div>
     </div>
@@ -928,85 +927,22 @@
         <div class="check-icon">&#10003;</div>
         <div>
             <h4>Workspace Ready</h4>
-            <p>Python is working. Project folder is created. Editor and terminal are open. No code written yet &mdash; that's next.</p>
+            <p>Python is working. Terminal is open. The server and client scripts are provided &mdash; time to start connecting.</p>
         </div>
     </div>
 
 
     <!-- ============================= -->
-    <!--  PHASE 2: BUILD THE SERVER    -->
+    <!--  PHASE 2: START THE SERVER    -->
     <!-- ============================= -->
     <div class="phase-banner">
         <div class="phase-number">2</div>
         <div>
-            <h3>Write &amp; Run Your First Server</h3>
-            <p>You type code in the editor, then switch to the terminal and start it up.</p>
+            <h3>Start the Server</h3>
+            <p>The server script is already provided. You just run it so you have something to connect to.</p>
         </div>
     </div>
 
-    <!-- Scene 2-A: Typing server code -->
-    <div class="scene">
-        <div class="scene-illustration">
-            <svg viewBox="0 0 600 200" width="100%" style="max-width:600px" role="img" aria-label="Person typing server code, a thought bubble shows the server concept">
-                <!-- Background desk area -->
-                <rect x="0" y="170" width="600" height="30" fill="#cbd5e1"/>
-                <!-- Simplified person at desk -->
-                <circle cx="100" cy="80" r="14" fill="#fbbf24"/>
-                <circle cx="104" cy="78" r="1.5" fill="#1e293b"/>
-                <circle cx="96" cy="78" r="1.5" fill="#1e293b"/>
-                <path d="M95 84 Q100 88 105 84" stroke="#1e293b" stroke-width="1.5" fill="none"/>
-                <rect x="88" y="92" width="24" height="28" rx="8" fill="#3b82f6"/>
-                <line x1="112" y1="100" x2="150" y2="120" stroke="#3b82f6" stroke-width="4" stroke-linecap="round"/>
-                <line x1="88" y1="100" x2="65" y2="120" stroke="#3b82f6" stroke-width="4" stroke-linecap="round"/>
-                <line x1="94" y1="120" x2="88" y2="160" stroke="#3b82f6" stroke-width="5" stroke-linecap="round"/>
-                <line x1="106" y1="120" x2="114" y2="160" stroke="#3b82f6" stroke-width="5" stroke-linecap="round"/>
-                <!-- Code editor (large) -->
-                <rect x="160" y="25" width="220" height="135" rx="8" fill="#1e1e2e" stroke="#334155" stroke-width="1"/>
-                <rect x="160" y="25" width="220" height="18" rx="8" fill="#2d2d44"/>
-                <text x="175" y="37" font-size="8" fill="#a5b4fc" font-family="sans-serif" font-weight="600">server.py</text>
-                <text x="170" y="56" font-size="7.5" fill="#c084fc" font-family="monospace">import</text>
-                <text x="203" y="56" font-size="7.5" fill="#e2e8f0" font-family="monospace"> socket</text>
-                <text x="170" y="68" font-size="7.5" fill="#94a3b8" font-family="monospace"># Configuration</text>
-                <text x="170" y="80" font-size="7.5" fill="#e2e8f0" font-family="monospace">HOST = </text>
-                <text x="210" y="80" font-size="7.5" fill="#34d399" font-family="monospace">'127.0.0.1'</text>
-                <text x="170" y="92" font-size="7.5" fill="#e2e8f0" font-family="monospace">PORT = </text>
-                <text x="206" y="92" font-size="7.5" fill="#f472b6" font-family="monospace">65432</text>
-                <text x="170" y="108" font-size="7.5" fill="#e2e8f0" font-family="monospace">server_socket = socket.</text>
-                <text x="170" y="120" font-size="7.5" fill="#60a5fa" font-family="monospace">  socket</text>
-                <text x="210" y="120" font-size="7.5" fill="#e2e8f0" font-family="monospace">(AF_INET, ...)</text>
-                <text x="170" y="132" font-size="7.5" fill="#e2e8f0" font-family="monospace">server_socket.</text>
-                <text x="240" y="132" font-size="7.5" fill="#60a5fa" font-family="monospace">bind</text>
-                <text x="258" y="132" font-size="7.5" fill="#e2e8f0" font-family="monospace">(...)</text>
-                <text x="170" y="144" font-size="7.5" fill="#e2e8f0" font-family="monospace">server_socket.</text>
-                <text x="240" y="144" font-size="7.5" fill="#60a5fa" font-family="monospace">listen</text>
-                <text x="266" y="144" font-size="7.5" fill="#e2e8f0" font-family="monospace">(1)</text>
-                <!-- Blinking cursor -->
-                <rect x="282" y="138" width="2" height="9" fill="#e2e8f0" class="anim-cursor"/>
-                <!-- Thought bubble: what the server IS -->
-                <ellipse cx="480" cy="55" rx="85" ry="50" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
-                <circle cx="400" cy="110" r="6" fill="white" stroke="#e2e8f0" stroke-width="1"/>
-                <circle cx="420" cy="95" r="9" fill="white" stroke="#e2e8f0" stroke-width="1"/>
-                <!-- Inside thought bubble: server icon -->
-                <rect x="450" y="30" width="40" height="30" rx="4" fill="#1e293b"/>
-                <circle cx="470" cy="45" r="5" fill="#3b82f6" class="anim-glow"/>
-                <text x="464" y="48" font-size="7" fill="white" font-family="monospace">S</text>
-                <text x="440" y="75" font-size="8" fill="#475569" font-family="sans-serif" font-weight="600" text-anchor="middle">
-                    <tspan x="480" dy="0">Waiting for</tspan>
-                    <tspan x="480" dy="12">a connection...</tspan>
-                </text>
-            </svg>
-        </div>
-        <div class="scene-body">
-            <div class="scene-label">Scene 3</div>
-            <h4>You type the server code in your editor</h4>
-            <p class="scene-caption">
-                You create <code>server.py</code> and type the code from <a href="#part1">Part 1</a>.
-                The server's job is simple: open a port, sit there, and wait for someone to call. Think of it like a phone that's plugged in and waiting to ring.
-            </p>
-        </div>
-    </div>
-
-    <!-- Scene 2-B: Server running with glow -->
     <div class="scene">
         <div class="scene-illustration dark-bg">
             <svg viewBox="0 0 600 180" width="100%" style="max-width:600px" role="img" aria-label="Server running and listening, shown as a glowing beacon">
@@ -1041,9 +977,9 @@
             </svg>
         </div>
         <div class="scene-body">
-            <div class="scene-label">Scene 4</div>
-            <h4>You run the server &mdash; it comes alive and listens</h4>
-            <p class="scene-caption">You switch to your terminal and type <code>python3 server.py</code>. The screen shows one line, then the cursor just sits there. It looks frozen &mdash; but that is exactly right. The server is patiently blocking on <code>accept()</code>, like a phone waiting to ring.</p>
+            <div class="scene-label">Scene 3</div>
+            <h4>You start the provided server &mdash; it listens and waits</h4>
+            <p class="scene-caption">In your first terminal, type <code>python3 server.py</code>. One line appears, then the cursor just sits there. It looks frozen &mdash; but that's exactly right. The server is blocking on <code>accept()</code>, waiting for someone to connect. Think of it like a phone that's plugged in and waiting to ring.</p>
             <div class="terminal-mock">
                 <div class="terminal-bar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><div class="terminal-title">Terminal 1 &mdash; Server</div></div>
                 <div class="terminal-body"><span class="prompt">~/tcp-lab $ </span><span class="user-input">python3 server.py</span>
@@ -1051,7 +987,11 @@
 <span class="output">&#9608;</span></div>
             </div>
             <div class="explain-card">
-                <div class="explain-title">Do not close this terminal</div>
+                <div class="explain-title">You don't need to understand the server code yet</div>
+                <p>The server is already written. All that matters right now is that it's <strong>running and listening</strong> on port 65432. You'll learn what the server code does later in <a href="#part1">Parts 1&ndash;4</a>. Right now, focus on what happens when you <strong>connect to it</strong>.</p>
+            </div>
+            <div class="explain-card">
+                <div class="explain-title">Keep this terminal open</div>
                 <p>The server must stay running. Open a <strong>new, separate terminal</strong> for the next step.</p>
             </div>
         </div>
@@ -1061,7 +1001,7 @@
         <div class="check-icon">&#10003;</div>
         <div>
             <h4>Server is Running</h4>
-            <p>Terminal 1 shows "Server listening" with a blinking cursor. This is correct. It is waiting for a client.</p>
+            <p>Terminal 1 shows "Server listening" with a blinking cursor. Now open a second terminal &mdash; you're about to connect.</p>
         </div>
     </div>
 
@@ -1072,103 +1012,82 @@
     <div class="phase-banner">
         <div class="phase-number">3</div>
         <div>
-            <h3>Connect a Client &mdash; Your First Conversation</h3>
-            <p>You open a second terminal. The client "calls" the server and they talk.</p>
+            <h3>Connect &mdash; Watch the Handshake Happen</h3>
+            <p>You open a second terminal and connect to the server. This is where you see TCP in action.</p>
         </div>
     </div>
 
     <!-- Scene 3-A: THE THREE-WAY HANDSHAKE — DEEP DIVE -->
     <div class="scene">
         <div class="scene-illustration">
-            <svg viewBox="0 0 620 340" width="100%" style="max-width:620px" role="img" aria-label="Detailed three-way handshake between client and server showing SYN with sequence number, SYN-ACK with acknowledgment, ACK, and state transitions on both sides">
+            <svg viewBox="0 0 700 460" width="100%" style="max-width:700px" role="img" aria-label="Detailed three-way handshake between client and server showing SYN, SYN-ACK, ACK">
                 <!-- Title -->
-                <text x="310" y="22" font-size="13" fill="#1e293b" font-family="sans-serif" font-weight="800" text-anchor="middle">THE THREE-WAY HANDSHAKE (in detail)</text>
+                <text x="350" y="30" font-size="18" fill="#1e293b" font-family="sans-serif" font-weight="800" text-anchor="middle">THE THREE-WAY HANDSHAKE</text>
 
                 <!-- Client column -->
-                <rect x="30" y="38" width="140" height="30" rx="6" fill="#3b82f6"/>
-                <text x="100" y="58" font-size="10" fill="white" font-family="sans-serif" font-weight="700" text-anchor="middle">CLIENT</text>
-                <text x="100" y="78" font-size="8" fill="#64748b" font-family="monospace" text-anchor="middle">connect()</text>
+                <rect x="30" y="50" width="160" height="40" rx="8" fill="#3b82f6"/>
+                <text x="110" y="76" font-size="16" fill="white" font-family="sans-serif" font-weight="700" text-anchor="middle">CLIENT</text>
+                <text x="110" y="106" font-size="12" fill="#64748b" font-family="monospace" text-anchor="middle">connect()</text>
 
                 <!-- Server column -->
-                <rect x="450" y="38" width="140" height="30" rx="6" fill="#10b981"/>
-                <text x="520" y="58" font-size="10" fill="white" font-family="sans-serif" font-weight="700" text-anchor="middle">SERVER</text>
-                <text x="520" y="78" font-size="8" fill="#64748b" font-family="monospace" text-anchor="middle">accept()</text>
+                <rect x="510" y="50" width="160" height="40" rx="8" fill="#10b981"/>
+                <text x="590" y="76" font-size="16" fill="white" font-family="sans-serif" font-weight="700" text-anchor="middle">SERVER</text>
+                <text x="590" y="106" font-size="12" fill="#64748b" font-family="monospace" text-anchor="middle">accept()</text>
 
                 <!-- Timeline lines -->
-                <line x1="100" y1="85" x2="100" y2="310" stroke="#3b82f6" stroke-width="2.5"/>
-                <line x1="520" y1="85" x2="520" y2="310" stroke="#10b981" stroke-width="2.5"/>
+                <line x1="110" y1="115" x2="110" y2="410" stroke="#3b82f6" stroke-width="3" stroke-dasharray="6,4"/>
+                <line x1="590" y1="115" x2="590" y2="410" stroke="#10b981" stroke-width="3" stroke-dasharray="6,4"/>
 
                 <!-- ===== STEP 1: SYN ===== -->
-                <!-- Client state -->
-                <rect x="5" y="90" width="90" height="20" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
-                <text x="50" y="104" font-size="7" fill="#92400e" font-family="sans-serif" font-weight="600" text-anchor="middle">SYN_SENT</text>
+                <rect x="10" y="125" width="110" height="28" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+                <text x="65" y="144" font-size="12" fill="#92400e" font-family="sans-serif" font-weight="600" text-anchor="middle">SYN_SENT</text>
 
                 <!-- SYN arrow -->
-                <line x1="115" y1="100" x2="500" y2="130" stroke="#f59e0b" stroke-width="2.5"/>
-                <polygon points="500,126 512,130 500,134" fill="#f59e0b"/>
-                <!-- SYN packet label -->
-                <rect x="220" y="96" width="180" height="32" rx="8" fill="#f59e0b"/>
-                <text x="310" y="110" font-size="8" fill="white" font-family="sans-serif" font-weight="700" text-anchor="middle">Step 1: SYN</text>
-                <text x="310" y="122" font-size="7.5" fill="#fef3c7" font-family="monospace" text-anchor="middle">seq=1000 (initial seq number)</text>
-                <!-- Animated packet -->
-                <circle r="5" fill="#f59e0b" opacity="0.8">
-                    <animateMotion dur="2s" repeatCount="indefinite" path="M115,100 L500,130"/>
-                </circle>
-                <!-- Annotation -->
-                <text x="310" y="90" font-size="7" fill="#92400e" font-family="sans-serif" font-style="italic" text-anchor="middle">"Hey, I want to talk. Here is my starting number."</text>
+                <line x1="130" y1="155" x2="565" y2="185" stroke="#f59e0b" stroke-width="3"/>
+                <polygon points="565,180 580,185 565,190" fill="#f59e0b"/>
+                <!-- SYN label -->
+                <rect x="240" y="146" width="220" height="40" rx="10" fill="#f59e0b"/>
+                <text x="350" y="166" font-size="14" fill="white" font-family="sans-serif" font-weight="700" text-anchor="middle">Step 1: SYN</text>
+                <text x="350" y="181" font-size="11" fill="#fef3c7" font-family="monospace" text-anchor="middle">seq = 1000</text>
 
                 <!-- ===== STEP 2: SYN-ACK ===== -->
-                <!-- Server state -->
-                <rect x="530" y="140" width="90" height="20" rx="4" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1"/>
-                <text x="575" y="154" font-size="7" fill="#5b21b6" font-family="sans-serif" font-weight="600" text-anchor="middle">SYN_RECEIVED</text>
+                <rect x="580" y="200" width="120" height="28" rx="6" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.5"/>
+                <text x="640" y="219" font-size="12" fill="#5b21b6" font-family="sans-serif" font-weight="600" text-anchor="middle">SYN_RECEIVED</text>
 
                 <!-- SYN-ACK arrow -->
-                <line x1="505" y1="165" x2="115" y2="195" stroke="#8b5cf6" stroke-width="2.5"/>
-                <polygon points="115,191 103,195 115,199" fill="#8b5cf6"/>
-                <!-- SYN-ACK packet label -->
-                <rect x="195" y="162" width="230" height="32" rx="8" fill="#8b5cf6"/>
-                <text x="310" y="176" font-size="8" fill="white" font-family="sans-serif" font-weight="700" text-anchor="middle">Step 2: SYN-ACK</text>
-                <text x="310" y="188" font-size="7.5" fill="#ede9fe" font-family="monospace" text-anchor="middle">seq=5000, ack=1001 (your seq + 1)</text>
-                <!-- Animated packet -->
-                <circle r="5" fill="#8b5cf6" opacity="0.8">
-                    <animateMotion dur="2s" repeatCount="indefinite" path="M505,165 L115,195" begin="0.7s"/>
-                </circle>
-                <!-- Annotation -->
-                <text x="310" y="156" font-size="7" fill="#5b21b6" font-family="sans-serif" font-style="italic" text-anchor="middle">"Got it. Here's MY number, and I confirm yours."</text>
+                <line x1="570" y1="245" x2="130" y2="275" stroke="#8b5cf6" stroke-width="3"/>
+                <polygon points="130,270 116,275 130,280" fill="#8b5cf6"/>
+                <!-- SYN-ACK label -->
+                <rect x="215" y="236" width="270" height="40" rx="10" fill="#8b5cf6"/>
+                <text x="350" y="256" font-size="14" fill="white" font-family="sans-serif" font-weight="700" text-anchor="middle">Step 2: SYN-ACK</text>
+                <text x="350" y="271" font-size="11" fill="#ede9fe" font-family="monospace" text-anchor="middle">seq = 5000, ack = 1001</text>
 
                 <!-- ===== STEP 3: ACK ===== -->
-                <!-- Client state update -->
-                <rect x="5" y="200" width="90" height="20" rx="4" fill="#dcfce7" stroke="#10b981" stroke-width="1"/>
-                <text x="50" y="214" font-size="7" fill="#065f46" font-family="sans-serif" font-weight="600" text-anchor="middle">ESTABLISHED</text>
+                <rect x="10" y="285" width="120" height="28" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="1.5"/>
+                <text x="70" y="304" font-size="12" fill="#065f46" font-family="sans-serif" font-weight="600" text-anchor="middle">ESTABLISHED</text>
 
                 <!-- ACK arrow -->
-                <line x1="115" y1="225" x2="500" y2="250" stroke="#10b981" stroke-width="2.5"/>
-                <polygon points="500,246 512,250 500,254" fill="#10b981"/>
-                <!-- ACK packet label -->
-                <rect x="225" y="224" width="170" height="32" rx="8" fill="#10b981"/>
-                <text x="310" y="238" font-size="8" fill="white" font-family="sans-serif" font-weight="700" text-anchor="middle">Step 3: ACK</text>
-                <text x="310" y="250" font-size="7.5" fill="#d1fae5" font-family="monospace" text-anchor="middle">ack=5001 (your seq + 1)</text>
-                <!-- Animated packet -->
-                <circle r="5" fill="#10b981" opacity="0.8">
-                    <animateMotion dur="2s" repeatCount="indefinite" path="M115,225 L500,250" begin="1.4s"/>
-                </circle>
-                <!-- Annotation -->
-                <text x="310" y="218" font-size="7" fill="#065f46" font-family="sans-serif" font-style="italic" text-anchor="middle">"Confirmed. We both know each other's numbers. Let's go."</text>
+                <line x1="130" y1="330" x2="565" y2="355" stroke="#10b981" stroke-width="3"/>
+                <polygon points="565,350 580,355 565,360" fill="#10b981"/>
+                <!-- ACK label -->
+                <rect x="240" y="322" width="220" height="40" rx="10" fill="#10b981"/>
+                <text x="350" y="342" font-size="14" fill="white" font-family="sans-serif" font-weight="700" text-anchor="middle">Step 3: ACK</text>
+                <text x="350" y="357" font-size="11" fill="#d1fae5" font-family="monospace" text-anchor="middle">ack = 5001</text>
 
-                <!-- Server state update -->
-                <rect x="530" y="255" width="90" height="20" rx="4" fill="#dcfce7" stroke="#10b981" stroke-width="1"/>
-                <text x="575" y="269" font-size="7" fill="#065f46" font-family="sans-serif" font-weight="600" text-anchor="middle">ESTABLISHED</text>
+                <!-- Server ESTABLISHED -->
+                <rect x="570" y="365" width="120" height="28" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="1.5"/>
+                <text x="630" y="384" font-size="12" fill="#065f46" font-family="sans-serif" font-weight="600" text-anchor="middle">ESTABLISHED</text>
 
                 <!-- Connected bar -->
-                <rect x="100" y="286" width="420" height="22" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="1.5"/>
-                <text x="310" y="301" font-size="9" fill="#065f46" font-family="sans-serif" font-weight="700" text-anchor="middle">CONNECTION ESTABLISHED &mdash; Data can now flow in both directions</text>
+                <rect x="110" y="415" width="480" height="36" rx="8" fill="#dcfce7" stroke="#10b981" stroke-width="2"/>
+                <text x="350" y="439" font-size="14" fill="#065f46" font-family="sans-serif" font-weight="700" text-anchor="middle">CONNECTION ESTABLISHED &mdash; Data can flow</text>
             </svg>
         </div>
         <div class="scene-body">
             <div class="scene-label">Scene 5</div>
-            <h4>The Three-Way Handshake &mdash; what happens the instant you run <code>client.py</code></h4>
+            <h4>The Three-Way Handshake &mdash; what happens the instant you connect</h4>
             <p class="scene-caption">
-                When you type <code>python3 client.py</code>, the client calls <code>connect()</code>. This single line of code triggers the entire three-way handshake shown above. The server's <code>accept()</code> completes on the other end. All three packets (SYN, SYN-ACK, ACK) are exchanged automatically by the operating system &mdash; you never see them, but they <strong>always</strong> happen.
+                In your second terminal, type <code>python3 client.py</code>. The moment you hit Enter, the operating system sends a SYN packet to the server. The server responds with SYN-ACK. Your machine sends ACK. All three packets are exchanged <strong>automatically</strong> &mdash; you never see them, but they always happen before the "Connected" message appears.
             </p>
             <div class="explain-card">
                 <div class="explain-title">Why does this matter?</div>
@@ -1198,72 +1117,58 @@
     <!-- Scene 3-B: Data transfer with ACK visualization -->
     <div class="scene">
         <div class="scene-illustration">
-            <svg viewBox="0 0 600 200" width="100%" style="max-width:600px" role="img" aria-label="After the handshake, data packets travel from client to server and back, each with sequence and acknowledgment numbers">
+            <svg viewBox="0 0 700 340" width="100%" style="max-width:700px" role="img" aria-label="Data packets travel between client and server with sequence and acknowledgment numbers">
                 <!-- Title -->
-                <text x="300" y="18" font-size="11" fill="#1e293b" font-family="sans-serif" font-weight="700" text-anchor="middle">DATA TRANSFER (after the handshake)</text>
+                <text x="350" y="28" font-size="18" fill="#1e293b" font-family="sans-serif" font-weight="800" text-anchor="middle">DATA TRANSFER</text>
 
-                <!-- Client -->
-                <rect x="20" y="30" width="100" height="55" rx="6" fill="#1e293b"/>
-                <rect x="26" y="36" width="88" height="35" rx="2" fill="#0f172a"/>
-                <text x="32" y="52" font-size="7" fill="#f0f6fc" font-family="monospace">Hello, TCP!</text>
-                <text x="32" y="64" font-size="7" fill="#3fb950" font-family="monospace">Echoed back!</text>
-                <text x="70" y="102" font-size="9" fill="#3b82f6" font-family="sans-serif" font-weight="700" text-anchor="middle">CLIENT</text>
+                <!-- Client label -->
+                <rect x="30" y="45" width="120" height="36" rx="8" fill="#3b82f6"/>
+                <text x="90" y="69" font-size="15" fill="white" font-family="sans-serif" font-weight="700" text-anchor="middle">CLIENT</text>
 
-                <!-- Server -->
-                <rect x="480" y="30" width="100" height="55" rx="6" fill="#1e293b"/>
-                <rect x="486" y="36" width="88" height="35" rx="2" fill="#0f172a"/>
-                <text x="492" y="52" font-size="7" fill="#8b949e" font-family="monospace">Received:</text>
-                <text x="492" y="64" font-size="7" fill="#3fb950" font-family="monospace">Hello, TCP!</text>
-                <text x="530" y="102" font-size="9" fill="#10b981" font-family="sans-serif" font-weight="700" text-anchor="middle">SERVER</text>
+                <!-- Server label -->
+                <rect x="550" y="45" width="120" height="36" rx="8" fill="#10b981"/>
+                <text x="610" y="69" font-size="15" fill="white" font-family="sans-serif" font-weight="700" text-anchor="middle">SERVER</text>
 
-                <!-- Data packet going right -->
-                <g>
-                    <rect x="155" y="35" width="145" height="26" rx="8" fill="#3b82f6"/>
-                    <text x="227" y="47" font-size="7" fill="white" font-family="sans-serif" font-weight="600" text-anchor="middle">sendall("Hello, TCP!")</text>
-                    <text x="227" y="57" font-size="6.5" fill="#bfdbfe" font-family="monospace" text-anchor="middle">seq=1001, 11 bytes of data</text>
-                    <circle r="4" fill="#60a5fa">
-                        <animateMotion dur="2s" repeatCount="indefinite" path="M130,48 L465,48"/>
-                    </circle>
-                </g>
+                <!-- Timeline lines -->
+                <line x1="90" y1="90" x2="90" y2="280" stroke="#3b82f6" stroke-width="3" stroke-dasharray="6,4"/>
+                <line x1="610" y1="90" x2="610" y2="280" stroke="#10b981" stroke-width="3" stroke-dasharray="6,4"/>
 
-                <!-- ACK going left -->
-                <g>
-                    <rect x="310" y="72" width="145" height="22" rx="8" fill="#94a3b8"/>
-                    <text x="382" y="84" font-size="6.5" fill="white" font-family="monospace" text-anchor="middle">ACK: ack=1012 ("got all 11 bytes")</text>
-                    <circle r="3" fill="#cbd5e1">
-                        <animateMotion dur="1.5s" repeatCount="indefinite" path="M465,83 L130,83" begin="0.5s"/>
-                    </circle>
-                </g>
+                <!-- Row 1: Send "Hello, TCP!" -->
+                <line x1="110" y1="110" x2="585" y2="130" stroke="#3b82f6" stroke-width="3"/>
+                <polygon points="585,125 600,130 585,135" fill="#3b82f6"/>
+                <rect x="230" y="100" width="240" height="36" rx="10" fill="#3b82f6"/>
+                <text x="350" y="118" font-size="13" fill="white" font-family="sans-serif" font-weight="700" text-anchor="middle">"Hello, TCP!"</text>
+                <text x="350" y="132" font-size="11" fill="#bfdbfe" font-family="monospace" text-anchor="middle">seq = 1001, 11 bytes</text>
 
-                <!-- Echo packet going left -->
-                <g>
-                    <rect x="305" y="108" width="145" height="26" rx="8" fill="#10b981"/>
-                    <text x="377" y="120" font-size="7" fill="white" font-family="sans-serif" font-weight="600" text-anchor="middle">sendall("Hello, TCP!")</text>
-                    <text x="377" y="130" font-size="6.5" fill="#d1fae5" font-family="monospace" text-anchor="middle">seq=5001, echo data back</text>
-                    <circle r="4" fill="#6ee7b7">
-                        <animateMotion dur="2s" repeatCount="indefinite" path="M465,121 L130,121" begin="1s"/>
-                    </circle>
-                </g>
+                <!-- Row 2: ACK back -->
+                <line x1="590" y1="155" x2="110" y2="170" stroke="#94a3b8" stroke-width="2.5"/>
+                <polygon points="110,166 96,170 110,174" fill="#94a3b8"/>
+                <rect x="260" y="148" width="180" height="30" rx="10" fill="#94a3b8"/>
+                <text x="350" y="168" font-size="12" fill="white" font-family="monospace" font-weight="600" text-anchor="middle">ACK ack = 1012</text>
 
-                <!-- ACK going right for echo -->
-                <g>
-                    <rect x="155" y="142" width="145" height="22" rx="8" fill="#94a3b8"/>
-                    <text x="227" y="156" font-size="6.5" fill="white" font-family="monospace" text-anchor="middle">ACK: ack=5012 ("got the echo")</text>
-                    <circle r="3" fill="#cbd5e1">
-                        <animateMotion dur="1.5s" repeatCount="indefinite" path="M130,153 L465,153" begin="1.5s"/>
-                    </circle>
-                </g>
+                <!-- Row 3: Echo back -->
+                <line x1="590" y1="200" x2="110" y2="220" stroke="#10b981" stroke-width="3"/>
+                <polygon points="110,216 96,220 110,224" fill="#10b981"/>
+                <rect x="230" y="192" width="240" height="36" rx="10" fill="#10b981"/>
+                <text x="350" y="210" font-size="13" fill="white" font-family="sans-serif" font-weight="700" text-anchor="middle">Echo: "Hello, TCP!"</text>
+                <text x="350" y="224" font-size="11" fill="#d1fae5" font-family="monospace" text-anchor="middle">seq = 5001, 11 bytes</text>
 
-                <!-- Key insight -->
-                <rect x="120" y="172" width="360" height="24" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1"/>
-                <text x="300" y="188" font-size="8" fill="#1e40af" font-family="sans-serif" font-weight="600" text-anchor="middle">Every data segment gets an ACK back &mdash; this is how TCP guarantees reliable delivery</text>
+                <!-- Row 4: ACK back -->
+                <line x1="110" y1="248" x2="590" y2="260" stroke="#94a3b8" stroke-width="2.5"/>
+                <polygon points="590,256 604,260 590,264" fill="#94a3b8"/>
+                <rect x="260" y="240" width="180" height="30" rx="10" fill="#94a3b8"/>
+                <text x="350" y="260" font-size="12" fill="white" font-family="monospace" font-weight="600" text-anchor="middle">ACK ack = 5012</text>
+
+                <!-- Key insight bar -->
+                <rect x="100" y="295" width="500" height="36" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+                <text x="350" y="318" font-size="13" fill="#1e40af" font-family="sans-serif" font-weight="600" text-anchor="middle">Every segment gets an ACK &mdash; this is how TCP guarantees delivery</text>
             </svg>
         </div>
         <div class="scene-body">
             <div class="scene-label">Scene 6</div>
-            <h4>Data flows &mdash; every message is tracked by sequence and ACK numbers</h4>
+            <h4>You send a message &mdash; TCP tracks every byte</h4>
             <p class="scene-caption">
-                After the handshake, you type <strong>"Hello, TCP!"</strong> (11 bytes). TCP wraps it in a segment with the next sequence number (<code>seq=1001</code>). The server receives it, sends an ACK confirming it got bytes up to <code>1012</code>, and echoes the data back with its own sequence number. <strong>Every single byte is accounted for.</strong>
+                Now type <strong>"Hello, TCP!"</strong> and press Enter. Your message (11 bytes) gets wrapped in a TCP segment with a sequence number (<code>seq=1001</code>). The server receives it, sends back an ACK confirming it got all 11 bytes, and echoes the message back. <strong>Every single byte is accounted for.</strong>
             </p>
             <div class="dual-view">
                 <div>
@@ -1303,70 +1208,72 @@
     <!-- Scene 3-C: Four-Way Teardown -->
     <div class="scene">
         <div class="scene-illustration">
-            <svg viewBox="0 0 620 280" width="100%" style="max-width:620px" role="img" aria-label="Four-way connection teardown: FIN from client, ACK from server, FIN from server, ACK from client">
-                <text x="310" y="22" font-size="13" fill="#1e293b" font-family="sans-serif" font-weight="800" text-anchor="middle">CONNECTION TEARDOWN (four-way close)</text>
+            <svg viewBox="0 0 700 420" width="100%" style="max-width:700px" role="img" aria-label="Four-way connection teardown: FIN from client, ACK from server, FIN from server, ACK from client">
+                <!-- Title -->
+                <text x="350" y="30" font-size="18" fill="#1e293b" font-family="sans-serif" font-weight="800" text-anchor="middle">CONNECTION TEARDOWN</text>
 
                 <!-- Client column -->
-                <rect x="30" y="38" width="120" height="26" rx="6" fill="#3b82f6"/>
-                <text x="90" y="56" font-size="10" fill="white" font-family="sans-serif" font-weight="700" text-anchor="middle">CLIENT</text>
-                <text x="90" y="75" font-size="7" fill="#64748b" font-family="monospace" text-anchor="middle">types "quit"</text>
+                <rect x="30" y="50" width="140" height="40" rx="8" fill="#3b82f6"/>
+                <text x="100" y="76" font-size="16" fill="white" font-family="sans-serif" font-weight="700" text-anchor="middle">CLIENT</text>
 
                 <!-- Server column -->
-                <rect x="470" y="38" width="120" height="26" rx="6" fill="#10b981"/>
-                <text x="530" y="56" font-size="10" fill="white" font-family="sans-serif" font-weight="700" text-anchor="middle">SERVER</text>
+                <rect x="530" y="50" width="140" height="40" rx="8" fill="#10b981"/>
+                <text x="600" y="76" font-size="16" fill="white" font-family="sans-serif" font-weight="700" text-anchor="middle">SERVER</text>
 
                 <!-- Timeline lines -->
-                <line x1="90" y1="82" x2="90" y2="255" stroke="#3b82f6" stroke-width="2"/>
-                <line x1="530" y1="82" x2="530" y2="255" stroke="#10b981" stroke-width="2"/>
+                <line x1="100" y1="100" x2="100" y2="365" stroke="#3b82f6" stroke-width="3" stroke-dasharray="6,4"/>
+                <line x1="600" y1="100" x2="600" y2="365" stroke="#10b981" stroke-width="3" stroke-dasharray="6,4"/>
 
                 <!-- Step 1: FIN from client -->
-                <rect x="5" y="86" width="80" height="18" rx="4" fill="#fef2f2" stroke="#ef4444" stroke-width="1"/>
-                <text x="45" y="99" font-size="6.5" fill="#991b1b" font-family="sans-serif" font-weight="600" text-anchor="middle">FIN_WAIT_1</text>
-                <line x1="105" y1="95" x2="515" y2="115" stroke="#ef4444" stroke-width="2"/>
-                <polygon points="515,112 525,115 515,118" fill="#ef4444"/>
-                <rect x="230" y="92" width="160" height="22" rx="6" fill="#ef4444"/>
-                <text x="310" y="107" font-size="8" fill="white" font-family="sans-serif" font-weight="700" text-anchor="middle">Step 1: FIN &mdash; "I'm done"</text>
+                <rect x="5" y="110" width="100" height="28" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+                <text x="55" y="129" font-size="12" fill="#991b1b" font-family="sans-serif" font-weight="600" text-anchor="middle">FIN_WAIT_1</text>
+
+                <line x1="120" y1="140" x2="575" y2="165" stroke="#ef4444" stroke-width="3"/>
+                <polygon points="575,160 590,165 575,170" fill="#ef4444"/>
+                <rect x="240" y="132" width="220" height="36" rx="10" fill="#ef4444"/>
+                <text x="350" y="156" font-size="14" fill="white" font-family="sans-serif" font-weight="700" text-anchor="middle">Step 1: FIN &mdash; "I'm done"</text>
 
                 <!-- Step 2: ACK from server -->
-                <rect x="535" y="120" width="80" height="18" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
-                <text x="575" y="133" font-size="6.5" fill="#92400e" font-family="sans-serif" font-weight="600" text-anchor="middle">CLOSE_WAIT</text>
-                <line x1="515" y1="143" x2="105" y2="158" stroke="#f59e0b" stroke-width="2"/>
-                <polygon points="105,155 93,158 105,161" fill="#f59e0b"/>
-                <rect x="230" y="138" width="160" height="22" rx="6" fill="#f59e0b"/>
-                <text x="310" y="153" font-size="8" fill="white" font-family="sans-serif" font-weight="700" text-anchor="middle">Step 2: ACK &mdash; "Noted"</text>
+                <rect x="595" y="175" width="105" height="28" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+                <text x="647" y="194" font-size="12" fill="#92400e" font-family="sans-serif" font-weight="600" text-anchor="middle">CLOSE_WAIT</text>
+
+                <line x1="580" y1="215" x2="120" y2="235" stroke="#f59e0b" stroke-width="3"/>
+                <polygon points="120,231 106,235 120,239" fill="#f59e0b"/>
+                <rect x="250" y="210" width="200" height="36" rx="10" fill="#f59e0b"/>
+                <text x="350" y="234" font-size="14" fill="white" font-family="sans-serif" font-weight="700" text-anchor="middle">Step 2: ACK &mdash; "Noted"</text>
 
                 <!-- Client state update -->
-                <rect x="5" y="153" width="80" height="18" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
-                <text x="45" y="166" font-size="6.5" fill="#92400e" font-family="sans-serif" font-weight="600" text-anchor="middle">FIN_WAIT_2</text>
+                <rect x="5" y="230" width="100" height="28" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+                <text x="55" y="249" font-size="12" fill="#92400e" font-family="sans-serif" font-weight="600" text-anchor="middle">FIN_WAIT_2</text>
 
                 <!-- Step 3: FIN from server -->
-                <line x1="515" y1="180" x2="105" y2="195" stroke="#8b5cf6" stroke-width="2"/>
-                <polygon points="105,192 93,195 105,198" fill="#8b5cf6"/>
-                <rect x="220" y="176" width="180" height="22" rx="6" fill="#8b5cf6"/>
-                <text x="310" y="191" font-size="8" fill="white" font-family="sans-serif" font-weight="700" text-anchor="middle">Step 3: FIN &mdash; "I'm done too"</text>
+                <line x1="580" y1="270" x2="120" y2="290" stroke="#8b5cf6" stroke-width="3"/>
+                <polygon points="120,286 106,290 120,294" fill="#8b5cf6"/>
+                <rect x="225" y="264" width="250" height="36" rx="10" fill="#8b5cf6"/>
+                <text x="350" y="288" font-size="14" fill="white" font-family="sans-serif" font-weight="700" text-anchor="middle">Step 3: FIN &mdash; "I'm done too"</text>
 
                 <!-- Step 4: ACK from client -->
-                <line x1="105" y1="215" x2="515" y2="230" stroke="#10b981" stroke-width="2"/>
-                <polygon points="515,227 525,230 515,233" fill="#10b981"/>
-                <rect x="230" y="212" width="160" height="22" rx="6" fill="#10b981"/>
-                <text x="310" y="227" font-size="8" fill="white" font-family="sans-serif" font-weight="700" text-anchor="middle">Step 4: ACK &mdash; "Goodbye"</text>
+                <line x1="120" y1="320" x2="575" y2="340" stroke="#10b981" stroke-width="3"/>
+                <polygon points="575,336 590,340 575,344" fill="#10b981"/>
+                <rect x="240" y="314" width="220" height="36" rx="10" fill="#10b981"/>
+                <text x="350" y="338" font-size="14" fill="white" font-family="sans-serif" font-weight="700" text-anchor="middle">Step 4: ACK &mdash; "Goodbye"</text>
 
                 <!-- Both closed -->
-                <rect x="5" y="222" width="80" height="18" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
-                <text x="45" y="235" font-size="6.5" fill="#475569" font-family="sans-serif" font-weight="600" text-anchor="middle">CLOSED</text>
-                <rect x="535" y="237" width="80" height="18" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
-                <text x="575" y="250" font-size="6.5" fill="#475569" font-family="sans-serif" font-weight="600" text-anchor="middle">CLOSED</text>
+                <rect x="5" y="315" width="100" height="28" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+                <text x="55" y="334" font-size="12" fill="#475569" font-family="sans-serif" font-weight="600" text-anchor="middle">CLOSED</text>
+                <rect x="595" y="345" width="105" height="28" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+                <text x="647" y="364" font-size="12" fill="#475569" font-family="sans-serif" font-weight="600" text-anchor="middle">CLOSED</text>
 
                 <!-- Final bar -->
-                <rect x="90" y="260" width="440" height="18" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
-                <text x="310" y="273" font-size="8" fill="#475569" font-family="sans-serif" font-weight="600" text-anchor="middle">Both sockets are now closed. Port is released.</text>
+                <rect x="100" y="385" width="500" height="32" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+                <text x="350" y="406" font-size="13" fill="#475569" font-family="sans-serif" font-weight="600" text-anchor="middle">Both sockets closed. Port released.</text>
             </svg>
         </div>
         <div class="scene-body">
             <div class="scene-label orange">Scene 7</div>
-            <h4>You type "quit" &mdash; the four-way teardown closes the connection gracefully</h4>
+            <h4>You type "quit" &mdash; the connection closes in four steps</h4>
             <p class="scene-caption">
-                When you type <code>quit</code>, the client calls <code>close()</code>. Just as the handshake opened the connection in three steps, closing it takes <strong>four steps</strong>. Both sides must independently confirm they are done sending data.
+                Type <code>quit</code> and press Enter. Your machine sends a FIN packet to the server. Just as connecting took three steps, disconnecting takes <strong>four steps</strong> &mdash; both sides must independently confirm they're done sending data.
             </p>
             <div class="dual-view">
                 <div>
@@ -1718,54 +1625,44 @@
 
     <!-- ===== VISUAL SUMMARY ===== -->
     <h3>The Complete Journey at a Glance</h3>
-    <p>Here is your entire path through the lab, from sitting down to a fully working chat app:</p>
+    <p>Here is the path you just walked &mdash; from opening a terminal to understanding TCP:</p>
 
     <div class="visual-flow">
         <div class="visual-flow-node">
-            <span class="node-icon">&#128694;</span>
-            <span class="node-text">Walk to Desk</span>
-        </div>
-        <div class="visual-flow-arrow">&#10132;</div>
-        <div class="visual-flow-node">
             <span class="node-icon">&#128187;</span>
-            <span class="node-text">Open Editor<br>&amp; Terminal</span>
+            <span class="node-text">Open<br>Terminal</span>
         </div>
         <div class="visual-flow-arrow">&#10132;</div>
         <div class="visual-flow-node">
-            <span class="node-icon">&#9881;</span>
-            <span class="node-text">Verify<br>Python</span>
-        </div>
-        <div class="visual-flow-arrow">&#10132;</div>
-        <div class="visual-flow-node active-node">
             <span class="node-icon">&#128261;</span>
-            <span class="node-text">Run<br>Server</span>
+            <span class="node-text">Start<br>Server</span>
         </div>
         <div class="visual-flow-arrow">&#10132;</div>
         <div class="visual-flow-node active-node">
             <span class="node-icon">&#128268;</span>
-            <span class="node-text">SYN-ACK<br>Handshake</span>
-        </div>
-        <div class="visual-flow-arrow">&#10132;</div>
-        <div class="visual-flow-node">
-            <span class="node-icon">&#129520;</span>
-            <span class="node-text">Threading<br>(more handshakes)</span>
+            <span class="node-text">Connect<br>(Handshake)</span>
         </div>
         <div class="visual-flow-arrow">&#10132;</div>
         <div class="visual-flow-node active-node">
             <span class="node-icon">&#128172;</span>
-            <span class="node-text">Group<br>Chat!</span>
+            <span class="node-text">Send Data<br>(seq/ack)</span>
         </div>
         <div class="visual-flow-arrow">&#10132;</div>
         <div class="visual-flow-node">
             <span class="node-icon">&#128683;</span>
-            <span class="node-text">FIN-ACK<br>Teardown</span>
+            <span class="node-text">Disconnect<br>(Teardown)</span>
+        </div>
+        <div class="visual-flow-arrow">&#10132;</div>
+        <div class="visual-flow-node">
+            <span class="node-icon">&#129520;</span>
+            <span class="node-text">Multi-Client<br>&amp; Chat</span>
         </div>
     </div>
 
     <div class="callout callout-success">
         <strong>The three-way handshake is the thread through the entire lab.</strong>
-        Every connection &mdash; echo server, multi-client, chat app &mdash; begins with SYN &rarr; SYN-ACK &rarr; ACK and ends with FIN &rarr; ACK &rarr; FIN &rarr; ACK. The code you write (<code>connect</code>, <code>accept</code>, <code>close</code>) triggers these protocol steps automatically.
-        Continue to the <a href="#background">Background</a> section to learn the theory, then follow <a href="#part1">Parts 1&ndash;4</a> to build it yourself.
+        Every connection begins with SYN &rarr; SYN-ACK &rarr; ACK and ends with FIN &rarr; ACK &rarr; FIN &rarr; ACK.
+        Now continue to the <a href="#background">Background</a> section to learn the theory, then follow <a href="#part1">Parts 1&ndash;4</a> to understand how the server and client code works.
     </div>
 
 </section>
