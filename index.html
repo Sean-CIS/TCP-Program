@@ -350,121 +350,233 @@
             border-top: 1px solid var(--border);
         }
 
-        /* User Journey styles */
-        .journey-timeline {
-            position: relative;
-            padding-left: 2.5rem;
-            margin: 1.5rem 0;
-        }
+        /* ===== User Journey Visual Styles ===== */
 
-        .journey-timeline::before {
-            content: '';
-            position: absolute;
-            left: 14px;
-            top: 0;
-            bottom: 0;
-            width: 3px;
-            background: linear-gradient(to bottom, var(--primary), var(--accent));
-            border-radius: 2px;
-        }
-
-        .journey-step {
-            position: relative;
-            margin-bottom: 2rem;
+        /* Animated scene panels */
+        .scene {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 1.25rem 1.5rem;
-            transition: box-shadow 0.2s;
+            border-radius: 16px;
+            overflow: hidden;
+            margin: 2rem 0;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.06);
         }
 
-        .journey-step:hover {
-            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        .scene-illustration {
+            background: linear-gradient(135deg, #e0e7ff 0%, #dbeafe 40%, #e0f2fe 100%);
+            padding: 2rem 1.5rem;
+            min-height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
         }
 
-        .journey-step::before {
-            content: attr(data-step);
-            position: absolute;
-            left: -2.5rem;
-            top: 1.25rem;
-            width: 30px;
-            height: 30px;
+        .scene-illustration.dark-bg {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        }
+
+        .scene-illustration.success-bg {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 40%, #6ee7b7 100%);
+        }
+
+        .scene-body {
+            padding: 1.5rem;
+        }
+
+        .scene-body h4 {
+            font-size: 1.15rem;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .scene-body .scene-caption {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .scene-label {
+            display: inline-block;
             background: var(--primary);
             color: white;
-            border-radius: 50%;
-            text-align: center;
-            line-height: 30px;
-            font-size: 0.8rem;
+            font-size: 0.7rem;
             font-weight: 700;
-        }
-
-        .journey-step.milestone::before {
-            background: var(--accent);
-        }
-
-        .journey-step h4 {
-            font-size: 1.05rem;
-            margin-bottom: 0.5rem;
-            color: var(--text);
-        }
-
-        .journey-step .context {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            font-style: italic;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
             margin-bottom: 0.75rem;
         }
 
-        .journey-cols {
+        .scene-label.green { background: var(--accent); }
+        .scene-label.orange { background: var(--warning); }
+
+        /* Person SVG animations */
+        @keyframes personWalk {
+            0%, 100% { transform: translateX(0) translateY(0); }
+            25% { transform: translateX(10px) translateY(-3px); }
+            50% { transform: translateX(20px) translateY(0); }
+            75% { transform: translateX(30px) translateY(-3px); }
+        }
+
+        @keyframes personSitDown {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(8px); }
+        }
+
+        @keyframes typing {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-2px); }
+        }
+
+        @keyframes cursorBlink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.4; r: 18; }
+            50% { opacity: 0.8; r: 24; }
+        }
+
+        @keyframes packetMove {
+            0% { transform: translateX(0); opacity: 1; }
+            100% { transform: translateX(160px); opacity: 0.3; }
+        }
+
+        @keyframes packetMoveReverse {
+            0% { transform: translateX(0); opacity: 1; }
+            100% { transform: translateX(-160px); opacity: 0.3; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes screenFlicker {
+            0% { opacity: 0; }
+            10% { opacity: 1; }
+            12% { opacity: 0.7; }
+            14% { opacity: 1; }
+            100% { opacity: 1; }
+        }
+
+        @keyframes broadcastPulse {
+            0% { r: 6; opacity: 0.9; }
+            100% { r: 50; opacity: 0; }
+        }
+
+        .person-walk { animation: personWalk 1.2s ease-in-out infinite; }
+        .person-sit { animation: personSitDown 0.8s ease forwards; }
+        .anim-typing { animation: typing 0.3s ease-in-out infinite; }
+        .anim-cursor { animation: cursorBlink 1s step-end infinite; }
+        .anim-glow { animation: pulseGlow 2s ease-in-out infinite; }
+        .anim-packet { animation: packetMove 1.5s ease-in-out infinite; }
+        .anim-packet-rev { animation: packetMoveReverse 1.5s ease-in-out infinite; }
+        .anim-fadein { animation: fadeInUp 0.6s ease forwards; }
+        .anim-screen { animation: screenFlicker 1.5s ease forwards; }
+        .anim-broadcast { animation: broadcastPulse 2s ease-out infinite; }
+
+        /* Visual flow connector */
+        .visual-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+        }
+
+        .visual-flow-node {
+            background: var(--surface);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            text-align: center;
+            min-width: 120px;
+            position: relative;
+        }
+
+        .visual-flow-node.active-node {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 0 20px rgba(37, 99, 235, 0.3);
+        }
+
+        .visual-flow-node .node-icon {
+            font-size: 1.8rem;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .visual-flow-node .node-text {
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .visual-flow-arrow {
+            font-size: 1.5rem;
+            color: var(--primary);
+            padding: 0 0.5rem;
+        }
+
+        /* Side-by-side dual terminal view */
+        .dual-view {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 1rem;
-            margin-top: 0.75rem;
+            margin: 1rem 0;
         }
 
-        .journey-col-label {
-            font-size: 0.8rem;
-            font-weight: 600;
+        .dual-view-label {
+            font-size: 0.75rem;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.04em;
+            letter-spacing: 0.06em;
             color: var(--text-muted);
-            margin-bottom: 0.35rem;
+            margin-bottom: 0.4rem;
         }
 
+        /* Terminal mockups */
         .terminal-mock {
             background: #0d1117;
             color: #c9d1d9;
-            border-radius: 8px;
+            border-radius: 10px;
             overflow: hidden;
-            margin: 0.75rem 0;
+            margin: 0.5rem 0;
             font-family: 'SF Mono', 'Fira Code', 'Fira Mono', Menlo, Consolas, monospace;
-            font-size: 0.825rem;
-            line-height: 1.5;
+            font-size: 0.8rem;
+            line-height: 1.55;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.15);
         }
 
         .terminal-mock .terminal-bar {
             background: #161b22;
-            padding: 0.4rem 0.75rem;
+            padding: 0.45rem 0.75rem;
             display: flex;
             align-items: center;
             gap: 0.4rem;
         }
 
-        .terminal-mock .terminal-bar span {
+        .terminal-mock .terminal-bar .dot {
             width: 10px;
             height: 10px;
             border-radius: 50%;
             display: inline-block;
         }
 
-        .terminal-mock .terminal-bar span:nth-child(1) { background: #ff5f57; }
-        .terminal-mock .terminal-bar span:nth-child(2) { background: #febc2e; }
-        .terminal-mock .terminal-bar span:nth-child(3) { background: #28c840; }
+        .terminal-mock .terminal-bar .dot-red { background: #ff5f57; }
+        .terminal-mock .terminal-bar .dot-yellow { background: #febc2e; }
+        .terminal-mock .terminal-bar .dot-green { background: #28c840; }
 
         .terminal-mock .terminal-bar .terminal-title {
             color: #8b949e;
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             margin-left: 0.5rem;
+            font-weight: 600;
         }
 
         .terminal-mock .terminal-body {
@@ -473,67 +585,117 @@
             overflow-x: auto;
         }
 
-        .terminal-mock .terminal-body .prompt {
-            color: #58a6ff;
-        }
+        .terminal-mock .terminal-body .prompt { color: #58a6ff; }
+        .terminal-mock .terminal-body .output { color: #8b949e; }
+        .terminal-mock .terminal-body .success { color: #3fb950; }
+        .terminal-mock .terminal-body .user-input { color: #f0f6fc; }
+        .terminal-mock .terminal-body .highlight { color: #ffa657; }
 
-        .terminal-mock .terminal-body .output {
-            color: #8b949e;
-        }
-
-        .terminal-mock .terminal-body .success {
-            color: #3fb950;
-        }
-
-        .terminal-mock .terminal-body .user-input {
-            color: #f0f6fc;
-        }
-
-        .terminal-mock .terminal-body .highlight {
-            color: #ffa657;
-        }
-
-        .journey-what-happens {
+        /* Explanation cards */
+        .explain-card {
             background: #f0f9ff;
-            border-left: 3px solid var(--info);
-            border-radius: 0 6px 6px 0;
-            padding: 0.75rem 1rem;
-            margin-top: 0.75rem;
+            border-left: 4px solid var(--info);
+            border-radius: 0 10px 10px 0;
+            padding: 1rem 1.25rem;
+            margin: 1rem 0;
+        }
+
+        .explain-card .explain-title {
+            color: var(--info);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 0.4rem;
+        }
+
+        .explain-card p, .explain-card ol {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Phase banner */
+        .phase-banner {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 1.25rem 1.5rem;
+            border-radius: 12px;
+            margin: 2.5rem 0 1.25rem;
+        }
+
+        .phase-banner .phase-number {
+            background: rgba(255,255,255,0.2);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .phase-banner h3 {
+            color: white;
+            margin: 0;
+            font-size: 1.15rem;
+        }
+
+        .phase-banner p {
+            color: rgba(255,255,255,0.85);
+            margin: 0.15rem 0 0;
             font-size: 0.9rem;
         }
 
-        .journey-what-happens strong {
-            color: var(--info);
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 0.03em;
-        }
-
-        .scenario-box {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 1.5rem;
+        /* Checkpoint milestone */
+        .checkpoint {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
             margin: 1.5rem 0;
         }
 
-        .scenario-box h4 {
+        .checkpoint .check-icon {
+            background: var(--accent);
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-size: 1.1rem;
-            color: var(--primary-dark);
-            margin-bottom: 0.25rem;
+            flex-shrink: 0;
         }
 
-        .scenario-box .scenario-desc {
-            color: var(--text-muted);
+        .checkpoint h4 {
+            color: #065f46;
+            margin-bottom: 0.25rem;
+            font-size: 1rem;
+        }
+
+        .checkpoint p {
+            color: #047857;
             font-size: 0.9rem;
-            margin-bottom: 1rem;
+            margin: 0;
         }
 
         @media (max-width: 768px) {
             header h1 { font-size: 1.6rem; }
             main { padding: 1.5rem 1rem; }
             pre { font-size: 0.8rem; padding: 1rem; }
-            .journey-cols { grid-template-columns: 1fr; }
+            .dual-view { grid-template-columns: 1fr; }
+            .visual-flow { flex-direction: column; }
+            .visual-flow-arrow { transform: rotate(90deg); }
+            .scene-illustration { min-height: 180px; }
         }
     </style>
 </head>
@@ -597,457 +759,810 @@
 
 <!-- ============ USER JOURNEY ============ -->
 <section id="journey">
-    <h2>User Journey: Walking Through the Lab</h2>
+    <h2>User Journey: See the Full Process Visually</h2>
     <p>
-        Before diving into the technical details, this section shows you <strong>exactly what
-        you will experience</strong> as you work through this lab &mdash; from the moment you sit down
-        at your computer to the moment you have a working chat application. Follow this walkthrough
-        to see what each step looks like in practice.
+        This visual walkthrough shows <strong>exactly what you experience</strong> from the moment you
+        walk up to your computer to the moment you have a working chat app. Each scene illustrates
+        what you physically do, what appears on your screen, and what is happening behind the scenes.
     </p>
 
-    <div class="callout callout-info">
-        <strong>How to use this section</strong>
-        Read through the journey below to build a mental picture of the entire process.
-        Each step shows what you physically do, what you type, and what you should see on screen.
-        Refer back to this section any time you feel lost during the lab.
+    <!-- ============================= -->
+    <!--  PHASE 1: APPROACH & SET UP   -->
+    <!-- ============================= -->
+    <div class="phase-banner">
+        <div class="phase-number">1</div>
+        <div>
+            <h3>Sit Down &amp; Set Up</h3>
+            <p>You walk to your workstation, sit down, and prepare your tools.</p>
+        </div>
     </div>
 
-    <!-- ===== PHASE 1: Getting Started ===== -->
-    <h3>Phase 1: Setting Up Your Workspace</h3>
-    <p>This is where every user begins &mdash; opening up your computer and preparing your environment.</p>
-
-    <div class="journey-timeline">
-
-        <div class="journey-step" data-step="1">
-            <h4>Sit down and open your computer</h4>
-            <p class="context">You are at your desk, laptop open or sitting at a lab workstation.</p>
-            <p>
-                Log in to your computer. You need two things ready: a <strong>text editor</strong>
-                (VS Code, Sublime Text, Notepad++, or any editor you prefer) and a <strong>terminal</strong>
-                (Terminal on Mac/Linux, Command Prompt or PowerShell on Windows).
+    <!-- Scene 1-A: Person walks to computer -->
+    <div class="scene">
+        <div class="scene-illustration">
+            <svg viewBox="0 0 600 220" width="100%" style="max-width:600px" role="img" aria-label="A person walks towards a desk with a computer">
+                <!-- Floor -->
+                <rect x="0" y="185" width="600" height="35" rx="0" fill="#cbd5e1"/>
+                <!-- Desk -->
+                <rect x="320" y="110" width="200" height="12" rx="3" fill="#94a3b8"/>
+                <rect x="340" y="122" width="8" height="63" fill="#94a3b8"/>
+                <rect x="492" y="122" width="8" height="63" fill="#94a3b8"/>
+                <!-- Monitor -->
+                <rect x="370" y="52" width="100" height="60" rx="6" fill="#1e293b"/>
+                <rect x="376" y="57" width="88" height="45" rx="2" fill="#0f172a"/>
+                <rect x="410" y="112" width="20" height="10" fill="#64748b"/>
+                <!-- Monitor stand -->
+                <rect x="405" y="108" width="30" height="5" rx="2" fill="#64748b"/>
+                <!-- Chair -->
+                <ellipse cx="290" cy="160" rx="28" ry="10" fill="#475569"/>
+                <rect x="278" y="118" width="24" height="42" rx="8" fill="#475569"/>
+                <rect x="286" y="165" width="8" height="20" fill="#64748b"/>
+                <ellipse cx="290" cy="185" rx="20" ry="4" fill="#64748b"/>
+                <!-- Person walking (animated) -->
+                <g class="person-walk">
+                    <!-- Shadow -->
+                    <ellipse cx="130" cy="184" rx="18" ry="5" fill="rgba(0,0,0,0.1)"/>
+                    <!-- Body -->
+                    <circle cx="130" cy="110" r="16" fill="#3b82f6"/>
+                    <!-- Head -->
+                    <circle cx="130" cy="88" r="12" fill="#fbbf24"/>
+                    <!-- Eyes -->
+                    <circle cx="134" cy="86" r="1.5" fill="#1e293b"/>
+                    <circle cx="126" cy="86" r="1.5" fill="#1e293b"/>
+                    <!-- Smile -->
+                    <path d="M125 92 Q130 97 135 92" stroke="#1e293b" stroke-width="1.5" fill="none"/>
+                    <!-- Legs walking -->
+                    <line x1="124" y1="136" x2="115" y2="168" stroke="#3b82f6" stroke-width="5" stroke-linecap="round"/>
+                    <line x1="136" y1="136" x2="148" y2="168" stroke="#3b82f6" stroke-width="5" stroke-linecap="round"/>
+                    <!-- Feet -->
+                    <ellipse cx="115" cy="172" rx="8" ry="4" fill="#1e293b"/>
+                    <ellipse cx="148" cy="172" rx="8" ry="4" fill="#1e293b"/>
+                    <!-- Arms -->
+                    <line x1="118" y1="112" x2="105" y2="135" stroke="#3b82f6" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="142" y1="112" x2="155" y2="130" stroke="#3b82f6" stroke-width="4" stroke-linecap="round"/>
+                </g>
+                <!-- Arrow showing movement direction -->
+                <line x1="165" y1="130" x2="260" y2="130" stroke="#3b82f6" stroke-width="2" stroke-dasharray="8,6" opacity="0.5"/>
+                <polygon points="260,125 275,130 260,135" fill="#3b82f6" opacity="0.5"/>
+                <!-- Label -->
+                <text x="195" y="120" font-size="11" fill="#3b82f6" font-weight="600" font-family="sans-serif">walking to desk</text>
+            </svg>
+        </div>
+        <div class="scene-body">
+            <div class="scene-label">Scene 1</div>
+            <h4>You walk up to your workstation and sit down</h4>
+            <p class="scene-caption">
+                You arrive at your desk (or open your laptop). Your first step is to power on and log in.
+                You need two tools open side by side: a <strong>text editor</strong> to write code
+                and a <strong>terminal</strong> to run commands.
             </p>
-            <div class="journey-cols">
-                <div>
-                    <div class="journey-col-label">What you do</div>
-                    <p>Open your text editor and a terminal window side by side. This layout lets you write code on one side and run it on the other.</p>
-                </div>
-                <div>
-                    <div class="journey-col-label">What you see</div>
-                    <p>An empty editor window and a terminal with a blinking cursor waiting for your commands.</p>
-                </div>
-            </div>
         </div>
+    </div>
 
-        <div class="journey-step" data-step="2">
-            <h4>Check that Python is installed</h4>
-            <p class="context">You need Python 3.8+ to run the code in this lab.</p>
+    <!-- Scene 1-B: Open laptop / screen turns on -->
+    <div class="scene">
+        <div class="scene-illustration">
+            <svg viewBox="0 0 600 220" width="100%" style="max-width:600px" role="img" aria-label="Person sitting at desk, screen turning on with editor and terminal">
+                <!-- Floor -->
+                <rect x="0" y="190" width="600" height="30" rx="0" fill="#cbd5e1"/>
+                <!-- Desk -->
+                <rect x="140" y="130" width="320" height="10" rx="3" fill="#94a3b8"/>
+                <rect x="160" y="140" width="8" height="50" fill="#94a3b8"/>
+                <rect x="432" y="140" width="8" height="50" fill="#94a3b8"/>
+                <!-- Person seated -->
+                <g class="person-sit">
+                    <circle cx="180" cy="80" r="14" fill="#fbbf24"/>
+                    <circle cx="184" cy="78" r="1.5" fill="#1e293b"/>
+                    <circle cx="176" cy="78" r="1.5" fill="#1e293b"/>
+                    <path d="M174 84 Q180 89 186 84" stroke="#1e293b" stroke-width="1.5" fill="none"/>
+                    <rect x="168" y="92" width="24" height="30" rx="8" fill="#3b82f6"/>
+                    <!-- Arms reaching to keyboard -->
+                    <line x1="192" y1="100" x2="225" y2="125" stroke="#3b82f6" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="168" y1="100" x2="140" y2="115" stroke="#3b82f6" stroke-width="4" stroke-linecap="round"/>
+                    <!-- Legs on chair -->
+                    <line x1="174" y1="122" x2="170" y2="155" stroke="#3b82f6" stroke-width="5" stroke-linecap="round"/>
+                    <line x1="186" y1="122" x2="192" y2="155" stroke="#3b82f6" stroke-width="5" stroke-linecap="round"/>
+                </g>
+                <!-- Chair -->
+                <ellipse cx="180" cy="140" rx="25" ry="8" fill="#475569"/>
+                <rect x="168" y="100" width="24" height="40" rx="8" fill="#475569" opacity="0.3"/>
+                <!-- Monitor -->
+                <rect x="260" y="50" width="160" height="82" rx="8" fill="#1e293b" class="anim-screen"/>
+                <rect x="267" y="56" width="146" height="64" rx="3" fill="#0f172a"/>
+                <rect x="330" y="132" width="20" height="8" fill="#64748b"/>
+                <rect x="320" y="128" width="40" height="5" rx="2" fill="#64748b"/>
+                <!-- Screen content: Editor on left, Terminal on right -->
+                <!-- Editor half -->
+                <rect x="270" y="59" width="68" height="58" rx="2" fill="#1e1e2e"/>
+                <text x="274" y="70" font-size="5" fill="#c084fc" font-family="monospace">import</text>
+                <text x="297" y="70" font-size="5" fill="#e2e8f0" font-family="monospace"> socket</text>
+                <text x="274" y="78" font-size="5" fill="#94a3b8" font-family="monospace"># server.py</text>
+                <text x="274" y="86" font-size="5" fill="#34d399" font-family="monospace">HOST = '127...'</text>
+                <text x="274" y="94" font-size="5" fill="#f472b6" font-family="monospace">PORT = 65432</text>
+                <rect x="274" y="98" width="20" height="6" rx="1" fill="#3b82f6" opacity="0.3"/>
+                <!-- Terminal half -->
+                <rect x="342" y="59" width="68" height="58" rx="2" fill="#0d1117"/>
+                <text x="346" y="70" font-size="5" fill="#58a6ff" font-family="monospace">$ </text>
+                <text x="354" y="70" font-size="5" fill="#e2e8f0" font-family="monospace">python3 --v</text>
+                <text x="346" y="78" font-size="5" fill="#3fb950" font-family="monospace">Python 3.10.12</text>
+                <text x="346" y="86" font-size="5" fill="#58a6ff" font-family="monospace">$ </text>
+                <rect x="354" y="82" width="2" height="6" fill="#58a6ff" class="anim-cursor"/>
+                <!-- Label: Editor -->
+                <text x="280" y="53" font-size="7" fill="#818cf8" font-weight="600" font-family="sans-serif">EDITOR</text>
+                <!-- Label: Terminal -->
+                <text x="352" y="53" font-size="7" fill="#22d3ee" font-weight="600" font-family="sans-serif">TERMINAL</text>
+                <!-- Keyboard -->
+                <rect x="240" y="120" width="80" height="12" rx="3" fill="#64748b"/>
+                <g class="anim-typing">
+                    <rect x="255" y="122" width="6" height="3" rx="1" fill="#94a3b8"/>
+                    <rect x="264" y="122" width="6" height="3" rx="1" fill="#94a3b8"/>
+                    <rect x="273" y="122" width="6" height="3" rx="1" fill="#94a3b8"/>
+                    <rect x="282" y="122" width="6" height="3" rx="1" fill="#94a3b8"/>
+                    <rect x="291" y="122" width="6" height="3" rx="1" fill="#94a3b8"/>
+                    <rect x="300" y="122" width="6" height="3" rx="1" fill="#94a3b8"/>
+                </g>
+            </svg>
+        </div>
+        <div class="scene-body">
+            <div class="scene-label">Scene 2</div>
+            <h4>Your screen turns on &mdash; Editor on the left, Terminal on the right</h4>
+            <p class="scene-caption">
+                You open your text editor and terminal side by side. This split-screen layout is how you'll work throughout the lab: write code on the left, run it on the right.
+            </p>
             <div class="terminal-mock">
-                <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal</div></div>
+                <div class="terminal-bar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><div class="terminal-title">Terminal</div></div>
                 <div class="terminal-body"><span class="prompt">$ </span><span class="user-input">python3 --version</span>
-<span class="success">Python 3.10.12</span></div>
-            </div>
-            <div class="journey-what-happens">
-                <strong>What's happening:</strong> You're confirming Python is available on your system. If you see a version number 3.8 or higher, you're good. If you get "command not found," you need to install Python first.
-            </div>
-        </div>
-
-        <div class="journey-step" data-step="3">
-            <h4>Create a project folder and enter it</h4>
-            <p class="context">Keeping your files organized in one folder makes everything easier.</p>
-            <div class="terminal-mock">
-                <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal</div></div>
-                <div class="terminal-body"><span class="prompt">$ </span><span class="user-input">mkdir tcp-lab</span>
-<span class="prompt">$ </span><span class="user-input">cd tcp-lab</span>
-<span class="prompt">~/tcp-lab $ </span><span class="output">&lt;cursor blinks here&gt;</span></div>
-            </div>
-            <div class="journey-what-happens">
-                <strong>What's happening:</strong> You created a new folder called <code>tcp-lab</code> and moved into it. All the Python files you create will live here.
-            </div>
-        </div>
-
-        <div class="journey-step" data-step="4">
-            <h4>Verify the socket module works</h4>
-            <p class="context">The socket module is built into Python &mdash; this is a quick sanity check.</p>
-            <div class="terminal-mock">
-                <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal</div></div>
-                <div class="terminal-body"><span class="prompt">~/tcp-lab $ </span><span class="user-input">python3 -c "import socket; print(socket.gethostname())"</span>
+<span class="success">Python 3.10.12</span>
+<span class="prompt">$ </span><span class="user-input">mkdir tcp-lab && cd tcp-lab</span>
+<span class="prompt">~/tcp-lab $ </span><span class="user-input">python3 -c "import socket; print(socket.gethostname())"</span>
 <span class="success">my-laptop</span></div>
             </div>
-            <div class="journey-what-happens">
-                <strong>What's happening:</strong> Python loaded the <code>socket</code> module and printed your computer's name. This confirms networking is available. You're ready to start coding.
+            <div class="explain-card">
+                <div class="explain-title">What's happening</div>
+                <p>You confirmed Python is installed, created a project folder, and verified the networking module works. Your workspace is ready.</p>
             </div>
         </div>
-
-        <div class="journey-step milestone" data-step="&#10003;">
-            <h4>Checkpoint: Your workspace is ready</h4>
-            <p>At this point you have: Python working, a project folder created, and your editor + terminal open. You have not written any code yet &mdash; that comes next.</p>
-        </div>
-
     </div>
 
-    <!-- ===== PHASE 2: First Server ===== -->
-    <h3>Phase 2: Your First Server &mdash; Seeing It Listen</h3>
-    <p>Now you write your first piece of networking code. The goal: make a program that waits for someone to connect to it.</p>
-
-    <div class="journey-timeline">
-
-        <div class="journey-step" data-step="1">
-            <h4>Create the server file</h4>
-            <p class="context">Switch to your text editor.</p>
-            <p>
-                In your editor, create a new file and save it as <code>server.py</code> inside your
-                <code>tcp-lab</code> folder. Type (or copy) the server code from <a href="#part1">Part 1</a>.
-            </p>
-            <div class="journey-what-happens">
-                <strong>What's happening:</strong> You're writing a program that will open a network port on your computer, sit there, and wait for another program to connect to it. Think of it like setting up a phone and waiting for someone to call.
-            </div>
+    <div class="checkpoint">
+        <div class="check-icon">&#10003;</div>
+        <div>
+            <h4>Workspace Ready</h4>
+            <p>Python is working. Project folder is created. Editor and terminal are open. No code written yet &mdash; that's next.</p>
         </div>
+    </div>
 
-        <div class="journey-step" data-step="2">
-            <h4>Run the server</h4>
-            <p class="context">Switch back to your terminal.</p>
+
+    <!-- ============================= -->
+    <!--  PHASE 2: BUILD THE SERVER    -->
+    <!-- ============================= -->
+    <div class="phase-banner">
+        <div class="phase-number">2</div>
+        <div>
+            <h3>Write &amp; Run Your First Server</h3>
+            <p>You type code in the editor, then switch to the terminal and start it up.</p>
+        </div>
+    </div>
+
+    <!-- Scene 2-A: Typing server code -->
+    <div class="scene">
+        <div class="scene-illustration">
+            <svg viewBox="0 0 600 200" width="100%" style="max-width:600px" role="img" aria-label="Person typing server code, a thought bubble shows the server concept">
+                <!-- Background desk area -->
+                <rect x="0" y="170" width="600" height="30" fill="#cbd5e1"/>
+                <!-- Simplified person at desk -->
+                <circle cx="100" cy="80" r="14" fill="#fbbf24"/>
+                <circle cx="104" cy="78" r="1.5" fill="#1e293b"/>
+                <circle cx="96" cy="78" r="1.5" fill="#1e293b"/>
+                <path d="M95 84 Q100 88 105 84" stroke="#1e293b" stroke-width="1.5" fill="none"/>
+                <rect x="88" y="92" width="24" height="28" rx="8" fill="#3b82f6"/>
+                <line x1="112" y1="100" x2="150" y2="120" stroke="#3b82f6" stroke-width="4" stroke-linecap="round"/>
+                <line x1="88" y1="100" x2="65" y2="120" stroke="#3b82f6" stroke-width="4" stroke-linecap="round"/>
+                <line x1="94" y1="120" x2="88" y2="160" stroke="#3b82f6" stroke-width="5" stroke-linecap="round"/>
+                <line x1="106" y1="120" x2="114" y2="160" stroke="#3b82f6" stroke-width="5" stroke-linecap="round"/>
+                <!-- Code editor (large) -->
+                <rect x="160" y="25" width="220" height="135" rx="8" fill="#1e1e2e" stroke="#334155" stroke-width="1"/>
+                <rect x="160" y="25" width="220" height="18" rx="8" fill="#2d2d44"/>
+                <text x="175" y="37" font-size="8" fill="#a5b4fc" font-family="sans-serif" font-weight="600">server.py</text>
+                <text x="170" y="56" font-size="7.5" fill="#c084fc" font-family="monospace">import</text>
+                <text x="203" y="56" font-size="7.5" fill="#e2e8f0" font-family="monospace"> socket</text>
+                <text x="170" y="68" font-size="7.5" fill="#94a3b8" font-family="monospace"># Configuration</text>
+                <text x="170" y="80" font-size="7.5" fill="#e2e8f0" font-family="monospace">HOST = </text>
+                <text x="210" y="80" font-size="7.5" fill="#34d399" font-family="monospace">'127.0.0.1'</text>
+                <text x="170" y="92" font-size="7.5" fill="#e2e8f0" font-family="monospace">PORT = </text>
+                <text x="206" y="92" font-size="7.5" fill="#f472b6" font-family="monospace">65432</text>
+                <text x="170" y="108" font-size="7.5" fill="#e2e8f0" font-family="monospace">server_socket = socket.</text>
+                <text x="170" y="120" font-size="7.5" fill="#60a5fa" font-family="monospace">  socket</text>
+                <text x="210" y="120" font-size="7.5" fill="#e2e8f0" font-family="monospace">(AF_INET, ...)</text>
+                <text x="170" y="132" font-size="7.5" fill="#e2e8f0" font-family="monospace">server_socket.</text>
+                <text x="240" y="132" font-size="7.5" fill="#60a5fa" font-family="monospace">bind</text>
+                <text x="258" y="132" font-size="7.5" fill="#e2e8f0" font-family="monospace">(...)</text>
+                <text x="170" y="144" font-size="7.5" fill="#e2e8f0" font-family="monospace">server_socket.</text>
+                <text x="240" y="144" font-size="7.5" fill="#60a5fa" font-family="monospace">listen</text>
+                <text x="266" y="144" font-size="7.5" fill="#e2e8f0" font-family="monospace">(1)</text>
+                <!-- Blinking cursor -->
+                <rect x="282" y="138" width="2" height="9" fill="#e2e8f0" class="anim-cursor"/>
+                <!-- Thought bubble: what the server IS -->
+                <ellipse cx="480" cy="55" rx="85" ry="50" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
+                <circle cx="400" cy="110" r="6" fill="white" stroke="#e2e8f0" stroke-width="1"/>
+                <circle cx="420" cy="95" r="9" fill="white" stroke="#e2e8f0" stroke-width="1"/>
+                <!-- Inside thought bubble: server icon -->
+                <rect x="450" y="30" width="40" height="30" rx="4" fill="#1e293b"/>
+                <circle cx="470" cy="45" r="5" fill="#3b82f6" class="anim-glow"/>
+                <text x="464" y="48" font-size="7" fill="white" font-family="monospace">S</text>
+                <text x="440" y="75" font-size="8" fill="#475569" font-family="sans-serif" font-weight="600" text-anchor="middle">
+                    <tspan x="480" dy="0">Waiting for</tspan>
+                    <tspan x="480" dy="12">a connection...</tspan>
+                </text>
+            </svg>
+        </div>
+        <div class="scene-body">
+            <div class="scene-label">Scene 3</div>
+            <h4>You type the server code in your editor</h4>
+            <p class="scene-caption">
+                You create <code>server.py</code> and type the code from <a href="#part1">Part 1</a>.
+                The server's job is simple: open a port, sit there, and wait for someone to call. Think of it like a phone that's plugged in and waiting to ring.
+            </p>
+        </div>
+    </div>
+
+    <!-- Scene 2-B: Server running with glow -->
+    <div class="scene">
+        <div class="scene-illustration dark-bg">
+            <svg viewBox="0 0 600 180" width="100%" style="max-width:600px" role="img" aria-label="Server running and listening, shown as a glowing beacon">
+                <!-- Server machine visual -->
+                <rect x="230" y="40" width="140" height="90" rx="10" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+                <rect x="240" y="50" width="120" height="55" rx="4" fill="#0f172a"/>
+                <!-- Screen text -->
+                <text x="250" y="65" font-size="8" fill="#3fb950" font-family="monospace">Server listening on</text>
+                <text x="250" y="78" font-size="8" fill="#3fb950" font-family="monospace">127.0.0.1:65432</text>
+                <rect x="250" y="85" width="2" height="8" fill="#3fb950" class="anim-cursor"/>
+                <!-- Pulsing glow rings showing "listening" -->
+                <circle cx="300" cy="85" r="18" fill="none" stroke="#3b82f6" stroke-width="1" class="anim-glow" opacity="0.5"/>
+                <circle cx="300" cy="85" fill="none" stroke="#3b82f6" stroke-width="0.5" opacity="0.3">
+                    <animate attributeName="r" from="30" to="80" dur="3s" repeatCount="indefinite"/>
+                    <animate attributeName="opacity" from="0.4" to="0" dur="3s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="300" cy="85" fill="none" stroke="#3b82f6" stroke-width="0.5" opacity="0.3">
+                    <animate attributeName="r" from="30" to="80" dur="3s" begin="1s" repeatCount="indefinite"/>
+                    <animate attributeName="opacity" from="0.4" to="0" dur="3s" begin="1s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="300" cy="85" fill="none" stroke="#3b82f6" stroke-width="0.5" opacity="0.3">
+                    <animate attributeName="r" from="30" to="80" dur="3s" begin="2s" repeatCount="indefinite"/>
+                    <animate attributeName="opacity" from="0.4" to="0" dur="3s" begin="2s" repeatCount="indefinite"/>
+                </circle>
+                <!-- Status LED -->
+                <circle cx="355" cy="120" r="4" fill="#3fb950">
+                    <animate attributeName="opacity" values="1;0.4;1" dur="2s" repeatCount="indefinite"/>
+                </circle>
+                <!-- Label below -->
+                <text x="300" y="155" font-size="11" fill="#94a3b8" font-family="sans-serif" font-weight="600" text-anchor="middle">PORT 65432 &mdash; LISTENING</text>
+                <text x="300" y="170" font-size="9" fill="#64748b" font-family="sans-serif" text-anchor="middle">Waiting for a client to connect...</text>
+            </svg>
+        </div>
+        <div class="scene-body">
+            <div class="scene-label">Scene 4</div>
+            <h4>You run the server &mdash; it comes alive and listens</h4>
+            <p class="scene-caption">You switch to your terminal and type <code>python3 server.py</code>. The screen shows one line, then the cursor just sits there. It looks frozen &mdash; but that is exactly right. The server is patiently blocking on <code>accept()</code>, like a phone waiting to ring.</p>
             <div class="terminal-mock">
-                <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal 1 &mdash; Server</div></div>
+                <div class="terminal-bar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><div class="terminal-title">Terminal 1 &mdash; Server</div></div>
                 <div class="terminal-body"><span class="prompt">~/tcp-lab $ </span><span class="user-input">python3 server.py</span>
 <span class="success">Server listening on 127.0.0.1:65432</span>
-<span class="output">&lt;cursor sits here, waiting...&gt;</span></div>
+<span class="output">&#9608;</span></div>
             </div>
-            <div class="journey-what-happens">
-                <strong>What's happening:</strong> Your server is now alive and listening. The message confirms it bound to address <code>127.0.0.1</code> (your own machine) on port <code>65432</code>. The program appears "frozen" &mdash; that is normal. It is blocking on <code>accept()</code>, patiently waiting for a client to connect. <strong>Do not close this terminal.</strong>
+            <div class="explain-card">
+                <div class="explain-title">Do not close this terminal</div>
+                <p>The server must stay running. Open a <strong>new, separate terminal</strong> for the next step.</p>
             </div>
         </div>
-
-        <div class="journey-step milestone" data-step="&#10003;">
-            <h4>Checkpoint: Server is running</h4>
-            <p>Your terminal shows "Server listening" and the cursor is not moving. This is correct. The server is doing its job: waiting. Leave it running and move on.</p>
-        </div>
-
     </div>
 
-    <!-- ===== PHASE 3: First Client ===== -->
-    <h3>Phase 3: Connecting a Client &mdash; Your First Conversation</h3>
-    <p>The server is waiting. Now you open a <strong>second</strong> terminal to act as the client &mdash; the one who "calls" the server.</p>
+    <div class="checkpoint">
+        <div class="check-icon">&#10003;</div>
+        <div>
+            <h4>Server is Running</h4>
+            <p>Terminal 1 shows "Server listening" with a blinking cursor. This is correct. It is waiting for a client.</p>
+        </div>
+    </div>
 
-    <div class="journey-timeline">
 
-        <div class="journey-step" data-step="1">
-            <h4>Open a second terminal</h4>
-            <p class="context">Do not close the first terminal where the server is running.</p>
-            <p>
-                Open a brand new terminal window or tab. Navigate to your project folder again with
-                <code>cd tcp-lab</code>. You now have two terminals: one running the server, one for the client.
+    <!-- ============================= -->
+    <!--  PHASE 3: CLIENT CONNECTS     -->
+    <!-- ============================= -->
+    <div class="phase-banner">
+        <div class="phase-number">3</div>
+        <div>
+            <h3>Connect a Client &mdash; Your First Conversation</h3>
+            <p>You open a second terminal. The client "calls" the server and they talk.</p>
+        </div>
+    </div>
+
+    <!-- Scene 3-A: Visual connection diagram -->
+    <div class="scene">
+        <div class="scene-illustration">
+            <svg viewBox="0 0 600 200" width="100%" style="max-width:600px" role="img" aria-label="Client computer connecting to server computer with data packets flowing between them">
+                <!-- Client computer -->
+                <rect x="40" y="55" width="120" height="80" rx="8" fill="#1e293b"/>
+                <rect x="48" y="62" width="104" height="55" rx="3" fill="#0f172a"/>
+                <text x="60" y="80" font-size="8" fill="#58a6ff" font-family="monospace">$ python3</text>
+                <text x="60" y="92" font-size="8" fill="#58a6ff" font-family="monospace">  client.py</text>
+                <text x="60" y="106" font-size="7" fill="#3fb950" font-family="monospace">Connected!</text>
+                <rect x="78" y="135" width="40" height="5" rx="2" fill="#64748b"/>
+                <text x="100" y="160" font-size="10" fill="#3b82f6" font-family="sans-serif" font-weight="700" text-anchor="middle">CLIENT</text>
+                <text x="100" y="172" font-size="8" fill="#94a3b8" font-family="sans-serif" text-anchor="middle">Terminal 2</text>
+
+                <!-- Server computer -->
+                <rect x="440" y="55" width="120" height="80" rx="8" fill="#1e293b"/>
+                <rect x="448" y="62" width="104" height="55" rx="3" fill="#0f172a"/>
+                <text x="458" y="80" font-size="8" fill="#3fb950" font-family="monospace">Listening...</text>
+                <text x="458" y="92" font-size="8" fill="#3fb950" font-family="monospace">Connected by</text>
+                <text x="458" y="104" font-size="7" fill="#8b949e" font-family="monospace">('127...',52413)</text>
+                <rect x="478" y="135" width="40" height="5" rx="2" fill="#64748b"/>
+                <text x="500" y="160" font-size="10" fill="#10b981" font-family="sans-serif" font-weight="700" text-anchor="middle">SERVER</text>
+                <text x="500" y="172" font-size="8" fill="#94a3b8" font-family="sans-serif" text-anchor="middle">Terminal 1</text>
+
+                <!-- Connection line -->
+                <line x1="160" y1="95" x2="440" y2="95" stroke="#3b82f6" stroke-width="2" stroke-dasharray="6,4"/>
+
+                <!-- SYN-ACK handshake visualization -->
+                <g opacity="0.9">
+                    <!-- SYN arrow -->
+                    <line x1="180" y1="75" x2="420" y2="75" stroke="#f59e0b" stroke-width="1.5"/>
+                    <polygon points="420,72 430,75 420,78" fill="#f59e0b"/>
+                    <text x="290" y="70" font-size="8" fill="#f59e0b" font-family="sans-serif" font-weight="600" text-anchor="middle">SYN</text>
+                    <!-- SYN-ACK arrow -->
+                    <line x1="420" y1="90" x2="180" y2="90" stroke="#8b5cf6" stroke-width="1.5"/>
+                    <polygon points="180,87 170,90 180,93" fill="#8b5cf6"/>
+                    <text x="290" y="88" font-size="8" fill="#8b5cf6" font-family="sans-serif" font-weight="600" text-anchor="middle">SYN-ACK</text>
+                    <!-- ACK arrow -->
+                    <line x1="180" y1="105" x2="420" y2="105" stroke="#10b981" stroke-width="1.5"/>
+                    <polygon points="420,102 430,105 420,108" fill="#10b981"/>
+                    <text x="290" y="118" font-size="8" fill="#10b981" font-family="sans-serif" font-weight="600" text-anchor="middle">ACK &mdash; Connected!</text>
+                </g>
+            </svg>
+        </div>
+        <div class="scene-body">
+            <div class="scene-label">Scene 5</div>
+            <h4>The client connects &mdash; the three-way handshake happens automatically</h4>
+            <p class="scene-caption">
+                You open a <strong>second terminal</strong>, run <code>python3 client.py</code>, and the connection happens instantly.
+                Behind the scenes, the client and server performed a TCP three-way handshake (SYN, SYN-ACK, ACK) to establish a reliable connection. You don't need to code this &mdash; <code>connect()</code> and <code>accept()</code> handle it for you.
             </p>
         </div>
+    </div>
 
-        <div class="journey-step" data-step="2">
-            <h4>Create and run the client</h4>
-            <p class="context">You should have already saved <code>client.py</code> from <a href="#part2">Part 2</a> in your editor.</p>
+    <!-- Scene 3-B: Message sent and echoed, with packet visualization -->
+    <div class="scene">
+        <div class="scene-illustration">
+            <svg viewBox="0 0 600 180" width="100%" style="max-width:600px" role="img" aria-label="A message 'Hello TCP' travels as a packet from client to server and back">
+                <!-- Client -->
+                <rect x="30" y="40" width="100" height="65" rx="6" fill="#1e293b"/>
+                <rect x="36" y="46" width="88" height="42" rx="2" fill="#0f172a"/>
+                <text x="42" y="62" font-size="7" fill="#f0f6fc" font-family="monospace">Hello, TCP!</text>
+                <text x="42" y="76" font-size="7" fill="#3fb950" font-family="monospace">Echoed: Hello!</text>
+                <text x="80" y="125" font-size="9" fill="#3b82f6" font-family="sans-serif" font-weight="700" text-anchor="middle">CLIENT</text>
 
-            <div class="scenario-box">
-                <h4>Scenario: Sending your first message</h4>
-                <p class="scenario-desc">Watch what happens across both terminals as you type a message.</p>
-                <div class="journey-cols">
-                    <div>
-                        <div class="journey-col-label">Terminal 2 &mdash; Client</div>
-                        <div class="terminal-mock">
-                            <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal 2</div></div>
-                            <div class="terminal-body"><span class="prompt">~/tcp-lab $ </span><span class="user-input">python3 client.py</span>
+                <!-- Server -->
+                <rect x="470" y="40" width="100" height="65" rx="6" fill="#1e293b"/>
+                <rect x="476" y="46" width="88" height="42" rx="2" fill="#0f172a"/>
+                <text x="482" y="62" font-size="7" fill="#8b949e" font-family="monospace">Received:</text>
+                <text x="482" y="76" font-size="7" fill="#3fb950" font-family="monospace">Hello, TCP!</text>
+                <text x="520" y="125" font-size="9" fill="#10b981" font-family="sans-serif" font-weight="700" text-anchor="middle">SERVER</text>
+
+                <!-- Packet going right (message) -->
+                <g class="anim-packet">
+                    <rect x="180" y="50" width="70" height="22" rx="6" fill="#3b82f6"/>
+                    <text x="190" y="64" font-size="7" fill="white" font-family="monospace">"Hello!"</text>
+                    <polygon points="250,56 260,61 250,66" fill="#3b82f6"/>
+                </g>
+                <!-- Packet going left (echo) -->
+                <g class="anim-packet-rev">
+                    <rect x="350" y="80" width="70" height="22" rx="6" fill="#10b981"/>
+                    <text x="355" y="94" font-size="7" fill="white" font-family="monospace">"Hello!"</text>
+                    <polygon points="350,86 340,91 350,96" fill="#10b981"/>
+                </g>
+                <!-- Labels -->
+                <text x="300" y="48" font-size="9" fill="#3b82f6" font-family="sans-serif" font-weight="600" text-anchor="middle">Your message (encoded to bytes)</text>
+                <text x="300" y="115" font-size="9" fill="#10b981" font-family="sans-serif" font-weight="600" text-anchor="middle">Server echoes it back</text>
+                <!-- Arrow lines -->
+                <line x1="130" y1="61" x2="170" y2="61" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <line x1="430" y1="91" x2="470" y2="91" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4,3" transform="rotate(180, 450, 91)"/>
+            </svg>
+        </div>
+        <div class="scene-body">
+            <div class="scene-label">Scene 6</div>
+            <h4>You type a message &mdash; watch the packet travel and bounce back</h4>
+            <p class="scene-caption">
+                You type <strong>"Hello, TCP!"</strong> in the client. The message gets encoded to bytes, sent to the server, received, and echoed back. Both terminals update in real time.
+            </p>
+            <div class="dual-view">
+                <div>
+                    <div class="dual-view-label">Terminal 2 &mdash; Client (you type here)</div>
+                    <div class="terminal-mock">
+                        <div class="terminal-bar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><div class="terminal-title">Terminal 2</div></div>
+                        <div class="terminal-body"><span class="prompt">~/tcp-lab $ </span><span class="user-input">python3 client.py</span>
 <span class="success">Connected to 127.0.0.1:65432</span>
 <span class="highlight">Enter message (or 'quit' to exit): </span><span class="user-input">Hello, TCP!</span>
 <span class="success">Server echoed: Hello, TCP!</span>
-<span class="highlight">Enter message (or 'quit' to exit): </span><span class="output">&lt;waiting for you...&gt;</span></div>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="journey-col-label">Terminal 1 &mdash; Server</div>
-                        <div class="terminal-mock">
-                            <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal 1</div></div>
-                            <div class="terminal-body"><span class="success">Server listening on 127.0.0.1:65432</span>
-<span class="success">Connected by ('127.0.0.1', 52413)</span>
-<span class="output">Received: Hello, TCP!</span></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="journey-what-happens">
-                <strong>What's happening step by step:</strong>
-                <ol>
-                    <li>The client program runs and calls <code>connect()</code> &mdash; this triggers the TCP three-way handshake behind the scenes</li>
-                    <li>The server's <code>accept()</code> unblocks because a client connected &mdash; it prints the client's address</li>
-                    <li>You type "Hello, TCP!" in the client &mdash; the client encodes it to bytes and sends it over the network</li>
-                    <li>The server receives the bytes, prints the message, and sends the same bytes back (echo)</li>
-                    <li>The client receives the echo and displays "Server echoed: Hello, TCP!"</li>
-                </ol>
-            </div>
-        </div>
-
-        <div class="journey-step" data-step="3">
-            <h4>Disconnect the client</h4>
-            <p class="context">You are done chatting with the echo server.</p>
-
-            <div class="journey-cols">
-                <div>
-                    <div class="journey-col-label">Terminal 2 &mdash; Client</div>
-                    <div class="terminal-mock">
-                        <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal 2</div></div>
-                        <div class="terminal-body"><span class="highlight">Enter message (or 'quit' to exit): </span><span class="user-input">quit</span>
+<span class="highlight">Enter message (or 'quit' to exit): </span><span class="user-input">quit</span>
 <span class="output">Disconnected.</span></div>
                     </div>
                 </div>
                 <div>
-                    <div class="journey-col-label">Terminal 1 &mdash; Server</div>
+                    <div class="dual-view-label">Terminal 1 &mdash; Server (watch this)</div>
                     <div class="terminal-mock">
-                        <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal 1</div></div>
-                        <div class="terminal-body"><span class="output">Client disconnected.</span>
+                        <div class="terminal-bar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><div class="terminal-title">Terminal 1</div></div>
+                        <div class="terminal-body"><span class="success">Server listening on 127.0.0.1:65432</span>
+<span class="success">Connected by ('127.0.0.1', 52413)</span>
+<span class="output">Received: Hello, TCP!</span>
+<span class="output">Client disconnected.</span>
 <span class="output">Server shut down.</span></div>
                     </div>
                 </div>
             </div>
-
-            <div class="journey-what-happens">
-                <strong>What's happening:</strong> Typing "quit" closes the client's socket. The server detects this because <code>recv()</code> returns empty bytes (<code>b''</code>), which signals the connection is closed. This basic server then shuts itself down too.
+            <div class="explain-card">
+                <div class="explain-title">Step by step what happened</div>
+                <ol>
+                    <li><code>connect()</code> triggered the three-way handshake &mdash; connection established</li>
+                    <li>You typed "Hello, TCP!" &mdash; the client encoded it to bytes and called <code>sendall()</code></li>
+                    <li>The server's <code>recv()</code> received the bytes and printed them</li>
+                    <li>The server called <code>sendall(data)</code> to echo it back</li>
+                    <li>The client's <code>recv()</code> got the echo and displayed it</li>
+                    <li>You typed "quit" &mdash; the client closed its socket, the server detected it and shut down</li>
+                </ol>
             </div>
         </div>
-
-        <div class="journey-step milestone" data-step="&#10003;">
-            <h4>Checkpoint: You just had a network conversation</h4>
-            <p>Two programs on your computer just talked to each other over TCP. The client sent a message, the server received it and sent it back. This is the foundation of all networked applications.</p>
-        </div>
-
     </div>
 
-    <!-- ===== PHASE 4: Multiple Clients ===== -->
-    <h3>Phase 4: Multiple Clients at Once</h3>
-    <p>The basic server had a limitation: only one client at a time. Now you upgrade to a server that handles many clients simultaneously.</p>
-
-    <div class="journey-timeline">
-
-        <div class="journey-step" data-step="1">
-            <h4>Create the multi-client server and start it</h4>
-            <p class="context">Save <code>server_multi.py</code> from <a href="#part3">Part 3</a>, then run it.</p>
-            <div class="terminal-mock">
-                <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal 1 &mdash; Multi-Client Server</div></div>
-                <div class="terminal-body"><span class="prompt">~/tcp-lab $ </span><span class="user-input">python3 server_multi.py</span>
-<span class="success">Server listening on 127.0.0.1:65432</span></div>
-            </div>
+    <div class="checkpoint">
+        <div class="check-icon">&#10003;</div>
+        <div>
+            <h4>You Just Had a Network Conversation</h4>
+            <p>Two programs on your computer talked over TCP. The client sent a message, the server echoed it back. This is the foundation of all networked applications.</p>
         </div>
+    </div>
 
-        <div class="journey-step" data-step="2">
-            <h4>Connect two clients at the same time</h4>
-            <p class="context">Open Terminal 2 and Terminal 3 and run <code>python3 client.py</code> in each.</p>
 
-            <div class="scenario-box">
-                <h4>Scenario: Two users, one server</h4>
-                <p class="scenario-desc">Both clients connect, and each can send messages independently.</p>
-                <div class="terminal-mock">
-                    <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal 1 &mdash; Server (observe the output)</div></div>
-                    <div class="terminal-body"><span class="success">Server listening on 127.0.0.1:65432</span>
+    <!-- ============================= -->
+    <!--  PHASE 4: MULTIPLE CLIENTS    -->
+    <!-- ============================= -->
+    <div class="phase-banner">
+        <div class="phase-number">4</div>
+        <div>
+            <h3>Multiple Clients at Once</h3>
+            <p>You open more terminals. Multiple people connect to the same server simultaneously.</p>
+        </div>
+    </div>
+
+    <div class="scene">
+        <div class="scene-illustration">
+            <svg viewBox="0 0 600 220" width="100%" style="max-width:600px" role="img" aria-label="Three client computers connected to one central server, each with its own thread">
+                <!-- Server (center) -->
+                <rect x="240" y="60" width="120" height="70" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+                <rect x="248" y="68" width="104" height="45" rx="3" fill="#0f172a"/>
+                <text x="258" y="84" font-size="7" fill="#3fb950" font-family="monospace">Listening...</text>
+                <text x="258" y="96" font-size="7" fill="#8b949e" font-family="monospace">[ACTIVE: 3]</text>
+                <text x="300" y="150" font-size="10" fill="#10b981" font-family="sans-serif" font-weight="700" text-anchor="middle">SERVER</text>
+                <text x="300" y="163" font-size="8" fill="#94a3b8" font-family="sans-serif" text-anchor="middle">server_multi.py</text>
+
+                <!-- Thread indicators -->
+                <rect x="252" y="105" width="30" height="12" rx="3" fill="#8b5cf6" opacity="0.8"/>
+                <text x="258" y="114" font-size="6" fill="white" font-family="sans-serif" font-weight="600">T1</text>
+                <rect x="285" y="105" width="30" height="12" rx="3" fill="#ec4899" opacity="0.8"/>
+                <text x="291" y="114" font-size="6" fill="white" font-family="sans-serif" font-weight="600">T2</text>
+                <rect x="318" y="105" width="30" height="12" rx="3" fill="#f59e0b" opacity="0.8"/>
+                <text x="324" y="114" font-size="6" fill="white" font-family="sans-serif" font-weight="600">T3</text>
+
+                <!-- Client A (top left) -->
+                <rect x="30" y="20" width="90" height="55" rx="6" fill="#1e293b"/>
+                <rect x="36" y="26" width="78" height="35" rx="2" fill="#0f172a"/>
+                <text x="42" y="42" font-size="6.5" fill="#f0f6fc" font-family="monospace">Client 1</text>
+                <text x="42" y="52" font-size="6.5" fill="#3fb950" font-family="monospace">Connected</text>
+                <text x="75" y="90" font-size="8" fill="#8b5cf6" font-family="sans-serif" font-weight="600" text-anchor="middle">Terminal 2</text>
+                <!-- Line to server -->
+                <line x1="120" y1="48" x2="240" y2="80" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="4,4"/>
+
+                <!-- Client B (left) -->
+                <rect x="30" y="120" width="90" height="55" rx="6" fill="#1e293b"/>
+                <rect x="36" y="126" width="78" height="35" rx="2" fill="#0f172a"/>
+                <text x="42" y="142" font-size="6.5" fill="#f0f6fc" font-family="monospace">Client 2</text>
+                <text x="42" y="152" font-size="6.5" fill="#3fb950" font-family="monospace">Connected</text>
+                <text x="75" y="190" font-size="8" fill="#ec4899" font-family="sans-serif" font-weight="600" text-anchor="middle">Terminal 3</text>
+                <!-- Line to server -->
+                <line x1="120" y1="148" x2="240" y2="100" stroke="#ec4899" stroke-width="2" stroke-dasharray="4,4"/>
+
+                <!-- Client C (right) -->
+                <rect x="480" y="70" width="90" height="55" rx="6" fill="#1e293b"/>
+                <rect x="486" y="76" width="78" height="35" rx="2" fill="#0f172a"/>
+                <text x="492" y="92" font-size="6.5" fill="#f0f6fc" font-family="monospace">Client 3</text>
+                <text x="492" y="102" font-size="6.5" fill="#3fb950" font-family="monospace">Connected</text>
+                <text x="525" y="140" font-size="8" fill="#f59e0b" font-family="sans-serif" font-weight="600" text-anchor="middle">Terminal 4</text>
+                <!-- Line to server -->
+                <line x1="480" y1="98" x2="360" y2="95" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,4"/>
+
+                <!-- Animated packets on lines -->
+                <circle r="4" fill="#8b5cf6">
+                    <animateMotion dur="2s" repeatCount="indefinite" path="M120,48 L240,80"/>
+                </circle>
+                <circle r="4" fill="#ec4899">
+                    <animateMotion dur="2.5s" repeatCount="indefinite" path="M120,148 L240,100"/>
+                </circle>
+                <circle r="4" fill="#f59e0b">
+                    <animateMotion dur="1.8s" repeatCount="indefinite" path="M480,98 L360,95"/>
+                </circle>
+            </svg>
+        </div>
+        <div class="scene-body">
+            <div class="scene-label">Scene 7</div>
+            <h4>Three clients connect &mdash; each gets its own thread</h4>
+            <p class="scene-caption">
+                You run <code>server_multi.py</code> in Terminal 1, then open Terminals 2, 3, and 4 each running <code>client.py</code>.
+                The server creates a <strong>separate thread</strong> for each client. They all work independently &mdash; one client disconnecting does not affect the others.
+            </p>
+            <div class="terminal-mock">
+                <div class="terminal-bar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><div class="terminal-title">Terminal 1 &mdash; Multi-Client Server</div></div>
+                <div class="terminal-body"><span class="prompt">~/tcp-lab $ </span><span class="user-input">python3 server_multi.py</span>
+<span class="success">Server listening on 127.0.0.1:65432</span>
 <span class="success">[NEW CONNECTION] ('127.0.0.1', 52413)</span>
 <span class="output">[ACTIVE CONNECTIONS] 1</span>
 <span class="success">[NEW CONNECTION] ('127.0.0.1', 52414)</span>
 <span class="output">[ACTIVE CONNECTIONS] 2</span>
+<span class="success">[NEW CONNECTION] ('127.0.0.1', 52415)</span>
+<span class="output">[ACTIVE CONNECTIONS] 3</span>
 <span class="output">[('127.0.0.1', 52413)] Hello from client 1</span>
-<span class="output">[('127.0.0.1', 52414)] Hello from client 2</span></div>
-                </div>
+<span class="output">[('127.0.0.1', 52414)] Hello from client 2</span>
+<span class="output">[DISCONNECTED] ('127.0.0.1', 52413)</span></div>
             </div>
-
-            <div class="journey-what-happens">
-                <strong>What's happening:</strong> The multi-client server creates a new <strong>thread</strong> for every client that connects. Each thread handles one client independently. This is why you see "[ACTIVE CONNECTIONS] 2" &mdash; the main thread accepted both connections and handed each off to its own handler. Both clients get echoes without interfering with each other.
+            <div class="explain-card">
+                <div class="explain-title">What threading means visually</div>
+                <p>Without threading, the server can only talk to one client at a time &mdash; like a phone with one line. With threading, the server has <strong>multiple phone lines</strong> running simultaneously. Each client gets its own dedicated line.</p>
             </div>
         </div>
-
-        <div class="journey-step" data-step="3">
-            <h4>Disconnect one client &mdash; the other keeps working</h4>
-            <p class="context">Type "quit" in Terminal 2 to disconnect one client.</p>
-            <div class="journey-cols">
-                <div>
-                    <div class="journey-col-label">Terminal 2 &mdash; Client 1</div>
-                    <div class="terminal-mock">
-                        <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal 2</div></div>
-                        <div class="terminal-body"><span class="highlight">Enter message (or 'quit' to exit): </span><span class="user-input">quit</span>
-<span class="output">Disconnected.</span></div>
-                    </div>
-                </div>
-                <div>
-                    <div class="journey-col-label">Terminal 1 &mdash; Server</div>
-                    <div class="terminal-mock">
-                        <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal 1</div></div>
-                        <div class="terminal-body"><span class="output">[DISCONNECTED] ('127.0.0.1', 52413)</span></div>
-                    </div>
-                </div>
-            </div>
-            <p>Meanwhile, Client 2 in Terminal 3 continues sending and receiving messages without interruption.</p>
-        </div>
-
-        <div class="journey-step milestone" data-step="&#10003;">
-            <h4>Checkpoint: Multi-client server works</h4>
-            <p>You've confirmed the server can handle multiple clients at the same time. One client leaving does not affect the others. This is the power of threading.</p>
-        </div>
-
     </div>
 
-    <!-- ===== PHASE 5: Chat Application ===== -->
-    <h3>Phase 5: The Full Chat Application</h3>
-    <p>This is the final product. Instead of echoing messages back, the server now <strong>broadcasts</strong> each message to all other users &mdash; a real group chat.</p>
-
-    <div class="journey-timeline">
-
-        <div class="journey-step" data-step="1">
-            <h4>Start the chat server</h4>
-            <p class="context">Save <code>chat_server.py</code> and <code>chat_client.py</code> from <a href="#part4">Part 4</a>.</p>
-            <div class="terminal-mock">
-                <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal 1 &mdash; Chat Server</div></div>
-                <div class="terminal-body"><span class="prompt">~/tcp-lab $ </span><span class="user-input">python3 chat_server.py</span>
-<span class="success">Chat server running on 127.0.0.1:65432</span></div>
-            </div>
+    <div class="checkpoint">
+        <div class="check-icon">&#10003;</div>
+        <div>
+            <h4>Multi-Client Server Works</h4>
+            <p>Multiple clients connect and communicate simultaneously. Disconnecting one does not affect the others.</p>
         </div>
-
-        <div class="journey-step" data-step="2">
-            <h4>Connect as Alice (first user)</h4>
-            <p class="context">Open Terminal 2 and run the chat client.</p>
-            <div class="terminal-mock">
-                <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal 2 &mdash; Alice</div></div>
-                <div class="terminal-body"><span class="prompt">~/tcp-lab $ </span><span class="user-input">python3 chat_client.py</span>
-<span class="highlight">Enter your nickname: </span><span class="user-input">Alice</span>
-<span class="success">Welcome, Alice! Type messages to chat.</span>
-<span class="output">&lt;waiting for messages...&gt;</span></div>
-            </div>
-        </div>
-
-        <div class="journey-step" data-step="3">
-            <h4>Connect as Bob (second user)</h4>
-            <p class="context">Open Terminal 3 and run another chat client.</p>
-            <div class="journey-cols">
-                <div>
-                    <div class="journey-col-label">Terminal 3 &mdash; Bob joins</div>
-                    <div class="terminal-mock">
-                        <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal 3</div></div>
-                        <div class="terminal-body"><span class="prompt">~/tcp-lab $ </span><span class="user-input">python3 chat_client.py</span>
-<span class="highlight">Enter your nickname: </span><span class="user-input">Bob</span>
-<span class="success">Welcome, Bob! Type messages to chat.</span></div>
-                    </div>
-                </div>
-                <div>
-                    <div class="journey-col-label">Terminal 2 &mdash; Alice sees the notification</div>
-                    <div class="terminal-mock">
-                        <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal 2</div></div>
-                        <div class="terminal-body"><span class="highlight">** Bob has joined the chat **</span></div>
-                    </div>
-                </div>
-            </div>
-            <div class="journey-what-happens">
-                <strong>What's happening:</strong> When Bob connects, the server broadcasts a join notification to all existing users (Alice). Alice sees it appear in her terminal automatically, even though she did not press anything &mdash; this works because her client has a separate receive thread running in the background.
-            </div>
-        </div>
-
-        <div class="journey-step" data-step="4">
-            <h4>Have a conversation</h4>
-            <p class="context">Alice and Bob exchange messages.</p>
-
-            <div class="scenario-box">
-                <h4>Scenario: A real-time group chat</h4>
-                <p class="scenario-desc">Watch messages flow between users in real time.</p>
-                <div class="journey-cols">
-                    <div>
-                        <div class="journey-col-label">Terminal 2 &mdash; Alice's view</div>
-                        <div class="terminal-mock">
-                            <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal 2 &mdash; Alice</div></div>
-                            <div class="terminal-body"><span class="user-input">Hey Bob, can you hear me?</span>
-<span class="output">Bob: Loud and clear, Alice!</span>
-<span class="user-input">TCP is pretty cool.</span>
-<span class="output">Bob: Right? Reliable delivery!</span></div>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="journey-col-label">Terminal 3 &mdash; Bob's view</div>
-                        <div class="terminal-mock">
-                            <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal 3 &mdash; Bob</div></div>
-                            <div class="terminal-body"><span class="output">Alice: Hey Bob, can you hear me?</span>
-<span class="user-input">Loud and clear, Alice!</span>
-<span class="output">Alice: TCP is pretty cool.</span>
-<span class="user-input">Right? Reliable delivery!</span></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="journey-what-happens">
-                <strong>What's happening:</strong> Each time a user types a message and presses Enter, the client sends it to the server. The server prepends the sender's nickname and broadcasts it to every <em>other</em> connected client. The sender does not receive their own message back &mdash; they already see what they typed. This is how group chat works at its core.
-            </div>
-        </div>
-
-        <div class="journey-step" data-step="5">
-            <h4>Someone leaves the chat</h4>
-            <p class="context">Bob types <code>/quit</code> to disconnect.</p>
-            <div class="journey-cols">
-                <div>
-                    <div class="journey-col-label">Terminal 3 &mdash; Bob</div>
-                    <div class="terminal-mock">
-                        <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal 3</div></div>
-                        <div class="terminal-body"><span class="user-input">/quit</span>
-<span class="output">Disconnected.</span></div>
-                    </div>
-                </div>
-                <div>
-                    <div class="journey-col-label">Terminal 2 &mdash; Alice</div>
-                    <div class="terminal-mock">
-                        <div class="terminal-bar"><span></span><span></span><span></span><div class="terminal-title">Terminal 2</div></div>
-                        <div class="terminal-body"><span class="highlight">** Bob has left the chat **</span></div>
-                    </div>
-                </div>
-            </div>
-            <div class="journey-what-happens">
-                <strong>What's happening:</strong> Bob's client closes the socket. The server detects the disconnection, removes Bob from the clients dictionary, and broadcasts a leave notification to everyone still connected.
-            </div>
-        </div>
-
-        <div class="journey-step milestone" data-step="&#10003;">
-            <h4>Checkpoint: You built a working chat application</h4>
-            <p>You now have a fully functional multi-user chat program. Multiple people can connect, pick nicknames, send messages to the group, and disconnect gracefully. This is the same basic architecture used by real messaging applications.</p>
-        </div>
-
     </div>
 
-    <!-- ===== Quick Reference ===== -->
-    <h3>Quick Reference: Complete Session at a Glance</h3>
-    <p>Here is the entire lab process condensed into a single view, showing what you type in each terminal from start to finish:</p>
 
-    <div class="diagram">
-<pre>
-  YOU (the user)
-    │
-    ├─ 1. Open computer, open editor + terminal
-    │
-    ├─ 2. Verify: python3 --version
-    │     Create:  mkdir tcp-lab && cd tcp-lab
-    │
-    ├─ 3. Write server.py in editor
-    │     Run in Terminal 1:  python3 server.py        ──▶ "Server listening..."
-    │
-    ├─ 4. Write client.py in editor
-    │     Run in Terminal 2:  python3 client.py         ──▶ "Connected..."
-    │     Type messages     ◀── server echoes them back
-    │     Type "quit"       ──▶ both programs exit
-    │
-    ├─ 5. Write server_multi.py in editor
-    │     Run in Terminal 1:  python3 server_multi.py   ──▶ "Server listening..."
-    │     Run in Terminal 2:  python3 client.py          ──▶ Client 1 connected
-    │     Run in Terminal 3:  python3 client.py          ──▶ Client 2 connected
-    │     Both clients work simultaneously
-    │
-    └─ 6. Write chat_server.py + chat_client.py
-          Run in Terminal 1:  python3 chat_server.py    ──▶ "Chat server running..."
-          Run in Terminal 2:  python3 chat_client.py    ──▶ Enter nickname: Alice
-          Run in Terminal 3:  python3 chat_client.py    ──▶ Enter nickname: Bob
-          Alice and Bob chat in real time!
-          Type "/quit" to leave
-</pre>
+    <!-- ============================= -->
+    <!--  PHASE 5: CHAT APPLICATION    -->
+    <!-- ============================= -->
+    <div class="phase-banner">
+        <div class="phase-number">5</div>
+        <div>
+            <h3>The Full Chat Application</h3>
+            <p>Messages broadcast to everyone. A real group conversation.</p>
+        </div>
+    </div>
+
+    <!-- Scene 5-A: Chat broadcast visualization -->
+    <div class="scene">
+        <div class="scene-illustration">
+            <svg viewBox="0 0 600 260" width="100%" style="max-width:600px" role="img" aria-label="Alice sends a message, the server broadcasts it to Bob and Charlie, shown with animated broadcast rings">
+                <!-- Server center -->
+                <rect x="240" y="85" width="120" height="60" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+                <text x="300" y="110" font-size="9" fill="#3fb950" font-family="monospace" text-anchor="middle">Chat Server</text>
+                <text x="300" y="125" font-size="7" fill="#64748b" font-family="monospace" text-anchor="middle">broadcast()</text>
+
+                <!-- Broadcast rings -->
+                <circle cx="300" cy="115" fill="none" stroke="#10b981" stroke-width="0.8" opacity="0">
+                    <animate attributeName="r" from="40" to="120" dur="2.5s" repeatCount="indefinite"/>
+                    <animate attributeName="opacity" from="0.6" to="0" dur="2.5s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="300" cy="115" fill="none" stroke="#10b981" stroke-width="0.8" opacity="0">
+                    <animate attributeName="r" from="40" to="120" dur="2.5s" begin="0.8s" repeatCount="indefinite"/>
+                    <animate attributeName="opacity" from="0.6" to="0" dur="2.5s" begin="0.8s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="300" cy="115" fill="none" stroke="#10b981" stroke-width="0.8" opacity="0">
+                    <animate attributeName="r" from="40" to="120" dur="2.5s" begin="1.6s" repeatCount="indefinite"/>
+                    <animate attributeName="opacity" from="0.6" to="0" dur="2.5s" begin="1.6s" repeatCount="indefinite"/>
+                </circle>
+
+                <!-- Alice (left) -->
+                <g>
+                    <circle cx="80" cy="80" r="22" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+                    <!-- Person icon -->
+                    <circle cx="80" cy="72" r="7" fill="#3b82f6"/>
+                    <path d="M67 92 Q80 82 93 92" fill="#3b82f6"/>
+                    <text x="80" y="115" font-size="10" fill="#1e40af" font-family="sans-serif" font-weight="700" text-anchor="middle">Alice</text>
+                </g>
+                <!-- Alice's message -->
+                <rect x="40" y="125" width="100" height="24" rx="12" fill="#3b82f6"/>
+                <text x="90" y="141" font-size="8" fill="white" font-family="sans-serif" font-weight="600" text-anchor="middle">"TCP is cool!"</text>
+                <!-- Arrow from Alice to server -->
+                <line x1="120" y1="137" x2="238" y2="115" stroke="#3b82f6" stroke-width="2"/>
+                <polygon points="238,112 248,115 238,118" fill="#3b82f6"/>
+                <!-- Packet on arrow -->
+                <circle r="5" fill="#3b82f6">
+                    <animateMotion dur="1.5s" repeatCount="indefinite" path="M120,137 L238,115"/>
+                </circle>
+
+                <!-- Bob (top right) -->
+                <g>
+                    <circle cx="500" cy="50" r="22" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+                    <circle cx="500" cy="42" r="7" fill="#ec4899"/>
+                    <path d="M487 62 Q500 52 513 62" fill="#ec4899"/>
+                    <text x="500" y="85" font-size="10" fill="#9d174d" font-family="sans-serif" font-weight="700" text-anchor="middle">Bob</text>
+                </g>
+                <!-- Arrow from server to Bob -->
+                <line x1="362" y1="100" x2="478" y2="60" stroke="#10b981" stroke-width="2"/>
+                <polygon points="478,57 488,60 478,63" fill="#10b981"/>
+                <circle r="5" fill="#10b981">
+                    <animateMotion dur="1.8s" repeatCount="indefinite" path="M362,100 L478,60"/>
+                </circle>
+                <!-- Bob receives -->
+                <rect x="445" y="92" width="120" height="20" rx="10" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1"/>
+                <text x="505" y="106" font-size="7.5" fill="#047857" font-family="sans-serif" text-anchor="middle">Alice: TCP is cool!</text>
+
+                <!-- Charlie (bottom right) -->
+                <g>
+                    <circle cx="500" cy="180" r="22" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+                    <circle cx="500" cy="172" r="7" fill="#f59e0b"/>
+                    <path d="M487 192 Q500 182 513 192" fill="#f59e0b"/>
+                    <text x="500" y="215" font-size="10" fill="#92400e" font-family="sans-serif" font-weight="700" text-anchor="middle">Charlie</text>
+                </g>
+                <!-- Arrow from server to Charlie -->
+                <line x1="362" y1="125" x2="478" y2="175" stroke="#10b981" stroke-width="2"/>
+                <polygon points="478,172 488,175 478,178" fill="#10b981"/>
+                <circle r="5" fill="#10b981">
+                    <animateMotion dur="2s" repeatCount="indefinite" path="M362,125 L478,175"/>
+                </circle>
+                <!-- Charlie receives -->
+                <rect x="445" y="222" width="120" height="20" rx="10" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1"/>
+                <text x="505" y="236" font-size="7.5" fill="#047857" font-family="sans-serif" text-anchor="middle">Alice: TCP is cool!</text>
+
+                <!-- Legend -->
+                <text x="300" y="250" font-size="9" fill="#64748b" font-family="sans-serif" text-anchor="middle">Alice's message is broadcast to Bob and Charlie (not back to Alice)</text>
+            </svg>
+        </div>
+        <div class="scene-body">
+            <div class="scene-label green">Scene 8</div>
+            <h4>Alice sends a message &mdash; everyone else sees it instantly</h4>
+            <p class="scene-caption">
+                Unlike the echo server, the chat server <strong>broadcasts</strong> each message to all other connected users.
+                Alice types "TCP is cool!" and both Bob and Charlie see <code>Alice: TCP is cool!</code> appear in their terminals automatically.
+            </p>
+
+            <div class="dual-view">
+                <div>
+                    <div class="dual-view-label">Terminal 2 &mdash; Alice's screen</div>
+                    <div class="terminal-mock">
+                        <div class="terminal-bar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><div class="terminal-title">Alice</div></div>
+                        <div class="terminal-body"><span class="success">Welcome, Alice! Type messages to chat.</span>
+<span class="highlight">** Bob has joined the chat **</span>
+<span class="highlight">** Charlie has joined the chat **</span>
+<span class="user-input">TCP is cool!</span>
+<span class="output">Bob: I agree!</span>
+<span class="output">Charlie: Totally!</span></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="dual-view-label">Terminal 3 &mdash; Bob's screen</div>
+                    <div class="terminal-mock">
+                        <div class="terminal-bar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><div class="terminal-title">Bob</div></div>
+                        <div class="terminal-body"><span class="success">Welcome, Bob! Type messages to chat.</span>
+<span class="highlight">** Charlie has joined the chat **</span>
+<span class="output">Alice: TCP is cool!</span>
+<span class="user-input">I agree!</span>
+<span class="output">Charlie: Totally!</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="explain-card">
+                <div class="explain-title">How broadcast works</div>
+                <p>When Alice presses Enter, her client sends the message to the server. The server loops through every connected client <em>except</em> Alice and calls <code>sendall()</code> on each. The receive thread in each client picks up the message and prints it immediately &mdash; no polling or refreshing needed.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scene 5-B: Someone leaves -->
+    <div class="scene">
+        <div class="scene-illustration">
+            <svg viewBox="0 0 600 160" width="100%" style="max-width:600px" role="img" aria-label="Bob types /quit and disconnects. Alice and Charlie see a leave notification">
+                <!-- Bob leaving -->
+                <g>
+                    <circle cx="100" cy="70" r="22" fill="#fce7f3" stroke="#ec4899" stroke-width="2" opacity="0.5"/>
+                    <circle cx="100" cy="62" r="7" fill="#ec4899" opacity="0.5"/>
+                    <path d="M87 82 Q100 72 113 82" fill="#ec4899" opacity="0.5"/>
+                    <text x="100" y="105" font-size="10" fill="#9d174d" font-family="sans-serif" font-weight="700" text-anchor="middle" opacity="0.5">Bob</text>
+                    <!-- X mark -->
+                    <line x1="85" y1="55" x2="115" y2="85" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="115" y1="55" x2="85" y2="85" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+                    <text x="100" y="130" font-size="8" fill="#ef4444" font-family="sans-serif" font-weight="600" text-anchor="middle">typed /quit</text>
+                </g>
+
+                <!-- Arrow to server -->
+                <line x1="130" y1="70" x2="250" y2="70" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="6,4"/>
+
+                <!-- Server -->
+                <rect x="260" y="45" width="80" height="50" rx="6" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+                <text x="300" y="68" font-size="7" fill="#3fb950" font-family="monospace" text-anchor="middle">Server</text>
+                <text x="300" y="80" font-size="6" fill="#ef4444" font-family="monospace" text-anchor="middle">remove(Bob)</text>
+
+                <!-- Notification to Alice -->
+                <line x1="340" y1="55" x2="430" y2="40" stroke="#f59e0b" stroke-width="1.5"/>
+                <polygon points="430,37 440,40 430,43" fill="#f59e0b"/>
+                <rect x="445" y="25" width="140" height="28" rx="8" fill="#fffbeb" stroke="#fbbf24" stroke-width="1"/>
+                <text x="515" y="43" font-size="8" fill="#92400e" font-family="sans-serif" font-weight="600" text-anchor="middle">** Bob has left the chat **</text>
+                <text x="515" y="68" font-size="9" fill="#3b82f6" font-family="sans-serif" font-weight="600" text-anchor="middle">Alice sees this</text>
+
+                <!-- Notification to Charlie -->
+                <line x1="340" y1="85" x2="430" y2="100" stroke="#f59e0b" stroke-width="1.5"/>
+                <polygon points="430,97 440,100 430,103" fill="#f59e0b"/>
+                <rect x="445" y="87" width="140" height="28" rx="8" fill="#fffbeb" stroke="#fbbf24" stroke-width="1"/>
+                <text x="515" y="105" font-size="8" fill="#92400e" font-family="sans-serif" font-weight="600" text-anchor="middle">** Bob has left the chat **</text>
+                <text x="515" y="130" font-size="9" fill="#f59e0b" font-family="sans-serif" font-weight="600" text-anchor="middle">Charlie sees this</text>
+            </svg>
+        </div>
+        <div class="scene-body">
+            <div class="scene-label orange">Scene 9</div>
+            <h4>Bob types <code>/quit</code> &mdash; everyone is notified</h4>
+            <p class="scene-caption">
+                Bob's client closes its socket. The server detects the disconnection, removes Bob from the client list, and broadcasts a leave notification to Alice and Charlie.
+            </p>
+        </div>
+    </div>
+
+    <div class="checkpoint">
+        <div class="check-icon">&#10003;</div>
+        <div>
+            <h4>You Built a Working Chat Application</h4>
+            <p>Multiple users connect, pick nicknames, chat in real time, and get notified when someone joins or leaves. This is the same architecture behind real messaging apps.</p>
+        </div>
+    </div>
+
+
+    <!-- ===== VISUAL SUMMARY ===== -->
+    <h3>The Complete Journey at a Glance</h3>
+    <p>Here is your entire path through the lab, from sitting down to a fully working chat app:</p>
+
+    <div class="visual-flow">
+        <div class="visual-flow-node">
+            <span class="node-icon">&#128694;</span>
+            <span class="node-text">Walk to Desk</span>
+        </div>
+        <div class="visual-flow-arrow">&#10132;</div>
+        <div class="visual-flow-node">
+            <span class="node-icon">&#128187;</span>
+            <span class="node-text">Open Editor<br>&amp; Terminal</span>
+        </div>
+        <div class="visual-flow-arrow">&#10132;</div>
+        <div class="visual-flow-node">
+            <span class="node-icon">&#9881;</span>
+            <span class="node-text">Verify<br>Python</span>
+        </div>
+        <div class="visual-flow-arrow">&#10132;</div>
+        <div class="visual-flow-node active-node">
+            <span class="node-icon">&#128261;</span>
+            <span class="node-text">Run<br>Server</span>
+        </div>
+        <div class="visual-flow-arrow">&#10132;</div>
+        <div class="visual-flow-node active-node">
+            <span class="node-icon">&#128268;</span>
+            <span class="node-text">Connect<br>Client</span>
+        </div>
+        <div class="visual-flow-arrow">&#10132;</div>
+        <div class="visual-flow-node">
+            <span class="node-icon">&#129520;</span>
+            <span class="node-text">Add<br>Threading</span>
+        </div>
+        <div class="visual-flow-arrow">&#10132;</div>
+        <div class="visual-flow-node active-node">
+            <span class="node-icon">&#128172;</span>
+            <span class="node-text">Group<br>Chat!</span>
+        </div>
     </div>
 
     <div class="callout callout-success">
-        <strong>Now you know the full journey.</strong>
-        You have seen exactly what each step looks like from a real user's perspective &mdash; what you type, what the screen shows, and what is happening behind the scenes. Continue to the <a href="#background">Background</a> section to learn the theory, then follow <a href="#part1">Parts 1&ndash;4</a> to build it yourself.
+        <strong>Now you see the full picture.</strong>
+        You've walked through every step visually &mdash; from sitting down at your computer to running a multi-user chat app.
+        Continue to the <a href="#background">Background</a> section to learn the theory, then follow <a href="#part1">Parts 1&ndash;4</a> to build it yourself.
     </div>
 
 </section>
