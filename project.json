@@ -1,0 +1,10 @@
+{
+    "title": "Animated Wallpaper",
+    "width": 1280,
+    "height": 720,
+    "fps": 60,
+    "fullscreen": false,
+    "music_folder": "music",
+    "start_scene": 0,
+    "volume": 0.5
+}
